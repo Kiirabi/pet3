@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "PETS-3 八周冲刺复习系统",
+  "short_name": "PETS3冲刺",
+  "description": "PETS-3 八周冲刺复习：高频词汇、14 项语法、真题精讲、56 天计划、限时模考、错题统计与考前速记，离线可用。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f6f2e9",
+  "theme_color": "#3f3d8f",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "词汇学习中心", "short_name": "词汇", "description": "高频词 + 大纲词库 + 随机测试", "url": "./index.html#vocab", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "每日课程", "short_name": "计划", "description": "56 天每日任务", "url": "./index.html#plan", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "综合模拟考试", "short_name": "模考", "description": "60 分钟限时整卷", "url": "./index.html#mock", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "考前速记", "short_name": "速记", "description": "进考场前只看这一页", "url": "./index.html#cram", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}
