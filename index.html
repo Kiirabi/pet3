@@ -1947,7 +1947,7 @@ function pct(n, d) { return d ? Math.round(n / d * 100) : 0; }
 function defaultState() {
   return {
     version: 1, current: 'home', visited: {}, scroll: {}, favs: [],
-    words: {}, grammar: {}, attempts: {}, mockHistory: [], mock: null,
+    words: {}, grammar: {}, attempts: {}, attemptsRemoved: {}, mockHistory: [], mock: null,
     plan: { start: todayISO(), days: {} }, daily: {}, cram: {}
   };
 }
@@ -1960,6 +1960,7 @@ function loadState() {
     return Object.assign(base, obj, {
       visited: obj.visited || {}, scroll: obj.scroll || {}, favs: Array.isArray(obj.favs) ? obj.favs : [],
       words: obj.words || {}, grammar: obj.grammar || {}, attempts: obj.attempts || {},
+      attemptsRemoved: (obj.attemptsRemoved && typeof obj.attemptsRemoved === 'object') ? obj.attemptsRemoved : {},
       mockHistory: Array.isArray(obj.mockHistory) ? obj.mockHistory : [],
       plan: Object.assign({ start: todayISO(), days: {} }, obj.plan || {}),
       daily: obj.daily || {}
@@ -2043,6 +2044,7 @@ function setWordStatus(wid, status) {
 
 /* ---------- attempts ---------- */
 function recordAttempt({ id, correct, meta, user }) {
+  if (S.attemptsRemoved && S.attemptsRemoved[id]) delete S.attemptsRemoved[id];
   const a = S.attempts[id] || { correct: 0, wrong: 0, streak: 0, mastered: false, last: null, updated: null };
   if (correct) {
     a.correct++; a.streak = (a.streak || 0) + 1; a.last = 'correct';
@@ -2058,6 +2060,13 @@ function recordAttempt({ id, correct, meta, user }) {
   return a;
 }
 function getAttempt(id) { return S.attempts[id] || null; }
+/* 重做/移除一条作答记录：同时写入删除墓碑（attemptsRemoved），
+   否则云同步合并（attempts 取并集）会把旧记录从云端复活，表现为“点重做后又自动变回已提交”。 */
+function removeAttempt(qid) {
+  delete S.attempts[qid];
+  if (!S.attemptsRemoved || typeof S.attemptsRemoved !== 'object') S.attemptsRemoved = {};
+  S.attemptsRemoved[qid] = Date.now();
+}
 function wrongItems() {
   return Object.entries(S.attempts)
     .filter(([id, a]) => a && a.wrong > 0 && a.meta)
@@ -3958,7 +3967,7 @@ function importFile(file) {
       if (!obj || typeof obj !== 'object' || !obj.words || !obj.attempts || !obj.plan) throw new Error('bad');
       if (!window.confirm('导入会覆盖当前全部学习记录（词汇、错题、课程进度、模拟成绩、收藏）。确定继续吗？')) return;
       const base = defaultState();
-      S = Object.assign(base, obj, { words: obj.words || {}, attempts: obj.attempts || {}, favs: Array.isArray(obj.favs) ? obj.favs : [], mockHistory: Array.isArray(obj.mockHistory) ? obj.mockHistory : [], plan: Object.assign({ start: todayISO(), days: {} }, obj.plan || {}), daily: obj.daily || {}, scroll: obj.scroll || {}, visited: obj.visited || {} });
+      S = Object.assign(base, obj, { words: obj.words || {}, attempts: obj.attempts || {}, attemptsRemoved: (obj.attemptsRemoved && typeof obj.attemptsRemoved === 'object') ? obj.attemptsRemoved : {}, favs: Array.isArray(obj.favs) ? obj.favs : [], mockHistory: Array.isArray(obj.mockHistory) ? obj.mockHistory : [], plan: Object.assign({ start: todayISO(), days: {} }, obj.plan || {}), daily: obj.daily || {}, scroll: obj.scroll || {}, visited: obj.visited || {} });
       UI.gTopic = null; UI.test = null; UI.retest = null; UI.vocabTab = 'overview'; UI.planDay = currentDayNum(); UI.planWeek = Math.ceil(UI.planDay / 7);
       save(); closeAllModals(); navigate(S.current || 'home', { top: true });
       toast('学习数据导入成功');
@@ -4076,7 +4085,7 @@ document.addEventListener('click', e => {
     case 'close-grammar': UI.gTopic = null; renderPage('grammar', { top: true }); break;
     case 'answer-grammar': answerGrammar(d.tid, Number(d.idx), d.val === undefined ? undefined : Number(d.val)); break;
     case 'retry-grammar': {
-      const qid = `g:${d.tid}:${d.idx}`; delete S.attempts[qid]; save(); rerender(true); break;
+      const qid = `g:${d.tid}:${d.idx}`; removeAttempt(qid); save(); rerender(true); break;
     }
 
     /* reading */
@@ -4084,7 +4093,7 @@ document.addEventListener('click', e => {
     case 'toggle-reading-zh': UI.readingZh = !UI.readingZh; rerender(true); break;
     case 'answer-reading': answerReading(d.pid, Number(d.no), Number(d.val)); break;
     case 'reveal-reading': UI.reveal[d.qid] = true; rerender(true); break;
-    case 'retry-reading': { const qid = readingQid(d.pid, Number(d.no)); delete S.attempts[qid]; delete UI.reveal[qid]; save(); rerender(true); break; }
+    case 'retry-reading': { const qid = readingQid(d.pid, Number(d.no)); removeAttempt(qid); delete UI.reveal[qid]; save(); rerender(true); break; }
     case 'toggle-match-evidence': UI.matchEv[d.name] = !UI.matchEv[d.name]; rerender(true); break;
     case 'answer-match': answerMatch(d.no); break;
 
@@ -4193,6 +4202,7 @@ document.addEventListener('input', e => {
 
 /* ---------- keyboard ---------- */
 document.addEventListener('keydown', e => {
+  if (e.isComposing || e.keyCode === 229) return; // 中文输入法选词/上屏时的 Enter 不触发提交或翻页
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); return; }
   if (e.key === 'Escape') { closeAllModals(); closeSidebar(); return; }
   const tag = (e.target.tagName || '').toLowerCase();
@@ -4437,6 +4447,7 @@ function studyContentHash(stateObj) {
     words: s.words || {},
     grammar: s.grammar || {},
     attempts: s.attempts || {},
+    attemptsRemoved: s.attemptsRemoved || {},
     mockHistory: s.mockHistory || [],
     plan: s.plan || {},
     visited: s.visited || {},
@@ -4491,9 +4502,19 @@ function mergeStudyState(localS, remoteS) {
   new Set([...Object.keys(L.words || {}), ...Object.keys(R.words || {})]).forEach(k => {
     words[k] = mergeWordEntry((L.words || {})[k], (R.words || {})[k]);
   });
+  const attemptsRemoved = {};
+  new Set([...Object.keys(L.attemptsRemoved || {}), ...Object.keys(R.attemptsRemoved || {})]).forEach(k => {
+    const t = Math.max(Number((L.attemptsRemoved || {})[k]) || 0, Number((R.attemptsRemoved || {})[k]) || 0);
+    if (t > 0) attemptsRemoved[k] = t;
+  });
   const attempts = {};
   new Set([...Object.keys(L.attempts || {}), ...Object.keys(R.attempts || {})]).forEach(k => {
-    attempts[k] = mergeAttemptEntry((L.attempts || {})[k], (R.attempts || {})[k]);
+    const merged = mergeAttemptEntry((L.attempts || {})[k], (R.attempts || {})[k]);
+    const ts = Number(merged.updatedTs) || Date.parse(merged.updated || '') || 0;
+    const rm = Number(attemptsRemoved[k]) || 0;
+    if (rm && rm > ts) return; // 重做/删除发生在这条作答之后：删除胜出，不让旧记录复活
+    attempts[k] = merged;
+    delete attemptsRemoved[k]; // 已有更新的作答，墓碑失效
   });
   const grammar = {};
   new Set([...Object.keys(L.grammar || {}), ...Object.keys(R.grammar || {})]).forEach(k => {
@@ -4546,6 +4567,7 @@ function mergeStudyState(localS, remoteS) {
     words,
     grammar,
     attempts,
+    attemptsRemoved,
     mockHistory,
     mock: L.mock || null,
     plan: { start, days },
@@ -4570,6 +4592,7 @@ function buildSyncPayload() {
     words: S.words || {},
     grammar: S.grammar || {},
     attempts: S.attempts || {},
+    attemptsRemoved: S.attemptsRemoved || {},
     mockHistory: Array.isArray(S.mockHistory) ? S.mockHistory : [],
     plan: S.plan || { start: todayISO(), days: {} },
     daily: S.daily || {},
@@ -4593,6 +4616,7 @@ function applyMergedEnvelope(env, mode = 'merge') {
       words: remoteState.words || {},
       grammar: remoteState.grammar || {},
       attempts: remoteState.attempts || {},
+      attemptsRemoved: (remoteState.attemptsRemoved && typeof remoteState.attemptsRemoved === 'object') ? remoteState.attemptsRemoved : {},
       mockHistory: Array.isArray(remoteState.mockHistory) ? remoteState.mockHistory : [],
       plan: Object.assign({ start: todayISO(), days: {} }, remoteState.plan || {}),
       daily: remoteState.daily || {},
@@ -4605,7 +4629,12 @@ function applyMergedEnvelope(env, mode = 'merge') {
   }
   syncLastHash = studyContentHash(S);
   try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) {}
-  renderPage(S.current || 'home', { keep: true, keepModal: true });
+  // 后台同步重绘时，如果用户正在题目输入框里打字，就先不重绘页面，避免打断输入
+  const ae = document.activeElement;
+  const editing = !!(ae && ae.id && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA') &&
+    String(ae.value || '').length > 0 && ae.closest && ae.closest('#stage'));
+  if (editing) updateGlobalUI();
+  else renderPage(S.current || 'home', { keep: true, keepModal: true });
   if ($('#wordModal') && $('#wordModal').classList.contains('open') && currentModalWordId) {
     refreshWordModalInPlace(currentModalWordId);
   }
