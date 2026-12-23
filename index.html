@@ -1588,8 +1588,84 @@ th{background:var(--paper-2);color:var(--ink-2)}
   .tama-hero-banner .th-right{margin-top:0;align-items:center}
   .tama-mascot-svg{width:96px;height:86px}
 }
+/* ===== Speech (TTS) Pronunciation Controls ===== */
+.tts-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  background:var(--paper-2);border:1.5px solid var(--line);border-radius:14px;
+  padding:7px 11px;margin-bottom:12px;
+}
+.tts-group{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+.tts-label{font-size:11px;font-weight:700;color:var(--muted);margin-right:2px}
+.tts-pill{
+  border:1.5px solid var(--line-2);background:var(--paper);
+  border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700;
+  color:var(--ink-2);transition:background .12s,border-color .12s,color .12s;
+}
+.tts-pill:hover{background:var(--pink-soft);border-color:var(--pink-border);color:var(--pink-ink)}
+.tts-pill.active{
+  background:var(--mint-pill);border-color:var(--mint-border);color:var(--mint-ink);
+  box-shadow:0 1px 0 rgba(130,180,140,.22);
+}
+.speak-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  border:1.5px solid var(--sky-border);background:#eaf5fd;color:#305575;
+  border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700;
+  line-height:1.35;cursor:pointer;flex:none;white-space:nowrap;
+  box-shadow:0 2px 0 rgba(158,203,232,.25);
+  transition:transform .1s,background .14s,border-color .14s;
+}
+.speak-btn:hover{background:var(--pink-soft);border-color:var(--pink-border);color:var(--pink-ink)}
+.speak-btn:active{transform:translateY(1px);box-shadow:none}
+.speak-btn.icon{
+  width:26px;height:26px;padding:0;font-size:12px;border-radius:50%;
+  box-shadow:0 1px 0 rgba(158,203,232,.22);
+}
+.speak-btn.slow{
+  background:var(--yellow-card);border-color:var(--yellow-border);color:var(--yellow-ink);
+  box-shadow:0 2px 0 rgba(236,213,141,.35);
+}
+.speak-btn.slow:hover{background:#ffe89e;border-color:#d8ba63;color:#52390b}
+.speak-btn.is-speaking{
+  background:var(--pink-btn)!important;border-color:var(--pink-btn-border)!important;
+  color:#4a3039!important;animation:ttsPulse .85s ease-in-out infinite;
+}
+@keyframes ttsPulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.08)}
+}
+.wd-word-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wd-head-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;flex-wrap:wrap}
+.wd-head-row h4{margin-bottom:0}
+.wd-colloc-list{list-style:none!important;padding-left:0!important;margin:0;display:grid;gap:2px}
+.wd-colloc-item{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:5px 0;border-bottom:1px dashed var(--line);font-size:13px;line-height:1.5;
+}
+.wd-colloc-item:last-child{border-bottom:none}
+.wd-deriv-list{list-style:none!important;padding-left:0!important;margin:0;display:grid;gap:3px}
+.wd-deriv-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.wd-deriv-item:last-child{border-bottom:none}
+.wd-syn-wrap{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.wd-syn-chip{
+  display:inline-flex;align-items:center;gap:4px;
+  background:var(--paper);border:1px solid var(--line);border-radius:999px;
+  padding:2px 4px 2px 9px;font-size:12.5px;
+}
+.wd-syn-chip .speak-btn.icon{width:22px;height:22px;font-size:10.5px}
+.wd-ex-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.conflict-item{align-items:center;justify-content:space-between}
+.conflict-item .ci-main{display:flex;gap:8px;align-items:flex-start;flex:1;min-width:0}
+.wc-word-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bank-row{grid-template-columns:minmax(150px,195px) 130px 1fr}
+.bank-word-cell{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.bank-word-cell .speak-btn.icon{width:23px;height:23px;font-size:10.5px}
+.test-prompt-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+@media (max-width:700px){
+  .bank-row{grid-template-columns:minmax(125px,1fr) auto;gap:3px 8px}
+  .wd-ex-row{flex-direction:column}
+}
 @media print{
-  .tama-deck,.th-mascot-btn{display:none!important}
+  .tama-deck,.th-mascot-btn,.tts-bar,.speak-btn{display:none!important}
   body{background:#fff;background-image:none}
 }
 </style>
@@ -1907,11 +1983,15 @@ function openModal(id) {
   document.body.style.overflow = 'hidden';
 }
 function closeModal(id) {
+  if (typeof stopSpeech === 'function') stopSpeech();
   const m = $('#' + id); if (!m) return;
   m.classList.remove('open'); m.setAttribute('aria-hidden', 'true');
   if (!$$('.modal.open').length) document.body.style.overflow = '';
 }
-function closeAllModals() { $$('.modal.open').forEach(m => closeModal(m.id)); }
+function closeAllModals() {
+  if (typeof stopSpeech === 'function') stopSpeech();
+  $$('.modal.open').forEach(m => closeModal(m.id));
+}
 
 /* ---------- global UI ---------- */
 function buildSideNav() {
@@ -1960,6 +2040,7 @@ let AFTER = {};
 function navigate(id, opts = {}) {
   if (!PAGE_MAP[id]) id = 'home';
   if (typeof stopMockTimer === 'function') stopMockTimer();
+  if (typeof stopSpeech === 'function') stopSpeech();
   if (S.current && S.current !== id) S.scroll[S.current] = scrollRatio();
   S.current = id; S.visited[id] = true;
   if (id === 'plan' && !opts.keepDay) { UI.planDay = currentDayNum(); UI.planWeek = Math.ceil(UI.planDay / 7); }
@@ -2283,31 +2364,43 @@ const SCOPE_LABEL = { due: '到期复习', wrong: '错词重测', all: '全部�
 function wordCard(w) {
   const st = wState(w.id).status;
   return `<div class="word-card" data-action="open-word" data-id="${w.id}" role="button" tabindex="0">
-    <div class="wc-top"><div><div class="wc-word">${esc(w.w)}</div><div class="wc-ph">${esc(w.ph)} · ${esc(w.pos)}</div></div><span class="wc-level">${star(w.level)}</span></div>
+    <div class="wc-top"><div><div class="wc-word-row"><span class="wc-word">${esc(w.w)}</span>${speakBtnHtml(w.w, { icon: true, title: '朗读单词 ' + w.w })}</div><div class="wc-ph">${esc(w.ph)} · ${esc(w.pos)}</div></div><span class="wc-level">${star(w.level)}</span></div>
     <div class="wc-core">${esc(w.core)}</div>
     <div class="wc-foot">${statusPill(st)}<span>${esc(w.tags.slice(0, 2).join(' · '))}</span></div>
   </div>`;
 }
 function wordDetailHtml(w) {
   const st = wState(w.id).status;
-  const conf = w.conf.length ? w.conf.map(c => `<div class="conflict-item"><b>${esc(c.w)}</b><span>${esc(c.diff)}</span></div>`).join('') : '<span class="muted">暂无</span>';
+  const collocEnList = (w.colloc || []).map(c => extractEnglishForTTS(c)).filter(Boolean);
+  const collocHtml = (w.colloc || []).map(c => {
+    const en = extractEnglishForTTS(c);
+    return `<li class="wd-colloc-item"><span class="en">${esc(c)}</span>${en ? speakBtnHtml(en, { icon: true, title: '朗读搭配：' + en }) : ''}</li>`;
+  }).join('');
+  const derivHtml = (w.deriv || []).map(c => {
+    const en = extractEnglishForTTS(c, true);
+    return `<li class="wd-deriv-item"><span>${esc(c)}</span>${en ? speakBtnHtml(en, { icon: true, title: '朗读派生词：' + en }) : ''}</li>`;
+  }).join('');
+  const synHtml = (w.syn || []).length ? `<div class="wd-syn-wrap">${w.syn.map(s => `<span class="wd-syn-chip"><span class="en">${esc(s)}</span>${speakBtnHtml(s, { icon: true, title: '朗读同义词：' + s })}</span>`).join('')}</div>` : '<span class="muted">暂无</span>';
+  const antHtml = (w.ant || []).length ? `<div class="wd-syn-wrap">${w.ant.map(s => `<span class="wd-syn-chip"><span class="en">${esc(s)}</span>${speakBtnHtml(s, { icon: true, title: '朗读反义词：' + s })}</span>`).join('')}</div>` : '<span class="muted">暂无</span>';
+  const conf = w.conf.length ? w.conf.map(c => `<div class="conflict-item"><div class="ci-main"><b>${esc(c.w)}</b><span>${esc(c.diff)}</span></div>${speakBtnHtml(c.w, { icon: true, title: '朗读易混词：' + c.w })}</div>`).join('') : '<span class="muted">暂无</span>';
   const btns = [['new', '未学习'], ['learning', '学习中'], ['mastered', '已掌握'], ['forgotten', '易遗忘'], ['wrong', '错词']]
     .map(([k, l]) => `<button type="button" class="btn sm ${st === k ? 'primary' : ''}" data-action="set-word" data-id="${w.id}" data-status="${k}">${l}</button>`).join('');
   return `
+  ${ttsToolbarHtml()}
   <div class="wd-hero">
-    <div><h2>${esc(w.w)}</h2><div class="wd-ph">${esc(w.ph)} · ${esc(w.pos)} · ${wordLevelLabel(w.level)}</div><div class="wd-core">${esc(w.core)}</div></div>
+    <div><div class="wd-word-row"><h2>${esc(w.w)}</h2>${speakBtnHtml(w.w, { label: '🔊 读单词', title: '朗读单词 ' + w.w })}</div><div class="wd-ph">${esc(w.ph)} · ${esc(w.pos)} · ${wordLevelLabel(w.level)}</div><div class="wd-core">${esc(w.core)}</div></div>
     <div style="text-align:right"><div class="mb8">${statusPill(st)}</div><button type="button" class="btn sm ${isFav('w:' + w.id) ? 'success' : ''}" data-action="fav" data-fid="w:${w.id}" data-title="${esc(w.w + ' · ' + w.core)}" data-page="vocab" data-sub="${esc(w.ph)}">${isFav('w:' + w.id) ? '★ 已收藏' : '☆ 收藏'}</button></div>
   </div>
   <div class="note purple mb12"><b>学习状态：</b><div class="btn-row mt8">${btns}</div></div>
   <div class="wd-grid">
     <div class="wd-block"><h4>常见词义</h4><p>${esc(w.meanings)}</p></div>
     <div class="wd-block"><h4>PETS-3 考法 / 真题用法</h4><p>${esc(w.exam)}</p></div>
-    <div class="wd-block"><h4>高频搭配</h4><ul>${w.colloc.map(c => `<li><span class="en">${esc(c)}</span></li>`).join('')}</ul></div>
-    <div class="wd-block"><h4>派生词</h4><ul>${w.deriv.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>
-    <div class="wd-block"><h4>同义词</h4><p class="en">${esc(w.syn.join(' / '))}</p></div>
-    <div class="wd-block"><h4>反义词</h4><p class="en">${esc(w.ant.join(' / '))}</p></div>
+    <div class="wd-block"><div class="wd-head-row"><h4>高频搭配</h4>${collocEnList.length ? `<button type="button" class="speak-btn" data-speak-seq="${esc(JSON.stringify(collocEnList))}" title="按顺序连读全部搭配">🔊 连读</button>` : ''}</div><ul class="wd-colloc-list">${collocHtml}</ul></div>
+    <div class="wd-block"><h4>派生词</h4><ul class="wd-deriv-list">${derivHtml}</ul></div>
+    <div class="wd-block"><h4>同义词</h4>${synHtml}</div>
+    <div class="wd-block"><h4>反义词</h4>${antHtml}</div>
     <div class="wd-block wd-full"><h4>易混淆单词</h4><div class="conflict-list">${conf}</div></div>
-    <div class="wd-block wd-full"><h4>例句</h4><p class="wd-ex">${esc(w.ex)}</p><p class="small muted mt8">${esc(w.exZh)}</p></div>
+    <div class="wd-block wd-full"><div class="wd-head-row"><h4>例句</h4><div class="flex" style="gap:6px">${speakBtnHtml(w.ex, { label: '🔊 读例句', title: '朗读例句' })}${speakBtnHtml(w.ex, { label: '🐢 慢读', slow: true, title: '慢速朗读例句' })}</div></div><p class="wd-ex">${esc(w.ex)}</p><p class="small muted mt8">${esc(w.exZh)}</p></div>
     <div class="wd-block wd-full"><h4>记忆技巧</h4><p>${esc(w.mem)}</p></div>
   </div>`;
 }
@@ -2321,10 +2414,11 @@ function openWordModal(id) {
     const row = P.wordbank.find(x => x[0].toLowerCase() === id) || P.wordbank.find(x => x[0].toLowerCase().startsWith(id));
     if (!row) { toast('词库中未找到该词'); return; }
     $('#wordModalTitle').textContent = '大纲词库 · ' + row[0];
-    $('#wordModalBody').innerHTML = `<div class="wd-hero"><div><h2>${esc(row[0])}</h2><div class="wd-ph">${esc(row[1])}</div><div class="wd-core">${esc(row[2])}</div></div></div>
+    $('#wordModalBody').innerHTML = `${ttsToolbarHtml()}<div class="wd-hero"><div><div class="wd-word-row"><h2>${esc(row[0])}</h2>${speakBtnHtml(row[0], { label: '🔊 读单词', title: '朗读单词 ' + row[0] })}</div><div class="wd-ph">${esc(row[1])}</div><div class="wd-core">${esc(row[2])}</div></div></div>
       <div class="note orange"><b>大纲词库速查：</b>这个词条来自上传的乱序词汇 PDF，仅提供音标与简明释义。需要搭配、派生词、易混辨析和真题用法，请学习 72 个精讲高频词。</div>`;
   }
   openModal('wordModal');
+  syncTtsControls();
 }
 
 /* ---------- test generation ---------- */
@@ -2430,15 +2524,21 @@ function renderTestBox() {
     body = `<input class="test-input" id="testInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入英文单词，按 Enter 提交" value="${answered ? esc(ans.user) : ''}" ${answered ? 'disabled' : ''}>
       ${answered ? '' : '<div class="btn-row mt12"><button type="button" class="btn primary" data-action="submit-test-input">提交答案</button><span class="small muted">不区分大小写；拼写必须完全正确</span></div>'}`;
   }
+  const wObj = WORD_MAP[q.wid];
+  const promptSpeak = (q.type === 'en2zh' || q.type === 'pos' || q.type === 'spelling') && wObj
+    ? speakBtnHtml(wObj.w, { label: '🔊 听发音', title: '朗读单词发音' })
+    : '';
   let fb = '';
   if (answered) {
+    const exBtn = wObj && wObj.ex ? speakBtnHtml(wObj.ex, { label: '🔊 读例句', title: '朗读答案例句' }) : '';
+    const wordBtn = wObj ? speakBtnHtml(wObj.w, { label: '🔊 读单词', title: '朗读正确答案' }) : '';
     fb = `<div class="feedback ${ans.correct ? 'ok' : 'bad'}"><b>${ans.correct ? '✓ 正确' : '✗ 答错了'}</b>　${ans.correct ? '' : `你的答案：<span class="en">${esc(ans.user)}</span>　正确答案：<span class="en">${esc(q.answer)}</span><br>`}${esc(q.explain)}</div>
-      <div class="btn-row mt12"><button type="button" class="btn primary" data-action="next-test">${t.idx === t.questions.length - 1 ? '查看结果 →' : '下一题 →'}</button></div>`;
+      <div class="btn-row mt12">${wordBtn}${exBtn}<button type="button" class="btn primary" data-action="next-test">${t.idx === t.questions.length - 1 ? '查看结果 →' : '下一题 →'}</button></div>`;
   }
   return `<div class="test-box">
     <div class="test-meta"><span class="pill">第 ${t.idx + 1} / ${t.questions.length} 题 · ${esc(TYPE_LABEL[t.type] || t.type)}</span><span class="small muted">范围：${esc(SCOPE_LABEL[t.scope] || t.scope)}</span></div>
     <div class="test-progress">${bars}</div>
-    <div class="test-prompt">${esc(q.prompt)}</div><div class="test-sub">${esc(q.sub)}</div>
+    <div class="test-prompt-row"><div class="test-prompt">${esc(q.prompt)}</div>${promptSpeak}</div><div class="test-sub">${esc(q.sub)}</div>
     ${body}${fb}
   </div>`;
 }
@@ -2455,7 +2555,7 @@ function bankHtml() {
   const part = list.slice(UI.bankPage * size, UI.bankPage * size + size);
   return {
     count: `<span class="small muted">共 <b>${list.length}</b> 条${UI.bankQuery ? `，匹配“${esc(UI.bankQuery)}”` : '，显示前 30 条；输入英文或中文搜索'}</span>`,
-    rows: part.length ? part.map(x => `<div class="bank-row"><b>${esc(x[0])}</b><span class="b-ph">${esc(x[1])}</span><span class="b-def">${esc(x[2])}</span></div>`).join('') : emptyBox('没有匹配词条', '试试输入英文单词或中文释义关键词。'),
+    rows: part.length ? part.map(x => `<div class="bank-row"><span class="bank-word-cell"><b>${esc(x[0])}</b>${speakBtnHtml(x[0], { icon: true, title: '朗读 ' + x[0] })}</span><span class="b-ph">${esc(x[1])}</span><span class="b-def">${esc(x[2])}</span></div>`).join('') : emptyBox('没有匹配词条', '试试输入英文单词或中文释义关键词。'),
     pager: `<button type="button" class="btn sm" data-action="bank-prev" ${UI.bankPage <= 0 ? 'disabled' : ''}>← 上一页</button><span>第 ${UI.bankPage + 1} / ${pages} 页</span><button type="button" class="btn sm" data-action="bank-next" ${UI.bankPage >= pages - 1 ? 'disabled' : ''}>下一页 →</button>`
   };
 }
@@ -2477,7 +2577,7 @@ function updateWordGrid() {
 function renderVocabOverview() {
   const c = wordCounts();
   const due = dueWords();
-  const dueHtml = due.length ? due.slice(0, 12).map(w => `<div class="flex" style="justify-content:space-between;border-bottom:1px dashed var(--line);padding:7px 0"><div><b class="en" style="color:var(--primary-ink)">${esc(w.w)}</b> <span class="small muted">${esc(w.core)}</span></div><button type="button" class="btn sm soft" data-action="open-word" data-id="${w.id}">看词卡</button></div>`).join('') : emptyBox('今天没有到期词', '学新词后，系统会按 1 / 3 / 7 / 14 天安排复习；已掌握词 14 天后也会再抽查。');
+  const dueHtml = due.length ? due.slice(0, 12).map(w => `<div class="flex" style="justify-content:space-between;border-bottom:1px dashed var(--line);padding:7px 0"><div class="flex" style="gap:6px">${speakBtnHtml(w.w, { icon: true, title: '朗读 ' + w.w })}<b class="en" style="color:var(--primary-ink)">${esc(w.w)}</b> <span class="small muted">${esc(w.core)}</span></div><button type="button" class="btn sm soft" data-action="open-word" data-id="${w.id}">看词卡</button></div>`).join('') : emptyBox('今天没有到期词', '学新词后，系统会按 1 / 3 / 7 / 14 天安排复习；已掌握词 14 天后也会再抽查。');
   return `
   <div class="grid-2">
     <div class="card">
@@ -2533,8 +2633,8 @@ function renderVocabTest() {
 }
 function renderVocabConf() {
   const items = WORDS.filter(w => w.conf.length).map(w => `<div class="card">
-    <div class="between"><div><b class="en" style="font-size:18px;color:var(--primary-ink)">${esc(w.w)}</b> <span class="small muted">${esc(w.ph)} · ${esc(w.core)}</span></div>${statusPill(wState(w.id).status)}</div>
-    <div class="conflict-list mt12">${w.conf.map(c => `<div class="conflict-item"><b>${esc(c.w)}</b><span>${esc(c.diff)}</span></div>`).join('')}</div>
+    <div class="between"><div class="flex" style="gap:6px">${speakBtnHtml(w.w, { icon: true, title: '朗读 ' + w.w })}<b class="en" style="font-size:18px;color:var(--primary-ink)">${esc(w.w)}</b> <span class="small muted">${esc(w.ph)} · ${esc(w.core)}</span></div>${statusPill(wState(w.id).status)}</div>
+    <div class="conflict-list mt12">${w.conf.map(c => `<div class="conflict-item"><div class="ci-main"><b>${esc(c.w)}</b><span>${esc(c.diff)}</span></div>${speakBtnHtml(c.w, { icon: true, title: '朗读 ' + c.w })}</div>`).join('')}</div>
     <div class="btn-row mt12"><button type="button" class="btn sm soft" data-action="open-word" data-id="${w.id}">看完整词卡</button><button type="button" class="btn sm ghost" data-action="start-conf-test" data-id="${w.id}">测这组易混词</button></div>
   </div>`).join('');
   return `<div class="note orange mb12"><b>易混词怎么考：</b>完形常把形近/义近词放在四个选项里；阅读里则靠搭配和词性区分。先记“区别点”，再记例句，不要只背中文。</div><div class="grid-2">${items}</div>`;
@@ -3644,6 +3744,35 @@ document.addEventListener('click', e => {
   if (closeEl) { closeModal(closeEl.dataset.close); return; }
   if (e.target.classList.contains('modal')) { closeAllModals(); return; }
 
+  const speakEl = e.target.closest('[data-speak]');
+  if (speakEl) {
+    e.preventDefault(); e.stopPropagation();
+    speakText(speakEl.dataset.speak, { btn: speakEl, rate: speakEl.dataset.speakSlow ? 0.72 : undefined });
+    return;
+  }
+  const speakSeqEl = e.target.closest('[data-speak-seq]');
+  if (speakSeqEl) {
+    e.preventDefault(); e.stopPropagation();
+    try { speakSequence(JSON.parse(speakSeqEl.dataset.speakSeq || '[]'), { btn: speakSeqEl }); } catch (err) {}
+    return;
+  }
+  const ttsAccEl = e.target.closest('[data-tts-accent]');
+  if (ttsAccEl) {
+    e.preventDefault(); e.stopPropagation();
+    saveTtsAccent(ttsAccEl.dataset.ttsAccent);
+    syncTtsControls();
+    toast(ttsAccEl.dataset.ttsAccent === 'en-GB' ? '已切换为英音 (UK)' : '已切换为美音 (US)');
+    return;
+  }
+  const ttsRateEl = e.target.closest('[data-tts-rate]');
+  if (ttsRateEl) {
+    e.preventDefault(); e.stopPropagation();
+    saveTtsRate(ttsRateEl.dataset.ttsRate);
+    syncTtsControls();
+    toast(ttsRateEl.dataset.ttsRate === 'slow' ? '默认语速：慢速 (0.72x)' : '默认语速：正常 (0.95x)');
+    return;
+  }
+
   const gotoEl = e.target.closest('[data-goto]');
   if (gotoEl) {
     const target = gotoEl.dataset.goto;
@@ -3890,6 +4019,143 @@ function bindStatic() {
     if (document.hidden) return;
     const key = todayISO(); const rec = S.daily[key] || { seconds: 0 }; rec.seconds += 30; S.daily[key] = rec; saveSoon();
   }, 30000);
+}
+
+/* ---------- Speech (TTS) pronunciation ---------- */
+const TTS_ACCENT_KEY = 'pets3_tts_accent';
+const TTS_RATE_KEY = 'pets3_tts_rate';
+let ttsRunId = 0;
+let ttsActiveBtn = null;
+let ttsSeqTimer = null;
+let ttsVoicesCache = [];
+
+function refreshTtsVoices() {
+  try {
+    if ('speechSynthesis' in window) ttsVoicesCache = window.speechSynthesis.getVoices() || [];
+  } catch (e) {}
+}
+if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+  refreshTtsVoices();
+  try { window.speechSynthesis.onvoiceschanged = refreshTtsVoices; } catch (e) {}
+}
+function loadTtsAccent() {
+  try { return localStorage.getItem(TTS_ACCENT_KEY) === 'en-GB' ? 'en-GB' : 'en-US'; } catch (e) { return 'en-US'; }
+}
+function saveTtsAccent(v) {
+  try { localStorage.setItem(TTS_ACCENT_KEY, v === 'en-GB' ? 'en-GB' : 'en-US'); } catch (e) {}
+}
+function loadTtsRate() {
+  try { return localStorage.getItem(TTS_RATE_KEY) === 'slow' ? 'slow' : 'normal'; } catch (e) { return 'normal'; }
+}
+function saveTtsRate(v) {
+  try { localStorage.setItem(TTS_RATE_KEY, v === 'slow' ? 'slow' : 'normal'); } catch (e) {}
+}
+function extractEnglishForTTS(raw, stripPos = false) {
+  let s = String(raw || '').trim();
+  const cjkIdx = s.search(/[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/);
+  if (cjkIdx >= 0) s = s.slice(0, cjkIdx);
+  s = s.replace(/\([^)]*\)/g, ' ');
+  s = s.replace(/\bsb\.'s\b/gi, "somebody's").replace(/\bsb\.?(?=\s|$)/gi, 'somebody');
+  s = s.replace(/\bsth\.?(?=\s|$)/gi, 'something');
+  s = s.replace(/\s*\/\s*/g, ' or ').replace(/[~…]+/g, ' ');
+  if (stripPos) s = s.replace(/\b(?:n|v|vt|vi|adj|adv|prep|conj|pron|num|art)\.\s*$/gi, '');
+  return s.replace(/\s+/g, ' ').trim();
+}
+function pickEnglishVoice(accent) {
+  refreshTtsVoices();
+  if (!ttsVoicesCache.length) return null;
+  const target = (accent || 'en-US').toLowerCase();
+  const norm = v => (v.lang || '').replace('_', '-').toLowerCase();
+  const preferred = target === 'en-gb'
+    ? ['google uk english female', 'google uk english male', 'libby', 'sonia', 'daniel', 'serena']
+    : ['google us english', 'aria', 'jenny', 'samantha', 'alex', 'zira'];
+  const exact = ttsVoicesCache.filter(v => norm(v) === target || norm(v).startsWith(target));
+  for (const name of preferred) {
+    const hit = exact.find(v => (v.name || '').toLowerCase().includes(name));
+    if (hit) return hit;
+  }
+  if (exact.length) return exact[0];
+  return ttsVoicesCache.find(v => norm(v).startsWith('en')) || null;
+}
+function clearTtsHighlight() {
+  if (ttsActiveBtn) { ttsActiveBtn.classList.remove('is-speaking'); ttsActiveBtn = null; }
+}
+function stopSpeech() {
+  ttsRunId++;
+  clearTimeout(ttsSeqTimer);
+  clearTtsHighlight();
+  try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+}
+function speakText(text, opts = {}) {
+  if (!('speechSynthesis' in window)) { toast('当前浏览器不支持语音朗读'); return; }
+  const cleaned = String(text || '').trim();
+  if (!cleaned) return;
+  if (opts.btn && opts.btn === ttsActiveBtn) { stopSpeech(); return; }
+  stopSpeech();
+  const runId = ttsRunId;
+  const accent = opts.accent || loadTtsAccent();
+  const rate = opts.rate || (loadTtsRate() === 'slow' ? 0.72 : 0.95);
+  const u = new SpeechSynthesisUtterance(cleaned);
+  u.lang = accent;
+  u.rate = rate;
+  const voice = pickEnglishVoice(accent);
+  if (voice) u.voice = voice;
+  if (opts.btn) { ttsActiveBtn = opts.btn; opts.btn.classList.add('is-speaking'); }
+  u.onend = () => { if (runId === ttsRunId) clearTtsHighlight(); };
+  u.onerror = () => { if (runId === ttsRunId) clearTtsHighlight(); };
+  try { window.speechSynthesis.speak(u); } catch (e) { clearTtsHighlight(); toast('语音播报失败，请重试'); }
+}
+function speakSequence(items, opts = {}) {
+  if (!('speechSynthesis' in window)) { toast('当前浏览器不支持语音朗读'); return; }
+  const list = (Array.isArray(items) ? items : []).map(x => String(x || '').trim()).filter(Boolean);
+  if (!list.length) return;
+  if (opts.btn && opts.btn === ttsActiveBtn) { stopSpeech(); return; }
+  stopSpeech();
+  const runId = ttsRunId;
+  const accent = opts.accent || loadTtsAccent();
+  const rate = opts.rate || (loadTtsRate() === 'slow' ? 0.72 : 0.95);
+  const voice = pickEnglishVoice(accent);
+  if (opts.btn) { ttsActiveBtn = opts.btn; opts.btn.classList.add('is-speaking'); }
+  let idx = 0;
+  function next() {
+    if (runId !== ttsRunId) return;
+    if (idx >= list.length) { clearTtsHighlight(); return; }
+    const u = new SpeechSynthesisUtterance(list[idx++]);
+    u.lang = accent; u.rate = rate;
+    if (voice) u.voice = voice;
+    u.onend = () => { if (runId === ttsRunId) ttsSeqTimer = setTimeout(next, 320); };
+    u.onerror = () => { if (runId === ttsRunId) clearTtsHighlight(); };
+    try { window.speechSynthesis.speak(u); } catch (e) { clearTtsHighlight(); }
+  }
+  next();
+}
+function syncTtsControls() {
+  const acc = loadTtsAccent(), rate = loadTtsRate();
+  $$('[data-tts-accent]').forEach(b => b.classList.toggle('active', b.dataset.ttsAccent === acc));
+  $$('[data-tts-rate]').forEach(b => b.classList.toggle('active', b.dataset.ttsRate === rate));
+}
+function ttsToolbarHtml() {
+  const acc = loadTtsAccent(), rate = loadTtsRate();
+  return `<div class="tts-bar" role="group" aria-label="发音设置">
+    <div class="tts-group"><span class="tts-label">🔊 发音</span>
+      <button type="button" class="tts-pill ${acc === 'en-US' ? 'active' : ''}" data-tts-accent="en-US">美音 US</button>
+      <button type="button" class="tts-pill ${acc === 'en-GB' ? 'active' : ''}" data-tts-accent="en-GB">英音 UK</button>
+    </div>
+    <div class="tts-group"><span class="tts-label">语速</span>
+      <button type="button" class="tts-pill ${rate === 'normal' ? 'active' : ''}" data-tts-rate="normal">正常</button>
+      <button type="button" class="tts-pill ${rate === 'slow' ? 'active' : ''}" data-tts-rate="slow">慢速</button>
+    </div>
+  </div>`;
+}
+function speakBtnHtml(text, opts = {}) {
+  const cls = ['speak-btn'];
+  if (opts.icon) cls.push('icon');
+  if (opts.slow) cls.push('slow');
+  if (opts.cls) cls.push(opts.cls);
+  const label = opts.icon ? '🔊' : (opts.label || '🔊 发音');
+  const title = opts.title || ('朗读：' + text);
+  const slowAttr = opts.slow ? ' data-speak-slow="1"' : '';
+  return `<button type="button" class="${cls.join(' ')}" data-speak="${esc(text)}"${slowAttr} title="${esc(title)}" aria-label="${esc(title)}">${label}</button>`;
 }
 
 /* ---------- Tamagotchi (拓麻歌子) companion ---------- */
