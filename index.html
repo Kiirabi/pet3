@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>PETS-3 八周冲刺复习系统 · 60分目标</title>
+<title>pet3英语学习冲刺</title>
 <style>
 /* PETS-3 8-week sprint — warm paper + deep indigo */
 :root{
@@ -712,7 +712,7 @@ td b{color:var(--primary-ink)}
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="PETS3冲刺">
+<meta name="apple-mobile-web-app-title" content="pet3英语学习冲刺">
 <style id="pwa-style">
 /* ===== PWA layer — injected by build_pwa() ===== */
 .pwa-install{position:fixed;right:18px;bottom:86px;z-index:70;display:none;align-items:center;gap:2px;background:linear-gradient(145deg,var(--primary),#5b57b8);border-radius:999px;box-shadow:0 10px 26px rgba(63,61,143,.32);padding:3px 4px 3px 3px}
@@ -1717,10 +1717,34 @@ th{background:var(--paper-2);color:var(--ink-2)}
   background:var(--paper);color:var(--ink);resize:vertical;word-break:break-all;outline:none;
 }
 .sync-divider{height:1px;border-top:1px dashed var(--line-2);margin:12px 0}
+/* ===== Inline Memory Tip in Word Modal Hero ===== */
+.wd-hero{align-items:stretch;gap:14px}
+.wd-hero-main{flex:0 1 auto;min-width:190px}
+.wd-mem-inline{
+  flex:1 1 240px;
+  background:var(--yellow-card);
+  border:1.5px solid var(--yellow-border);
+  border-radius:14px;
+  padding:10px 13px;
+  color:var(--yellow-ink);
+  font-size:13px;line-height:1.6;
+  align-self:center;
+  box-shadow:0 2px 0 rgba(236,213,141,.35);
+}
+.wd-mem-inline b{
+  display:block;font-size:11.5px;color:var(--orange);
+  margin-bottom:3px;letter-spacing:.04em;
+}
+.wd-hero-side{
+  flex:none;text-align:right;
+  display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:6px;
+}
 @media (max-width:700px){
   .bank-row{grid-template-columns:minmax(125px,1fr) auto;gap:3px 8px}
   .wd-ex-row{flex-direction:column}
   #syncBtnLabel{display:none}
+  .wd-hero-side{flex-direction:row;align-items:center;width:100%;justify-content:space-between}
+  .wd-mem-inline{width:100%;flex:none;align-self:stretch}
 }
 @media (max-width:480px){
   .brand-mark{width:32px;height:32px;padding:2px}
@@ -1742,7 +1766,7 @@ th{background:var(--paper-2);color:var(--ink-2)}
   <button type="button" class="icon-btn" id="menuBtn" aria-label="打开目录">☰</button>
   <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="回到首页">
     <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 58"><path d="M18 16 C18 6, 46 6, 46 16 C51 18, 56 26, 56 31 C56 35, 51 37, 47 36 C47 45, 42 49, 39 49 L39 53 C39 55, 34 55, 34 53 L34 49 L30 49 L30 53 C30 55, 25 55, 25 53 L25 49 C20 49, 16 45, 16 36 C12 37, 8 35, 8 31 C8 26, 13 18, 18 16 Z" fill="#c7ea2c" stroke="#2c3e5a" stroke-width="3.2" stroke-linejoin="round"/><circle cx="24" cy="24" r="2.6" fill="#2c3e5a"/><circle cx="40" cy="24" r="2.6" fill="#2c3e5a"/><ellipse cx="19.5" cy="29" rx="3.2" ry="2" fill="#f7a4b9" opacity=".9"/><ellipse cx="44.5" cy="29" rx="3.2" ry="2" fill="#f7a4b9" opacity=".9"/><ellipse cx="32" cy="31" rx="8.5" ry="6.2" fill="#dff56a"/><ellipse cx="32" cy="31.5" rx="6" ry="4.2" fill="#324a6b"/></svg></span>
-    <div><b>PETS·3 八周冲刺</b><small>60 分冲刺 · 每日学习手账</small></div>
+    <div><b>pet3英语学习冲刺</b></div>
   </div>
   <div class="top-progress" title="全书阅读进度">
     <span>全书进度 <b id="topPct">0%</b></span>
@@ -2461,28 +2485,30 @@ function wordDetailHtml(w) {
     const en = extractEnglishForTTS(c, true);
     return `<li class="wd-deriv-item"><span>${esc(c)}</span>${en ? speakBtnHtml(en, { icon: true, title: '朗读派生词：' + en }) : ''}</li>`;
   }).join('');
-  const synHtml = (w.syn || []).length ? `<div class="wd-syn-wrap">${w.syn.map(s => `<span class="wd-syn-chip"><span class="en">${esc(s)}</span>${speakBtnHtml(s, { icon: true, title: '朗读同义词：' + s })}</span>`).join('')}</div>` : '<span class="muted">暂无</span>';
-  const antHtml = (w.ant || []).length ? `<div class="wd-syn-wrap">${w.ant.map(s => `<span class="wd-syn-chip"><span class="en">${esc(s)}</span>${speakBtnHtml(s, { icon: true, title: '朗读反义词：' + s })}</span>`).join('')}</div>` : '<span class="muted">暂无</span>';
+  const validSyn = (w.syn || []).filter(s => /[A-Za-z]/.test(s));
+  const validAnt = (w.ant || []).filter(s => /[A-Za-z]/.test(s));
+  const synHtml = validSyn.length ? `<div class="wd-syn-wrap">${validSyn.map(s => `<span class="wd-syn-chip"><span class="en">${esc(s)}</span>${speakBtnHtml(s, { icon: true, title: '朗读同义词：' + s })}</span>`).join('')}</div>` : '<span class="muted">暂无</span>';
+  const antHtml = validAnt.length ? `<div class="wd-syn-wrap">${validAnt.map(s => `<span class="wd-syn-chip"><span class="en">${esc(s)}</span>${speakBtnHtml(s, { icon: true, title: '朗读反义词：' + s })}</span>`).join('')}</div>` : '<span class="muted">暂无</span>';
   const conf = w.conf.length ? w.conf.map(c => `<div class="conflict-item"><div class="ci-main"><b>${esc(c.w)}</b><span>${esc(c.diff)}</span></div>${speakBtnHtml(c.w, { icon: true, title: '朗读易混词：' + c.w })}</div>`).join('') : '<span class="muted">暂无</span>';
   const btns = [['new', '未学习'], ['learning', '学习中'], ['mastered', '已掌握'], ['forgotten', '易遗忘'], ['wrong', '错词']]
     .map(([k, l]) => `<button type="button" class="btn sm ${st === k ? 'primary' : ''}" data-action="set-word" data-id="${w.id}" data-status="${k}">${l}</button>`).join('');
   return `
   ${ttsToolbarHtml()}
   <div class="wd-hero">
-    <div><div class="wd-word-row"><h2>${esc(w.w)}</h2>${speakBtnHtml(w.w, { label: '🔊 读单词', title: '朗读单词 ' + w.w })}</div><div class="wd-ph">${esc(w.ph)} · ${esc(w.pos)} · ${wordLevelLabel(w.level)}</div><div class="wd-core">${esc(w.core)}</div></div>
-    <div style="text-align:right"><div class="mb8">${statusPill(st)}</div><button type="button" class="btn sm ${isFav('w:' + w.id) ? 'success' : ''}" data-action="fav" data-fid="w:${w.id}" data-title="${esc(w.w + ' · ' + w.core)}" data-page="vocab" data-sub="${esc(w.ph)}">${isFav('w:' + w.id) ? '★ 已收藏' : '☆ 收藏'}</button></div>
+    <div class="wd-hero-main"><div class="wd-word-row"><h2>${esc(w.w)}</h2>${speakBtnHtml(w.w, { label: '🔊 读单词', title: '朗读单词 ' + w.w })}</div><div class="wd-ph">${esc(w.ph)} · ${esc(w.pos)} · ${wordLevelLabel(w.level)}</div><div class="wd-core">${esc(w.core)}</div></div>
+    ${w.mem ? `<div class="wd-mem-inline"><b>💡 记忆技巧</b>${esc(w.mem)}</div>` : ''}
+    <div class="wd-hero-side"><div>${statusPill(st)}</div><button type="button" class="btn sm ${isFav('w:' + w.id) ? 'success' : ''}" data-action="fav" data-fid="w:${w.id}" data-title="${esc(w.w + ' · ' + w.core)}" data-page="vocab" data-sub="${esc(w.ph)}">${isFav('w:' + w.id) ? '★ 已收藏' : '☆ 收藏'}</button></div>
   </div>
   <div class="note purple mb12"><b>学习状态：</b><div class="btn-row mt8">${btns}</div></div>
   <div class="wd-grid">
     <div class="wd-block"><h4>常见词义</h4><p>${esc(w.meanings)}</p></div>
     <div class="wd-block"><h4>PETS-3 考法 / 真题用法</h4><p>${esc(w.exam)}</p></div>
+    <div class="wd-block wd-full"><div class="wd-head-row"><h4>例句</h4><div class="flex" style="gap:6px">${speakBtnHtml(w.ex, { label: '🔊 读例句', title: '朗读例句' })}${speakBtnHtml(w.ex, { label: '🐢 慢读', slow: true, title: '慢速朗读例句' })}</div></div><p class="wd-ex">${esc(w.ex)}</p><p class="small muted mt8">${esc(w.exZh)}</p></div>
+    <div class="wd-block wd-full"><h4>易混淆单词</h4><div class="conflict-list">${conf}</div></div>
     <div class="wd-block"><div class="wd-head-row"><h4>高频搭配</h4>${collocEnList.length ? `<button type="button" class="speak-btn" data-speak-seq="${esc(JSON.stringify(collocEnList))}" title="按顺序连读全部搭配">🔊 连读</button>` : ''}</div><ul class="wd-colloc-list">${collocHtml}</ul></div>
     <div class="wd-block"><h4>派生词</h4><ul class="wd-deriv-list">${derivHtml}</ul></div>
     <div class="wd-block"><h4>同义词</h4>${synHtml}</div>
     <div class="wd-block"><h4>反义词</h4>${antHtml}</div>
-    <div class="wd-block wd-full"><h4>易混淆单词</h4><div class="conflict-list">${conf}</div></div>
-    <div class="wd-block wd-full"><div class="wd-head-row"><h4>例句</h4><div class="flex" style="gap:6px">${speakBtnHtml(w.ex, { label: '🔊 读例句', title: '朗读例句' })}${speakBtnHtml(w.ex, { label: '🐢 慢读', slow: true, title: '慢速朗读例句' })}</div></div><p class="wd-ex">${esc(w.ex)}</p><p class="small muted mt8">${esc(w.exZh)}</p></div>
-    <div class="wd-block wd-full"><h4>记忆技巧</h4><p>${esc(w.mem)}</p></div>
   </div>`;
 }
 function openWordModal(id) {
