@@ -704,7 +704,7 @@ td b{color:var(--primary-ink)}
 </style>
 
 <meta name="description" content="PETS-3 八周冲刺复习系统：高频词汇、语法、真题精讲、56 天计划、限时模考、错题统计与考前速记，离线可用。">
-<meta name="theme-color" content="#3f3d8f">
+<meta name="theme-color" content="#fdf8eb" id="metaThemeColor">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -786,6 +786,813 @@ td b{color:var(--primary-ink)}
 }
 
 </style>
+<script>(function(){try{var k=localStorage.getItem('pets3_tama_shell');var m={meadow:'meadow',sakura:'sakura',mint:'mint',lavender:'lavender',sky:'meadow',grape:'lavender'};document.documentElement.dataset.tamaShell=m[k]||'meadow';}catch(e){document.documentElement.dataset.tamaShell='meadow';}})();</script>
+<style id="tamagotchi-theme">
+/* ===== Kawaii Pastel Notebook Tamagotchi Theme ===== */
+:root,
+html[data-tama-shell="meadow"]{
+  --bg:#fdf8eb; --grid-line:rgba(215,196,162,.30);
+  --paper:#fffdf8; --paper-2:#faf4e6;
+  --ink:#4a3a30; --ink-2:#6e5c50; --muted:#9b897a; --faint:#baa99b;
+  --line:#ede3d2; --line-2:#dfd2bc;
+  --sky-top:#b4dff8; --sky-mid:#dbf1fd; --sky-border:#9ecbe8;
+  --grass-1:#a4e384; --grass-2:#8cd66d; --grass-3:#77c858;
+  --lav-card:#efe7fd; --lav-border:#d9c8f7; --lav-ink:#5a467d;
+  --pink-btn:#f8a4c1; --pink-btn-border:#df7fa2; --pink-btn-shadow:#de7ea1;
+  --pink-soft:#fde3ec; --pink-border:#f6c7d7; --pink-ink:#8c3455;
+  --yellow-card:#fff3c7; --yellow-border:#ecd58d; --yellow-ink:#6a4c16;
+  --mint-pill:#e7f6e9; --mint-border:#c5e5c9; --mint-ink:#487851;
+  --primary:#d9648d; --primary-2:#f495b5; --primary-3:#f7b3ca;
+  --primary-soft:#fde6ef; --primary-ink:#7d304e;
+  --lav:#f1eaff; --lav-ink:#5d4685;
+  --green:#3d7e53; --green-bg:#e4f6e8; --green-line:#b6dec0;
+  --orange:#9e6014; --orange-bg:#fff3d1; --orange-line:#ecd18d;
+  --red:#b64552; --red-bg:#fdecef; --red-line:#f1c0c7;
+  --btn-a:#ffe799; --btn-b:#f8a4c1; --btn-c:#cfead5;
+  --shadow:0 4px 14px rgba(130,100,75,.08);
+  --shadow-sm:0 2px 8px rgba(130,100,75,.06);
+  --shadow-lg:0 12px 32px rgba(110,82,60,.14);
+  --r:22px; --r-sm:14px;
+  --font-pixel:ui-monospace,"Cascadia Mono","Consolas","Courier New",monospace;
+}
+html[data-tama-shell="sakura"]{
+  --bg:#fff3f6; --grid-line:rgba(235,190,206,.30);
+  --paper:#fffdfe; --paper-2:#fdf4f6;
+  --sky-top:#ffd5e4; --sky-mid:#ffe9f1; --sky-border:#f3b8cd;
+  --grass-1:#bde69f; --grass-2:#a2d97e; --grass-3:#8bc867;
+  --lav-card:#f7e8fd; --lav-border:#e6caf5; --lav-ink:#6b4680;
+  --pink-btn:#ffb894; --pink-btn-border:#e5926b; --pink-btn-shadow:#dc8861;
+  --pink-soft:#ffe4ec; --pink-border:#f5bfd0; --pink-ink:#943354;
+  --yellow-card:#fff2cb; --yellow-border:#edd690; --yellow-ink:#6f4f18;
+  --mint-pill:#ffe8f0; --mint-border:#f6c2d3; --mint-ink:#9a3c5d;
+  --primary:#d95985; --primary-2:#f088aa; --primary-3:#f7adc6;
+  --primary-soft:#ffe6ef; --primary-ink:#872d4e;
+}
+html[data-tama-shell="mint"]{
+  --bg:#f1faf5; --grid-line:rgba(165,212,185,.28);
+  --paper:#fcfffd; --paper-2:#eef8f2;
+  --sky-top:#bfece0; --sky-mid:#e0f7f1; --sky-border:#9bd7c7;
+  --grass-1:#a6e690; --grass-2:#8ad572; --grass-3:#73c25b;
+  --lav-card:#e7f3fb; --lav-border:#c5dfee; --lav-ink:#355d78;
+  --pink-btn:#ffe082; --pink-btn-border:#e0bd59; --pink-btn-shadow:#d6b24d;
+  --pink-soft:#def4eb; --pink-border:#b6e0cf; --pink-ink:#26664f;
+  --yellow-card:#fff7d1; --yellow-border:#eadc94; --yellow-ink:#6b5719;
+  --mint-pill:#dff6ea; --mint-border:#b4e0ca; --mint-ink:#2e6b4f;
+  --primary:#339878; --primary-2:#60bb9d; --primary-3:#8dd1ba;
+  --primary-soft:#e1f5ee; --primary-ink:#1f644d;
+}
+html[data-tama-shell="lavender"]{
+  --bg:#f5f2ff; --grid-line:rgba(196,184,232,.28);
+  --paper:#fefdff; --paper-2:#f2edfd;
+  --sky-top:#d7c9fb; --sky-mid:#ece6fe; --sky-border:#bfb0ec;
+  --grass-1:#b5e39e; --grass-2:#9bd480; --grass-3:#84c368;
+  --lav-card:#fce8f4; --lav-border:#f2c9e0; --lav-ink:#7a3e62;
+  --pink-btn:#f7a8c9; --pink-btn-border:#db82a8; --pink-btn-shadow:#d47aa0;
+  --pink-soft:#ede5ff; --pink-border:#d3c3f7; --pink-ink:#54388d;
+  --yellow-card:#fff3d0; --yellow-border:#ebd597; --yellow-ink:#694e1a;
+  --mint-pill:#ece6fe; --mint-border:#cfc2f5; --mint-ink:#573f8f;
+  --primary:#7659c8; --primary-2:#9c84e0; --primary-3:#beaceb;
+  --primary-soft:#efeaff; --primary-ink:#4c3491;
+}
+
+/* Warm Cream Notebook Grid Canvas */
+body{
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(var(--grid-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+  background-size:26px 26px;
+  color:var(--ink);
+}
+::selection{background:var(--pink-soft);color:var(--ink)}
+a{color:var(--primary-ink)}
+.reading-bar{
+  height:3px;
+  background:linear-gradient(90deg,#9ad4f6,#a4e384,#f8a4c1);
+}
+
+/* Topbar */
+.topbar{
+  background:rgba(253,248,235,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1.5px solid var(--line);
+  box-shadow:0 2px 10px rgba(130,100,75,.04);
+}
+.icon-btn{
+  border:1.5px solid var(--line-2);
+  background:var(--paper);
+  border-radius:12px;
+  box-shadow:0 2px 0 rgba(165,140,115,.14);
+  color:var(--ink);
+}
+.icon-btn:active{transform:translateY(1px);box-shadow:none}
+.brand-mark{
+  width:40px;height:40px;
+  border-radius:14px;
+  background:#eaf8dc;
+  border:1.5px solid #b8df9a;
+  box-shadow:0 2px 0 #cce8b5;
+  display:grid;place-items:center;
+  padding:3px;
+}
+.brand-mark svg{width:100%;height:100%;display:block}
+.brand b{color:var(--ink);letter-spacing:.01em}
+.brand small{color:var(--muted);font-size:11px}
+.top-progress{color:var(--muted)}
+.top-progress b{color:var(--primary-ink);font-family:var(--font-pixel);font-size:12.5px}
+.tp-bar{
+  height:8px;
+  border-radius:99px;
+  background:#f1e8d9;
+  border:1px solid var(--line-2);
+}
+.tp-bar i{
+  background:linear-gradient(90deg,#9bd5f6,#a4e384,#f495b5);
+  border-radius:99px;
+}
+.top-btn{
+  border:1.5px solid var(--line-2);
+  background:var(--paper);
+  border-radius:999px;
+  padding:6px 12px;
+  color:var(--ink);
+  font-weight:700;
+  box-shadow:0 2px 0 rgba(165,140,115,.14);
+  transition:transform .12s,background .15s,border-color .15s;
+}
+.top-btn:hover{background:var(--pink-soft);border-color:var(--pink-border);color:var(--pink-ink)}
+.top-btn:active{transform:translateY(1px);box-shadow:none}
+.top-btn.mode-pill{
+  background:var(--mint-pill);
+  border-color:var(--mint-border);
+  color:var(--mint-ink);
+  box-shadow:0 2px 0 rgba(130,180,140,.18);
+  display:inline-flex;align-items:center;gap:4px;
+}
+.top-btn.mode-pill:hover{filter:brightness(.98);background:var(--mint-pill);border-color:var(--mint-border);color:var(--mint-ink)}
+.top-btn.accent{
+  background:var(--pink-btn);
+  border-color:var(--pink-btn-border);
+  color:#4a3039;
+  box-shadow:0 2px 0 var(--pink-btn-shadow);
+}
+.top-btn.accent:hover{background:#fbb2cb;color:#4a3039;border-color:var(--pink-btn-border)}
+.top-btn kbd{border:1px solid var(--line-2);background:var(--paper-2);color:var(--muted);font-family:var(--font-pixel)}
+
+/* Sidebar */
+.sidebar{
+  background:rgba(255,253,248,.96);
+  backdrop-filter:blur(8px);
+  border-right:1.5px solid var(--line);
+}
+.side-head{
+  font-size:10.5px;
+  font-weight:700;
+  color:var(--muted);
+  letter-spacing:.14em;
+}
+.side-item{
+  border:1.5px solid transparent;
+  border-radius:14px;
+  color:var(--ink-2);
+  font-weight:600;
+  padding:8px 10px;
+}
+.side-item:hover{
+  background:var(--paper-2);
+  border-color:var(--line);
+  color:var(--ink);
+}
+.side-item.active{
+  background:var(--pink-soft);
+  color:var(--pink-ink);
+  border-color:var(--pink-border);
+  box-shadow:0 2px 0 rgba(223,127,162,.16);
+  font-weight:700;
+}
+.side-item.active .si-num{
+  background:#fff;
+  color:var(--pink-ink);
+  border-color:var(--pink-border);
+}
+.si-num{
+  font-family:var(--font-pixel);
+  font-size:10px;
+  font-weight:700;
+  min-width:22px;width:auto;height:20px;
+  padding:0 4px;
+  display:inline-grid;place-items:center;
+  border-radius:7px;
+  border:1px solid var(--line);
+  background:var(--paper-2);
+  color:var(--muted);
+}
+.si-dot{width:7px;height:7px;border:1.5px solid var(--line-2);background:#fff}
+.si-dot.done{background:#7acb67;border-color:#5eb04c}
+.side-item.active .si-dot{background:var(--primary);border-color:var(--primary)}
+.side-foot{
+  border-top:1.5px dashed var(--line);
+  padding:10px 4px 2px;
+  color:var(--muted);
+}
+.side-foot .tama-foot-note{font-size:10.5px;text-align:center;margin-top:6px;color:var(--muted)}
+.side-mini{margin-top:4px;padding:0 4px;color:var(--primary-ink);font-size:11px;font-weight:700}
+
+/* Bottom pager */
+.pager{
+  background:rgba(255,253,248,.96);
+  backdrop-filter:blur(10px);
+  border-top:1.5px solid var(--line);
+  box-shadow:0 -4px 16px rgba(130,100,75,.05);
+}
+.pager-btn{
+  border:1.5px solid var(--line);
+  background:var(--paper);
+  border-radius:16px;
+  padding:7px 14px;
+  color:var(--ink);
+  box-shadow:0 2px 0 rgba(165,140,115,.12);
+}
+.pager-btn:hover:not(:disabled){
+  background:var(--pink-soft);
+  border-color:var(--pink-border);
+  color:var(--pink-ink);
+  box-shadow:0 2px 0 rgba(223,127,162,.16);
+}
+.pager-count{color:var(--muted);font-size:12px}
+.pager-count b{color:var(--primary-ink)}
+.pager-bar{height:6px;background:#efe6d6;border-radius:99px}
+.pager-bar i{background:linear-gradient(90deg,#9bd5f6,#f495b5);border-radius:99px}
+
+/* ===== Signature Homepage Kawaii Cards ===== */
+.tama-hero-banner{
+  position:relative;
+  overflow:hidden;
+  border-radius:24px;
+  border:2px solid var(--sky-border);
+  background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 62%,var(--grass-1) 62%,var(--grass-2) 100%);
+  box-shadow:0 5px 0 rgba(158,203,232,.36),0 10px 26px rgba(110,150,185,.12);
+  padding:26px 28px 24px;
+  min-height:208px;
+  display:grid;
+  grid-template-columns:1.25fr .85fr;
+  align-items:center;
+  gap:16px;
+}
+.tama-meadow-bg{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;
+}
+.th-left,.th-right{position:relative;z-index:1}
+.th-title{
+  font-family:var(--font-body);
+  font-size:18px;font-weight:800;
+  color:#344659;
+  letter-spacing:.02em;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.th-days-row{
+  display:flex;align-items:flex-end;gap:10px;
+  margin:10px 0 12px;
+}
+.th-pixel-svg{height:56px;width:auto;display:block;shape-rendering:crispEdges}
+.th-days-label{
+  font-family:var(--font-pixel);
+  font-size:20px;font-weight:900;
+  letter-spacing:.08em;
+  color:#38495c;
+  line-height:1;
+  padding-bottom:6px;
+  text-shadow:1.5px 1.5px 0 rgba(255,255,255,.78);
+}
+.th-goal-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,253,249,.94);
+  border:1.5px solid rgba(255,255,255,.95);
+  border-radius:999px;
+  padding:6px 14px;
+  font-size:13px;font-weight:700;
+  color:#56453b;
+  box-shadow:0 3px 10px rgba(70,115,130,.12);
+}
+.th-mini-stats{
+  display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;
+}
+.th-chip{
+  display:inline-flex;align-items:center;gap:4px;
+  background:rgba(255,253,249,.86);
+  border:1.5px solid rgba(120,165,120,.28);
+  border-radius:999px;
+  padding:3px 10px;
+  font-size:11.5px;font-weight:700;
+  color:#465a44;
+}
+.th-chip b{color:#2c4d32}
+
+.th-right{
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  padding-top:4px;
+}
+.th-mascot-btn{
+  border:0;background:transparent;padding:0;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;
+  position:relative;
+  outline-offset:4px;
+}
+.th-bubble{
+  position:relative;
+  background:#fffdf9;
+  border:1.8px solid #6b5344;
+  border-radius:999px;
+  padding:6px 14px;
+  font-size:12.5px;font-weight:700;
+  color:#4a3a30;
+  box-shadow:0 3px 0 rgba(107,83,68,.12);
+  margin-bottom:4px;
+  white-space:nowrap;
+}
+.th-bubble:after{
+  content:"";position:absolute;bottom:-6px;left:50%;transform:translateX(-50%) rotate(45deg);
+  width:10px;height:10px;background:#fffdf9;
+  border-right:1.8px solid #6b5344;border-bottom:1.8px solid #6b5344;
+}
+.tama-mascot-wrap{
+  position:relative;display:inline-grid;place-items:center;
+  transform-origin:bottom center;
+  animation:kuchiBob 2.2s ease-in-out infinite;
+}
+.tama-mascot-wrap.is-happy{
+  animation:kuchiJump .42s ease 2;
+}
+.tama-mascot-svg{width:128px;height:114px;display:block;filter:drop-shadow(0 5px 0 rgba(62,120,50,.18))}
+.tama-heart-pop{
+  position:absolute;top:2px;right:-6px;font-size:20px;color:#ef6a93;
+  opacity:0;pointer-events:none;font-weight:700;
+}
+.tama-mascot-wrap.is-happy .tama-heart-pop{animation:tamaHeart .85s ease forwards}
+@keyframes kuchiBob{
+  0%,100%{transform:translateY(0) scaleY(1)}
+  50%{transform:translateY(-5px) scaleY(1.02)}
+}
+@keyframes kuchiJump{
+  0%,100%{transform:translateY(0) scale(1)}
+  45%{transform:translateY(-14px) scale(1.08,.94)}
+}
+@keyframes tamaHeart{
+  0%{opacity:1;transform:translateY(6px) scale(.8)}
+  100%{opacity:0;transform:translateY(-22px) scale(1.25)}
+}
+
+/* Lavender Today Progress Card */
+.tama-prog-card{
+  margin-top:14px;
+  background:var(--lav-card);
+  border:1.8px solid var(--lav-border);
+  border-radius:22px;
+  padding:16px 20px;
+  box-shadow:0 4px 0 rgba(205,186,245,.42),var(--shadow);
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+}
+.tpc-left{flex:1;min-width:0}
+.tpc-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  color:var(--lav-ink);font-weight:800;font-size:15.5px;
+}
+.tpc-head .tpc-count{font-family:var(--font-pixel);font-size:16px;color:var(--ink)}
+.tpc-track{
+  height:11px;border-radius:99px;
+  background:rgba(255,255,255,.88);
+  margin:9px 0 7px;overflow:hidden;
+  border:1px solid rgba(205,186,245,.6);
+}
+.tpc-track i{
+  display:block;height:100%;border-radius:99px;
+  background:linear-gradient(90deg,#bfa0f5,#f495b5);
+  transition:width .3s ease;
+}
+.tpc-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:12px;color:#6f5f87;font-weight:600;flex-wrap:wrap;
+}
+.tpc-next{
+  margin-top:7px;font-size:12.5px;color:#5a4876;font-weight:600;
+  display:flex;align-items:center;gap:5px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.tama-start-btn{
+  flex:none;
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--pink-btn);
+  border:1.8px solid var(--pink-btn-border);
+  border-radius:16px;
+  padding:13px 22px;
+  font-size:15px;font-weight:800;
+  color:#4a3039;
+  box-shadow:0 4px 0 var(--pink-btn-shadow);
+  transition:transform .1s,box-shadow .1s,filter .12s;
+  white-space:nowrap;
+}
+.tama-start-btn:hover{filter:brightness(1.03)}
+.tama-start-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pink-btn-shadow)}
+
+/* Butter-Yellow Strip */
+.tama-exam-strip{
+  margin-top:12px;
+  background:var(--yellow-card);
+  border:1.8px solid var(--yellow-border);
+  border-radius:18px;
+  padding:11px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  box-shadow:0 3px 0 rgba(236,213,141,.4);
+  color:var(--yellow-ink);
+  cursor:pointer;
+  transition:transform .12s;
+}
+.tama-exam-strip:hover{transform:translateY(-1px)}
+.tes-left{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;min-width:0;flex-wrap:wrap}
+.tes-left b{color:var(--ink)}
+.tes-right{font-size:14.5px;font-weight:800;color:var(--ink);white-space:nowrap}
+
+/* Warm White Today Tasks Card */
+.tama-tasks-card{
+  background:var(--paper);
+  border:1.5px solid var(--line);
+  border-radius:24px;
+  padding:18px 20px 14px;
+  box-shadow:var(--shadow);
+}
+.ttc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ttc-title{display:flex;align-items:center;gap:7px;font-size:18px;font-weight:800;color:var(--ink);font-family:var(--font-body)}
+.ttc-sub{font-size:12px;color:var(--muted);margin-top:3px}
+.ttc-actions{display:flex;align-items:center;gap:8px}
+.ttc-link{
+  border:none;background:transparent;color:var(--ink-2);
+  font-size:13px;font-weight:700;padding:4px 8px;border-radius:999px;
+}
+.ttc-link:hover{background:var(--paper-2);color:var(--ink)}
+.tama-tasks-card .today-list{display:grid;gap:0;margin-top:10px}
+.task-row{
+  display:flex;align-items:center;gap:11px;
+  padding:12px 4px;
+  background:transparent;
+  border:none;
+  border-bottom:1px solid #f2e8da;
+  border-radius:0;
+}
+.task-row:last-child{border-bottom:none}
+.task-row input[type=checkbox]{
+  -webkit-appearance:none;appearance:none;
+  width:22px;height:22px;flex:none;margin:0;
+  border:2px solid #bca898;border-radius:7px;
+  background:#fff;cursor:pointer;
+  display:grid;place-items:center;
+  transition:background .12s,border-color .12s;
+}
+.task-row input[type=checkbox]:checked{
+  background:#82cf6a;border-color:#64b34d;
+}
+.task-row input[type=checkbox]:checked:after{
+  content:"✓";color:#fff;font-size:13px;font-weight:900;line-height:1;
+}
+.tr-time{
+  min-width:44px;font-size:12px;font-weight:700;color:var(--ink-2);
+  line-height:1.25;text-align:center;flex:none;
+}
+.tr-time small{display:block;font-size:10px;color:var(--muted);font-weight:600}
+.task-row .tr-body{flex:1;min-width:0}
+.task-row .tr-detail{font-size:14px;font-weight:700;color:var(--ink);line-height:1.45}
+.task-row .tr-sub{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+.task-row.done .tr-detail{text-decoration:line-through;color:var(--faint)}
+.tr-tag{
+  font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;
+  white-space:nowrap;flex:none;
+}
+.tr-tag.tag-y{background:#fff1b8;color:#7a5a14}
+.tr-tag.tag-p{background:#fce2ec;color:#8e3959}
+.tr-tag.tag-g{background:#dff5e4;color:#2f6c42}
+.tr-tag.tag-l{background:#ece3ff;color:#5a4488}
+.tr-play{
+  width:34px;height:34px;border-radius:50%;flex:none;
+  border:none;background:#f3ede2;color:#5c4b40;
+  display:grid;place-items:center;font-size:11px;
+  transition:background .14s,transform .1s;
+}
+.tr-play:hover{background:var(--pink-btn);color:#4a3039;transform:scale(1.06)}
+
+/* General Cards & Surfaces */
+.card,.stat-card,.quick-card,.score-card,.source-card,.vd-card,.word-card,
+.topic-card,.g-block,.passage,.cloze-passage,.listen-group,.writing-card,
+.week-card,.day-cell,.mock-shell,.mock-q,.wrong-card,.cram-card,.table-wrap,
+.modal-card,.match-person,.match-opts,.match-q,.drill{
+  background:var(--paper);
+  border:1.5px solid var(--line);
+  border-radius:20px;
+  box-shadow:var(--shadow);
+}
+.card.flat,.g-block,.drill,.mock-q,.listen-group,.wrong-card,.cram-card,.match-person,.match-q,.table-wrap,.day-cell,.vd-card,.score-card,.source-card{
+  box-shadow:var(--shadow-sm);
+}
+.quick-card:hover,.word-card:hover,.topic-card:hover,.week-card:hover,.week-card.active{
+  border-color:var(--pink-border);
+  background:#fff8fb;
+  box-shadow:var(--shadow);
+  transform:translateY(-2px);
+}
+.today-card,.test-box,.retest-box,.day-detail{
+  background:linear-gradient(165deg,var(--paper) 0%,var(--lav-card) 100%);
+  border:1.5px solid var(--lav-border);
+  box-shadow:var(--shadow);
+  border-radius:22px;
+}
+.g-head,.passage-head,.cloze-work{
+  background:linear-gradient(155deg,var(--paper) 0%,var(--pink-soft) 100%);
+  border:1.5px solid var(--pink-border);
+}
+.passage-head{border-left:0;border-right:0;border-top:0;border-bottom:1.5px solid var(--line)}
+.plan-task{
+  background:var(--paper);
+  border:1.5px solid var(--line);
+  border-radius:14px;
+}
+.plan-task.done{background:var(--green-bg);border-color:var(--green-line)}
+.plan-task input{accent-color:#74c75c}
+.empty{background:var(--paper-2);border:1.5px dashed var(--line-2);border-radius:16px}
+
+/* Reading Comfort */
+.para-en,.cloze-passage,.mock-passage,.q-stem,.wd-ex,.sample-en,.writing-prompt{
+  font-family:var(--font-en);
+  color:#362c25;
+}
+.para-zh{
+  background:var(--paper-2);
+  border-left:4px solid var(--pink-btn);
+  color:#56473d;
+}
+.template-box{
+  background:var(--lav-card);
+  border:1.5px solid var(--lav-border);
+  color:var(--ink);
+}
+.cloze-context,.search-input,.test-input,.drill-input,.mock-writing textarea,.match-q select,.filter-row select,.search-mini{
+  border:1.5px solid var(--line-2);
+  background:#fffdf8;
+  color:var(--ink);
+  border-radius:12px;
+}
+.search-input:focus,.test-input:focus,.drill-input:focus,.mock-writing textarea:focus,.search-mini:focus{
+  border-color:var(--pink-btn-border);
+  box-shadow:0 0 0 3px var(--pink-soft);
+}
+.blank{
+  border:1.8px dashed var(--pink-btn-border);
+  background:var(--pink-soft);
+  color:var(--pink-ink);
+}
+.blank:hover{background:var(--yellow-card);color:var(--ink)}
+.blank.active{outline:3px solid var(--pink-soft);border-style:solid}
+
+/* Headings, pills, notes */
+.kicker{color:var(--primary-ink)}
+.kicker-num{
+  background:var(--pink-soft);
+  color:var(--pink-ink);
+  border:1.5px solid var(--pink-border);
+  border-radius:8px;
+}
+.page-head h1,.section-head h2,.subhead{color:var(--ink)}
+.subhead:before{background:var(--pink-btn);width:5px;border-radius:99px}
+.pill,.badge,.drill-type{
+  background:var(--pink-soft);
+  color:var(--pink-ink);
+  font-weight:700;
+}
+.pill.green{background:var(--green-bg);color:var(--green)}
+.pill.orange{background:var(--orange-bg);color:var(--orange)}
+.pill.red{background:var(--red-bg);color:var(--red)}
+.pill.gray{background:var(--paper-2);color:var(--ink-2)}
+.pill.lav{background:var(--lav);color:var(--lav-ink)}
+.note{
+  border:1.5px solid var(--line);
+  background:var(--paper-2);
+  border-radius:16px;
+}
+.note.purple{background:var(--lav-card);border-color:var(--lav-border);color:var(--lav-ink)}
+.note.orange{background:var(--yellow-card);border-color:var(--yellow-border);color:var(--yellow-ink)}
+.note.green{background:var(--green-bg);border-color:var(--green-line);color:var(--green)}
+.note.red{background:var(--red-bg);border-color:var(--red-line);color:var(--red)}
+
+/* Buttons, tabs, chips */
+.btn,.file-label{
+  border:1.5px solid var(--line-2);
+  background:var(--paper);
+  color:var(--ink);
+  border-radius:14px;
+  box-shadow:0 2px 0 rgba(165,140,115,.14);
+}
+.btn:hover:not(:disabled),.file-label:hover{
+  background:var(--paper-2);
+  border-color:var(--pink-border);
+  box-shadow:0 3px 0 rgba(223,127,162,.16);
+}
+.btn:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+.btn.primary{
+  background:var(--pink-btn);
+  color:#4a3039;
+  border-color:var(--pink-btn-border);
+  box-shadow:0 3px 0 var(--pink-btn-shadow);
+}
+.btn.primary:hover:not(:disabled){background:#fbb2cb;color:#4a3039;border-color:var(--pink-btn-border)}
+.btn.soft{background:var(--pink-soft);color:var(--pink-ink);border-color:var(--pink-border)}
+.btn.soft:hover:not(:disabled){background:var(--yellow-card);color:var(--ink);border-color:var(--yellow-border)}
+.btn.ghost{background:var(--paper)}
+.btn.danger{background:var(--red-bg);color:var(--red);border-color:var(--red-line)}
+.btn.success{background:var(--green-bg);color:var(--green);border-color:var(--green-line)}
+
+.tabs{border-bottom:1.5px dashed var(--line)}
+.tab{color:var(--muted);border-radius:14px}
+.tab:hover{background:var(--paper);color:var(--ink)}
+.tab.active{
+  background:var(--pink-soft);
+  color:var(--pink-ink);
+  border:1.5px solid var(--pink-border);
+  box-shadow:0 2px 0 rgba(223,127,162,.16);
+}
+.chip{border:1.5px solid var(--line);background:var(--paper);color:var(--ink-2)}
+.chip:hover{background:var(--yellow-card);border-color:var(--yellow-border);color:var(--ink)}
+.chip.active{background:var(--yellow-card);border-color:var(--yellow-border);color:var(--yellow-ink)}
+
+.opt-btn,.q-option,.mock-opt{
+  border:1.5px solid var(--line);
+  background:var(--paper);
+  border-radius:13px;
+}
+.opt-btn:hover:not(:disabled),.q-option:hover:not(:disabled),.mock-opt:hover{
+  background:var(--paper-2);
+  border-color:var(--pink-border);
+}
+.opt-btn.correct,.q-option.correct{border-color:var(--green-line);background:var(--green-bg);color:var(--green)}
+.opt-btn.wrong,.q-option.wrong{border-color:var(--red-line);background:var(--red-bg);color:var(--red)}
+.mock-opt.sel{background:var(--pink-soft);border-color:var(--pink-border);color:var(--pink-ink)}
+.q-card{border:1.5px solid var(--line);border-radius:18px;background:var(--paper)}
+.q-card.correct{background:var(--green-bg);border-color:var(--green-line)}
+.q-card.wrong{background:var(--red-bg);border-color:var(--red-line)}
+
+/* Progress Bars */
+.progress,.kbar .kb-track,.meter .m-track,.history-row .hr-bar,.week-card .wk-prog{
+  height:9px;
+  background:#efe7d8;
+  border-radius:99px;
+}
+.progress i,.kbar .kb-track i,.meter .m-track i,.history-row .hr-bar i,.week-card .wk-prog i{
+  background:linear-gradient(90deg,#bfa0f5,#f495b5);
+}
+.progress.green i{background:linear-gradient(90deg,#76c963,#a4e384)}
+.progress.orange i{background:linear-gradient(90deg,#e9b44c,#f5d07a)}
+.progress.red i{background:linear-gradient(90deg,#dc6c7a,#f29aa5)}
+.test-progress i{background:#efe7d8}
+.test-progress i.done{background:var(--pink-btn)}
+.test-progress i.ok{background:#76c963}
+.test-progress i.bad{background:#dc6c7a}
+
+/* Calendar & Mock */
+.day-cell.active{background:var(--pink-soft);color:var(--pink-ink);border-color:var(--pink-border)}
+.day-cell.active .dc-label{color:var(--pink-ink)}
+.day-cell.done:not(.active){background:var(--green-bg);border-color:var(--green-line);color:var(--green)}
+.day-cell.done:not(.active) .dc-label{color:var(--green)}
+.day-cell.today:not(.active){box-shadow:0 0 0 2px var(--pink-btn)}
+.mock-bar{background:rgba(255,253,248,.96);border-bottom:1.5px solid var(--line)}
+.timer{font-family:var(--font-pixel);color:var(--ink)}
+.timer.warn{color:var(--red)}
+
+/* Result Hero */
+.result-hero{
+  background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 68%,var(--grass-1) 68%,var(--grass-2) 100%);
+  color:var(--ink);
+  border:2px solid var(--sky-border);
+  box-shadow:var(--shadow-lg);
+}
+.result-hero h2{color:#344659}
+.result-hero p{color:#465a44}
+.result-tags .pill{background:rgba(255,255,255,.88);color:var(--ink)}
+.score-ring{
+  background:conic-gradient(#f495b5 var(--pct,0%),rgba(255,255,255,.65) 0);
+}
+.score-ring:before{background:#fffdf8}
+.score-ring .sr-num b{color:#344659;font-family:var(--font-pixel)}
+.score-ring .sr-num span{color:var(--muted)}
+
+/* Modals, Toast, PWA */
+.modal{background:rgba(74,58,48,.34);backdrop-filter:blur(4px)}
+.modal-card{border:1.5px solid var(--line-2);box-shadow:var(--shadow-lg);background:var(--paper)}
+.modal-head{background:var(--paper-2);border-bottom:1.5px solid var(--line)}
+.modal-head h3{color:var(--ink)}
+.modal-close{background:var(--paper);border:1.5px solid var(--line-2);color:var(--ink);border-radius:10px}
+.modal-close:hover{background:var(--pink-soft);color:var(--pink-ink);border-color:var(--pink-border)}
+.toast,#pwaNet{
+  background:#4a3a30;
+  color:#fffdf8;
+  border-radius:999px;
+  box-shadow:var(--shadow-lg);
+}
+.pwa-install{
+  background:var(--pink-btn);
+  border:1.5px solid var(--pink-btn-border);
+  box-shadow:0 4px 0 var(--pink-btn-shadow);
+}
+.pwa-install .pi-main{color:#4a3039}
+.pwa-install .pi-x{background:rgba(74,48,57,.14);color:#4a3039}
+#pwaUpdate{
+  background:var(--paper);
+  border:1.5px solid var(--pink-border);
+  color:var(--ink);
+  box-shadow:var(--shadow-lg);
+}
+#pwaUpdate .pu-btn{
+  background:var(--pink-btn);
+  color:#4a3039;
+  border:1px solid var(--pink-btn-border);
+}
+#pwaGuide .pg-card{border:1.5px solid var(--line-2);background:var(--paper)}
+#pwaGuide .pg-ok{background:var(--pink-btn);color:#4a3039;border:1px solid var(--pink-btn-border)}
+
+th{background:var(--paper-2);color:var(--ink-2)}
+.wd-block,.contrast-card,.mini-card,.analysis-card,.cfb-item{border:1.5px solid var(--line);background:var(--paper-2)}
+
+/* ===== Sidebar Mini Sky-Meadow Pet Card ===== */
+.tama-deck{
+  border-radius:18px;
+  border:1.5px solid var(--sky-border);
+  background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 58%,var(--grass-1) 58%,var(--grass-2) 100%);
+  padding:8px 8px 7px;
+  box-shadow:var(--shadow-sm);
+  color:var(--ink);
+}
+.tama-brand-row{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:10px;font-weight:800;color:#344659;margin-bottom:4px;padding:0 2px;
+}
+.tama-shell-tag{
+  background:rgba(255,253,249,.9);border:1px solid rgba(158,203,232,.7);
+  border-radius:999px;padding:1px 7px;font-size:9.5px;color:var(--ink-2);
+}
+.tama-stage-row{display:flex;align-items:center;gap:6px}
+.tama-deck .tama-mascot-svg{width:54px;height:48px;filter:drop-shadow(0 2px 0 rgba(62,120,50,.18))}
+.tama-deck .tama-heart-pop{font-size:12px;top:-4px;right:-2px}
+.tama-info{min-width:0;flex:1;line-height:1.3}
+.tama-name{font-weight:800;font-size:11.5px;color:#2f4030;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tama-meters{font-size:10px;font-weight:700;color:#3b5239;margin-top:2px;display:grid;gap:1px}
+.tama-msg{
+  background:rgba(255,253,249,.9);
+  border-radius:10px;padding:4px 7px;margin-top:5px;
+  font-size:10px;font-weight:700;color:var(--ink-2);line-height:1.35;text-align:center;
+}
+.tama-abc{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:6px}
+.tama-btn{
+  border:1.5px solid rgba(74,58,48,.16);
+  border-radius:999px;
+  padding:4px 2px;
+  font-size:10px;font-weight:800;
+  color:var(--ink);
+  box-shadow:0 2px 0 rgba(74,58,48,.12);
+  transition:transform .08s;
+}
+.tama-btn.a{background:var(--btn-a)}
+.tama-btn.b{background:var(--btn-b)}
+.tama-btn.c{background:var(--btn-c)}
+.tama-btn:active{transform:translateY(1px);box-shadow:none}
+
+/* ===== Responsive ===== */
+@media (max-width:1100px){
+  .tama-hero-banner{grid-template-columns:1.15fr .85fr;padding:22px 22px 20px}
+}
+@media (max-width:700px){
+  .tama-hero-banner{grid-template-columns:1fr;min-height:auto;padding:18px 18px 14px;gap:6px}
+  .th-pixel-svg{height:44px}
+  .th-days-label{font-size:16px}
+  .th-right{align-items:flex-end;margin-top:-18px}
+  .tama-mascot-svg{width:102px;height:90px}
+  .th-bubble{font-size:11.5px;padding:5px 11px}
+  .tama-prog-card{flex-direction:column;align-items:stretch;padding:15px 16px;gap:12px}
+  .tama-start-btn{justify-content:center;width:100%}
+  .tama-exam-strip{padding:10px 14px}
+  .tama-tasks-card{padding:16px 15px 12px}
+  .task-row{gap:8px;padding:11px 2px}
+  .tr-tag{display:none}
+  .top-btn{padding:5px 9px;font-size:11.5px}
+  .top-btn.mode-pill{padding:5px 8px}
+  #tamaModeLabel{display:none}
+}
+@media (max-width:480px){
+  .brand-mark{width:36px;height:36px;padding:2px}
+  .th-title{font-size:16px}
+  .tama-hero-banner .th-right{margin-top:0;align-items:center}
+  .tama-mascot-svg{width:96px;height:86px}
+}
+@media print{
+  .tama-deck,.th-mascot-btn{display:none!important}
+  body{background:#fff;background-image:none}
+}
+</style>
 
 </head>
 <body>
@@ -793,14 +1600,15 @@ td b{color:var(--primary-ink)}
 <header class="topbar">
   <button type="button" class="icon-btn" id="menuBtn" aria-label="打开目录">☰</button>
   <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="回到首页">
-    <span class="brand-mark">P3</span>
-    <div><b>PETS·3 八周冲刺</b><small>60 分目标 · 离线复习系统</small></div>
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 58"><path d="M18 16 C18 6, 46 6, 46 16 C51 18, 56 26, 56 31 C56 35, 51 37, 47 36 C47 45, 42 49, 39 49 L39 53 C39 55, 34 55, 34 53 L34 49 L30 49 L30 53 C30 55, 25 55, 25 53 L25 49 C20 49, 16 45, 16 36 C12 37, 8 35, 8 31 C8 26, 13 18, 18 16 Z" fill="#c7ea2c" stroke="#2c3e5a" stroke-width="3.2" stroke-linejoin="round"/><circle cx="24" cy="24" r="2.6" fill="#2c3e5a"/><circle cx="40" cy="24" r="2.6" fill="#2c3e5a"/><ellipse cx="19.5" cy="29" rx="3.2" ry="2" fill="#f7a4b9" opacity=".9"/><ellipse cx="44.5" cy="29" rx="3.2" ry="2" fill="#f7a4b9" opacity=".9"/><ellipse cx="32" cy="31" rx="8.5" ry="6.2" fill="#dff56a"/><ellipse cx="32" cy="31.5" rx="6" ry="4.2" fill="#324a6b"/></svg></span>
+    <div><b>PETS·3 八周冲刺</b><small>60 分冲刺 · 每日学习手账</small></div>
   </div>
   <div class="top-progress" title="全书阅读进度">
     <span>全书进度 <b id="topPct">0%</b></span>
     <div class="tp-bar"><i id="topProgress"></i></div>
   </div>
   <div class="top-actions">
+    <button type="button" class="top-btn mode-pill" id="tamaModeBtn" data-tama="c" title="切换配色模式">😊 <span id="tamaModeLabel">晴空草地</span> ⌄</button>
     <button type="button" class="top-btn" id="searchBtn">搜索 <kbd>Ctrl K</kbd></button>
     <button type="button" class="top-btn" id="favBtn">收藏 <span id="favCount">0</span></button>
     <button type="button" class="top-btn accent" id="todayBtn">今日任务</button>
@@ -813,7 +1621,8 @@ td b{color:var(--primary-ink)}
     <div class="side-head">目录 · CONTENTS</div>
     <nav id="sideNav"></nav>
     <div class="side-foot">
-      <div>离线可用 · 记录保存在本机浏览器</div>
+      <div class="tama-deck" id="tamaDeck"></div>
+      <div class="tama-foot-note">离线可用 · 记录保存在本机浏览器</div>
       <div class="side-mini"><span id="sideDays">已学 0 天</span><span id="sideWords">掌握 0 词</span></div>
     </div>
   </aside>
@@ -1142,6 +1951,7 @@ function updateGlobalUI() {
   const st = overallStats();
   $('#sideDays').textContent = `已学 ${st.planDone} 天`;
   $('#sideWords').textContent = `掌握 ${st.wc.mastered} 词`;
+  if (typeof renderTamaPet === 'function') renderTamaPet(false);
 }
 
 /* ---------- router ---------- */
@@ -1185,10 +1995,14 @@ function emptyBox(title, sub) { return `<div class="empty"><b>${esc(title)}</b>$
 function progressBar(v, cls = '') { return `<div class="progress ${cls}"><i style="width:${clamp(v, 0, 100)}%"></i></div>`; }
 function wordLevelLabel(l) { return l === 3 ? '★★★ 必须掌握' : l === 2 ? '★★ 重点掌握' : '★ 了解即可'; }
 function taskCheck(dayNum, idx, checked, label, detail, mins, page) {
+  const tagCls = ['tag-y', 'tag-p', 'tag-g', 'tag-l'][idx % 4];
+  const shortTag = String(label || '').replace(/\s+/g, '').slice(0, 4) || '学习';
   return `<div class="task-row ${checked ? 'done' : ''}">
     <input type="checkbox" data-action="toggle-task" data-day="${dayNum}" data-idx="${idx}" ${checked ? 'checked' : ''} aria-label="完成任务">
-    <div class="tr-body"><div class="tr-label">${esc(label)}</div><div class="tr-detail">${esc(detail)}</div></div>
-    <div class="flex" style="flex-direction:column;align-items:flex-end;gap:3px"><span class="tr-min">${mins} 分钟</span><button type="button" class="btn sm ghost" data-goto="${page}">去学习 →</button></div>
+    <div class="tr-time">${mins}<small>分钟</small></div>
+    <div class="tr-body"><div class="tr-detail">${esc(detail)}</div></div>
+    <span class="tr-tag ${tagCls}">${esc(shortTag)}</span>
+    <button type="button" class="tr-play" data-goto="${page}" title="去学习" aria-label="去学习">▶</button>
   </div>`;
 }
 
@@ -1226,58 +2040,71 @@ PAGES.home = function () {
     </div>`;
   }).join('') : emptyBox('还没有错题', '先完成一次词汇或语法测试，系统会自动记录错题并安排重测。');
 
+  const totalMins = info.tasks.reduce((a, t) => a + t.mins, 0);
+  const doneMins = info.tasks.reduce((a, t, i) => a + (info.taskState[i] ? t.mins : 0), 0);
+  const remDays = Math.max(0, 56 - info.num + 1);
+  const nextIdx = info.tasks.findIndex((_, i) => !info.taskState[i]);
+  const nextTask = nextIdx >= 0 ? info.tasks[nextIdx] : null;
+  const pctToday = info.total ? (info.doneCount / info.total * 100) : 0;
+
   return `
-  <div class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow">PUBLIC ENGLISH TEST SYSTEM · LEVEL 3 · 8-WEEK SPRINT</div>
-      <h1>PETS-3 八周冲刺<span>从“看不懂句子”到“稳定过 60 分”</span></h1>
-      <p class="hero-lead">根据你上传的 2022 真题节选、2004 真卷精析、词汇 PDF 与教材听力 LRC 制作。72 个精讲高频词、4427 条大纲词库、14 个语法主题、40 空真题完形、15 道真题阅读/匹配、56 天每日课程与 1 套限时模拟。全部离线可用。</p>
-      <div class="hero-actions">
-        <button type="button" class="btn primary lg" data-goto="plan">开始今日课程 →</button>
-        <button type="button" class="btn ghost" data-goto="vocab">先复习到期词${wc.due ? `（${wc.due}）` : ''}</button>
-        <button type="button" class="btn ghost" data-goto="mock">直接模拟</button>
+  <div class="tama-hero-banner">
+    ${meadowSceneSvg()}
+    <div class="th-left">
+      <div class="th-title">PETS-3 考试倒计时</div>
+      <div class="th-days-row">
+        ${pixelDigitsSvg(remDays)}
+        <span class="th-days-label">DAYS</span>
       </div>
-      <div class="hero-stats">
-        <div class="hero-stat"><b>${st.pct}%</b><span>加权学习进度</span></div>
-        <div class="hero-stat"><b>${wc.mastered}<small style="font-size:12px;color:#d5d2f5">/${WORDS.length}</small></b><span>已掌握精讲词</span></div>
-        <div class="hero-stat"><b>${st.planDone}<small style="font-size:12px;color:#d5d2f5">/56</small></b><span>已完成课程天</span></div>
-        <div class="hero-stat"><b>${st.accuracy}%</b><span>累计答题正确率</span></div>
+      <div class="th-goal-pill">🚩 目标 ${goal.passLine} 分及格线 · 第 ${info.week} 周</div>
+      <div class="th-mini-stats">
+        <span class="th-chip">进度 <b>${st.pct}%</b></span>
+        <span class="th-chip">精讲词 <b>${wc.mastered}/${WORDS.length}</b></span>
+        <span class="th-chip">正确率 <b>${st.accuracy}%</b></span>
       </div>
     </div>
-    <div class="hero-goal">
-      <h3>60 分目标 · 今日位置</h3>
-      <div class="goal-line"><span>距 60 分及格线</span><b>${goal.passLine} / 100</b></div>
-      <div class="goal-line"><span>当前是第几周</span><b>W${info.week}</b></div>
-      <div class="goal-line"><span>今天是第几天</span><b>${info.num} / 56</b></div>
-      <div class="goal-line"><span>今日课程用时</span><b>${info.tasks.reduce((a, t) => a + t.mins, 0)} 分钟</b></div>
-      <div class="goal-progress">
-        <div class="bar"><i style="width:${st.pct}%"></i></div>
-        <small>进度 = 词汇 35% + 语法 25% + 章节浏览 15% + 每日课程 25%</small>
+    <div class="th-right" id="heroTama"></div>
+  </div>
+
+  <div class="tama-prog-card">
+    <div class="tpc-left">
+      <div class="tpc-head">
+        <span>⏱ 今日进度</span>
+        <span class="tpc-count">${info.doneCount} / ${info.total}</span>
       </div>
-      <div class="note" style="margin-top:12px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#e7e4ff;font-size:12px">
-        <b>先保 60：</b>听力、完形、阅读先各保 60% 正确率，写作拿到一半分；不要平均用力。
+      <div class="tpc-track"><i style="width:${pctToday}%"></i></div>
+      <div class="tpc-meta">
+        <span>预计 ${totalMins} 分钟</span>
+        <span>已完成 ${doneMins} 分钟</span>
       </div>
+      <div class="tpc-next">🕒 ${nextTask ? `下一项 · ${esc(nextTask.label)} · ${esc(nextTask.detail.slice(0, 26))}${nextTask.detail.length > 26 ? '…' : ''}` : '今日任务已全部打卡完成！太棒啦~'}</div>
     </div>
+    <button type="button" class="tama-start-btn" data-goto="${nextTask ? nextTask.page : 'plan'}">▶ 开始学习</button>
+  </div>
+
+  <div class="tama-exam-strip" data-goto="plan" role="button" tabindex="0">
+    <div class="tes-left">📖 <b>当前冲刺</b> 第 ${info.num} 天 · ${esc(info.phase)} ${wc.due ? `<span class="pill orange">${wc.due} 词到期</span>` : ''}</div>
+    <div class="tes-right">剩 ${remDays} 天</div>
   </div>
 
   <div class="section">
-    <div class="section-head"><h2>今日学习任务 · 第 ${info.num} 天</h2><p>${esc(info.phase)} · 约 ${info.tasks.reduce((a, t) => a + t.mins, 0)} 分钟 · 勾选后自动保存</p></div>
     <div class="dash-grid">
-      <div class="card today-card">
-        <div class="today-head">
-          <div><h2 style="font-size:19px">${esc(info.title)}</h2><p class="small muted mt8">重点：${esc(info.focus)}</p></div>
-          <span class="pill ${info.done ? 'green' : ''}">${info.doneCount}/${info.total} 已完成</span>
+      <div class="tama-tasks-card">
+        <div class="ttc-head">
+          <div>
+            <div class="ttc-title">📋 今日任务</div>
+            <div class="ttc-sub">第 ${info.num} 天 · ${esc(info.title)} · 勾选后自动保存</div>
+          </div>
+          <div class="ttc-actions">
+            <button type="button" class="ttc-link" data-goto="plan">＋ 56天计划</button>
+            <button type="button" class="btn soft sm" data-action="start-today-review" ${wc.due ? '' : 'disabled'}>复习词 ${wc.due}</button>
+          </div>
         </div>
-        ${progressBar(info.total ? info.doneCount / info.total * 100 : 0, 'green')}
         <div class="today-list">${todayTasks}</div>
-        <div class="btn-row mt12">
-          <button type="button" class="btn soft sm" data-goto="plan">查看完整 56 天计划</button>
-          <button type="button" class="btn ghost sm" data-action="start-today-review" ${wc.due ? '' : 'disabled'}>复习到期词（${wc.due}）</button>
-        </div>
       </div>
       <div>
         <div class="card" style="margin-bottom:12px">
-          <div class="between"><h3 style="font-size:16px;color:var(--primary-ink)">下一步做什么</h3><span class="pill">按状态推荐</span></div>
+          <div class="between"><h3 style="font-size:16px;color:var(--ink)">下一步做什么</h3><span class="pill">按状态推荐</span></div>
           <div class="note purple mt12" style="font-size:12.5px">
             ${wc.due ? `有 <b>${wc.due}</b> 个词到期，先完成到期复习，再学新词。` : '暂无到期词，可以按今日课程学新词。'}
             ${st.wrongOpen ? ` 错题本有 <b>${st.wrongOpen}</b> 道未掌握错题，建议今天复盘 5 道。` : ' 错题本目前没有未掌握题目。'}
@@ -1287,7 +2114,7 @@ PAGES.home = function () {
           </div>
         </div>
         <div class="card">
-          <div class="between"><h3 style="font-size:16px;color:var(--primary-ink)">最近错题</h3><span class="pill red">${st.wrongOpen} 道待掌握</span></div>
+          <div class="between"><h3 style="font-size:16px;color:var(--ink)">最近错题</h3><span class="pill red">${st.wrongOpen} 道待掌握</span></div>
           <div class="today-list mt12">${recentHtml}</div>
         </div>
       </div>
@@ -3065,8 +3892,271 @@ function bindStatic() {
   }, 30000);
 }
 
+/* ---------- Tamagotchi (拓麻歌子) companion ---------- */
+const TAMA_SHELL_KEY = 'pets3_tama_shell';
+const TAMA_PET_KEY = 'pets3_tama_pet';
+const TAMA_SHELL_ORDER = ['meadow', 'sakura', 'mint', 'lavender'];
+const TAMA_SHELLS = {
+  meadow:   { name: '晴空草地', theme: '#fdf8eb' },
+  sakura:   { name: '樱花奶盖', theme: '#fff3f6' },
+  mint:     { name: '薄荷苏打', theme: '#f1faf5' },
+  lavender: { name: '香芋牛奶', theme: '#f5f2ff' }
+};
+const TAMA_CHEERS = [
+  '今天也一起加油吧！',
+  '摸摸头加元气，稳过 60 分~',
+  '再来 10 个高频词就进化啦！',
+  '错题复盘一下，进步飞快哟 ♥',
+  '今天的你也在闪闪发光 ✨'
+];
+const PIXEL_FONT = {
+  '0': ['1111','1001','1001','1001','1001','1001','1111'],
+  '1': ['0010','0110','0010','0010','0010','0010','0111'],
+  '2': ['1111','0001','0001','1111','1000','1000','1111'],
+  '3': ['1111','0001','0001','0111','0001','0001','1111'],
+  '4': ['1001','1001','1001','1111','0001','0001','0001'],
+  '5': ['1111','1000','1000','1111','0001','0001','1111'],
+  '6': ['1111','1000','1000','1111','1001','1001','1111'],
+  '7': ['1111','0001','0001','0010','0100','0100','0100'],
+  '8': ['1111','1001','1001','1111','1001','1001','1111'],
+  '9': ['1111','1001','1001','1111','0001','0001','1111']
+};
+function pixelDigitsSvg(num) {
+  const s = String(Math.max(0, Math.floor(num)));
+  const cell = 7, gap = 2, dw = 4 * cell + gap * 3, spacing = 10;
+  const totalW = s.length * dw + Math.max(0, s.length - 1) * spacing + 4;
+  const totalH = 7 * cell + 4;
+  let rects = '';
+  for (let i = 0; i < s.length; i++) {
+    const glyph = PIXEL_FONT[s[i]] || PIXEL_FONT['0'];
+    const ox = i * (dw + spacing);
+    for (let r = 0; r < glyph.length; r++) {
+      for (let c = 0; c < glyph[r].length; c++) {
+        if (glyph[r][c] === '1') {
+          const x = ox + c * (cell + gap), y = r * (cell + gap);
+          rects += `<rect x="${x + 2}" y="${y + 2}" width="${cell}" height="${cell}" fill="rgba(255,255,255,.72)"/>`;
+          rects += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="#36485d"/>`;
+        }
+      }
+    }
+  }
+  return `<svg class="th-pixel-svg" viewBox="0 0 ${totalW} ${totalH}" aria-label="${s}">${rects}</svg>`;
+}
+function meadowSceneSvg() {
+  return `<svg class="tama-meadow-bg" viewBox="0 0 800 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect x="60" y="34" width="44" height="14" fill="rgba(255,255,255,.78)"/>
+    <rect x="72" y="22" width="20" height="12" fill="rgba(255,255,255,.78)"/>
+    <rect x="330" y="74" width="76" height="14" fill="rgba(255,255,255,.86)"/>
+    <rect x="348" y="60" width="40" height="14" fill="rgba(255,255,255,.86)"/>
+    <rect x="364" y="50" width="18" height="10" fill="rgba(255,255,255,.86)"/>
+    <rect x="650" y="32" width="52" height="14" fill="rgba(255,255,255,.72)"/>
+    <rect x="664" y="20" width="24" height="12" fill="rgba(255,255,255,.72)"/>
+    <g fill="#f9d864" stroke="#d5a62b" stroke-width="1">
+      <path d="M510 50h6v-6h6v6h6v6h-6v6h-6v-6h-6z"/>
+      <path d="M748 88h5v-5h5v5h5v5h-5v5h-5v-5h-5z"/>
+    </g>
+    <rect x="0" y="138" width="210" height="16" fill="#bde9a0" opacity=".8"/>
+    <rect x="260" y="130" width="260" height="22" fill="#bde9a0" opacity=".85"/>
+    <rect x="570" y="136" width="230" height="18" fill="#bde9a0" opacity=".8"/>
+    <rect x="0" y="148" width="800" height="72" fill="#9de07c"/>
+    <rect x="0" y="172" width="800" height="48" fill="#8ad46b"/>
+    <rect x="0" y="196" width="800" height="24" fill="#7ec95f"/>
+    <g>
+      <rect x="92" y="168" width="8" height="8" fill="#f7a0bb"/><rect x="108" y="168" width="8" height="8" fill="#f7a0bb"/>
+      <rect x="100" y="160" width="8" height="8" fill="#f7a0bb"/><rect x="100" y="176" width="8" height="8" fill="#f7a0bb"/>
+      <rect x="100" y="168" width="8" height="8" fill="#fff085"/><rect x="102" y="184" width="4" height="12" fill="#5da647"/>
+    </g>
+    <g>
+      <rect x="280" y="140" width="7" height="7" fill="#fff"/><rect x="294" y="140" width="7" height="7" fill="#fff"/>
+      <rect x="287" y="133" width="7" height="7" fill="#fff"/><rect x="287" y="147" width="7" height="7" fill="#fff"/>
+      <rect x="287" y="140" width="7" height="7" fill="#ffd95a"/>
+    </g>
+    <g>
+      <rect x="448" y="168" width="7" height="7" fill="#fff"/><rect x="462" y="168" width="7" height="7" fill="#fff"/>
+      <rect x="455" y="161" width="7" height="7" fill="#fff"/><rect x="455" y="175" width="7" height="7" fill="#fff"/>
+      <rect x="455" y="168" width="7" height="7" fill="#f8a4c1"/>
+    </g>
+    <g fill="#5fa846">
+      <rect x="380" y="190" width="4" height="9"/><rect x="387" y="186" width="4" height="13"/><rect x="394" y="192" width="4" height="7"/>
+      <rect x="708" y="186" width="4" height="10"/><rect x="716" y="182" width="4" height="14"/>
+    </g>
+  </svg>`;
+}
+function kuchipatchiSvg(stageIdx) {
+  let acc = '';
+  if (stageIdx === 0) {
+    acc = '<path d="M74 22 C74 12, 86 8, 86 18 C80 20, 76 22, 74 22 Z" fill="#68c94c" stroke="#2c3e5a" stroke-width="2.6" stroke-linejoin="round"/><path d="M74 22 L74 15" stroke="#2c3e5a" stroke-width="2.6"/>';
+  } else if (stageIdx === 1) {
+    acc = '<g transform="translate(88 18)"><circle cx="-5" cy="0" r="4.5" fill="#fff"/><circle cx="5" cy="0" r="4.5" fill="#fff"/><circle cx="0" cy="-5" r="4.5" fill="#fff"/><circle cx="0" cy="5" r="4.5" fill="#fff"/><circle cx="0" cy="0" r="3.6" fill="#ffd95a"/></g>';
+  } else if (stageIdx === 2) {
+    acc = '<path d="M90 12 L93 19 L101 19 L95 24 L97 31 L90 27 L83 31 L85 24 L79 19 L87 19 Z" fill="#ffd84f" stroke="#2c3e5a" stroke-width="2.4" stroke-linejoin="round"/>';
+  } else if (stageIdx === 3) {
+    acc = '<g fill="none" stroke="#36485d" stroke-width="3"><circle cx="54" cy="46" r="9" fill="rgba(255,255,255,.35)"/><circle cx="94" cy="46" r="9" fill="rgba(255,255,255,.35)"/><line x1="63" y1="46" x2="85" y2="46"/></g>';
+  } else {
+    acc = '<path d="M52 24 L56 8 L67 18 L74 6 L81 18 L92 8 L96 24 Z" fill="#ffd84f" stroke="#2c3e5a" stroke-width="3" stroke-linejoin="round"/><circle cx="74" cy="18" r="2.6" fill="#f2749f"/>';
+  }
+  return `<svg class="tama-mascot-svg" viewBox="0 0 148 128" aria-label="拓麻歌子小宠">
+    <path d="M40 38 C38 14, 110 14, 108 38 C117 34, 134 38, 135 48 C136 58, 120 64, 110 62 C113 88, 104 102, 94 103 L94 114 C94 120, 81 120, 81 114 L81 104 L67 104 L67 114 C67 120, 54 120, 54 114 L54 103 C42 102, 34 88, 37 62 C27 64, 12 58, 13 48 C14 38, 31 34, 40 38 Z" fill="#c7ea2c" stroke="#273a58" stroke-width="4.2" stroke-linejoin="round"/>
+    <ellipse cx="74" cy="70" rx="28" ry="24" fill="#d9f55b" opacity=".62"/>
+    <circle cx="54" cy="46" r="4.2" fill="#273a58"/>
+    <circle cx="94" cy="46" r="4.2" fill="#273a58"/>
+    <circle cx="55.5" cy="44.5" r="1.4" fill="#fff"/>
+    <circle cx="95.5" cy="44.5" r="1.4" fill="#fff"/>
+    <ellipse cx="43" cy="54" rx="6" ry="3.8" fill="#f7a4b9" opacity=".88"/>
+    <ellipse cx="105" cy="54" rx="6" ry="3.8" fill="#f7a4b9" opacity=".88"/>
+    <ellipse cx="74" cy="60" rx="20" ry="15" fill="#e6f782" stroke="#273a58" stroke-width="3.2"/>
+    <path d="M60 56 C60 49, 88 49, 88 56 C88 67, 81 71, 74 71 C67 71, 60 67, 60 56 Z" fill="#2f4a6b"/>
+    <path d="M64 65 Q74 61 84 65 C82 69 78 70.5 74 70.5 C70 70.5 66 69 64 65 Z" fill="#f48fb1" opacity=".85"/>
+    ${acc}
+  </svg>`;
+}
+const TAMA_STAGES = [
+  { lv: 'LV.1', name: '嫩芽小宠', min: 0, idx: 0 },
+  { lv: 'LV.2', name: '小花幼崽', min: 10, idx: 1 },
+  { lv: 'LV.3', name: '元气星宠', min: 30, idx: 2 },
+  { lv: 'LV.4', name: '学霸博士', min: 55, idx: 3 },
+  { lv: 'MAX',  name: '60分皇冠宠', min: 80, idx: 4 }
+];
+let tamaLastKey = '';
+let tamaHappyUntil = 0;
+let tamaHappyTimer = null;
+
+function loadTamaShell() {
+  try {
+    const v = localStorage.getItem(TAMA_SHELL_KEY);
+    if (TAMA_SHELLS[v]) return v;
+    if (v === 'grape') return 'lavender';
+    return 'meadow';
+  } catch (e) { return 'meadow'; }
+}
+function loadTamaPet() {
+  try {
+    const raw = localStorage.getItem(TAMA_PET_KEY);
+    if (!raw) return { pets: 0, lastPetDay: '' };
+    const obj = JSON.parse(raw);
+    return { pets: Number(obj.pets) || 0, lastPetDay: String(obj.lastPetDay || '') };
+  } catch (e) { return { pets: 0, lastPetDay: '' }; }
+}
+function saveTamaPet(p) {
+  try { localStorage.setItem(TAMA_PET_KEY, JSON.stringify(p)); } catch (e) {}
+}
+function applyTamaShell(shell) {
+  const key = TAMA_SHELLS[shell] ? shell : 'meadow';
+  document.documentElement.dataset.tamaShell = key;
+  try { localStorage.setItem(TAMA_SHELL_KEY, key); } catch (e) {}
+  const meta = document.getElementById('metaThemeColor');
+  if (meta) meta.setAttribute('content', TAMA_SHELLS[key].theme);
+  const label = document.getElementById('tamaModeLabel');
+  if (label) label.textContent = TAMA_SHELLS[key].name;
+}
+function tamaStageFor(pct) {
+  let out = TAMA_STAGES[0];
+  for (const s of TAMA_STAGES) { if (pct >= s.min) out = s; }
+  return out;
+}
+function tamaBars(val, full, empty) {
+  const n = clamp(Math.round(val), 0, 4);
+  return full.repeat(n) + empty.repeat(4 - n);
+}
+function computeTamaState() {
+  const shell = loadTamaShell();
+  const st = overallStats();
+  const wc = st.wc;
+  const info = dayInfo(currentDayNum());
+  const pet = loadTamaPet();
+  const stage = tamaStageFor(st.pct);
+  const taskRatio = info.total ? info.doneCount / info.total : 0;
+  const petBonus = pet.lastPetDay === todayISO() ? 1 : 0;
+  const happy = clamp(Math.ceil(taskRatio * 3) + petBonus, 1, 4);
+  const wordRatio = WORDS.length ? wc.mastered / WORDS.length : 0;
+  const dueClear = wc.due === 0 ? 1 : 0;
+  const food = clamp(Math.ceil(wordRatio * 3) + dueClear, 1, 4);
+  let msg = '今天也一起加油吧！';
+  if (Date.now() < tamaHappyUntil) msg = TAMA_CHEERS[(pet.pets ? pet.pets - 1 : 0) % TAMA_CHEERS.length].replace(/[✨♥~]/g, '').trim() + '!';
+  else if (wc.due > 0) msg = `有 ${wc.due} 个词到期啦，先复习哦~`;
+  else if (info.doneCount > 0 && info.doneCount < info.total) msg = `已完成 ${info.doneCount} 项，继续冲！`;
+  else if (info.doneCount === info.total && info.total > 0) msg = '今日打卡全满，超棒！';
+  const isHappy = Date.now() < tamaHappyUntil;
+  return { shell, st, wc, info, stage, happy, food, msg, isHappy };
+}
+function renderTamaPet(force = false) {
+  const d = computeTamaState();
+  const key = [d.shell, d.stage.lv, d.happy, d.food, d.st.pct, d.wc.due, d.info.doneCount, d.st.wrongOpen, d.isHappy ? 1 : 0, d.msg].join('|');
+  const deck = $('#tamaDeck');
+  const heroSlot = $('#heroTama');
+  if (!force && key === tamaLastKey && (!heroSlot || heroSlot.innerHTML)) return;
+  tamaLastKey = key;
+  const shellName = TAMA_SHELLS[d.shell].name;
+  const happyCls = d.isHappy ? ' is-happy' : '';
+  const hearts = tamaBars(d.happy, '♥', '♡');
+  const mascot = kuchipatchiSvg(d.stage.idx);
+  if (deck) {
+    deck.innerHTML = `
+      <div class="tama-brand-row"><span>🐾 小宠 ${esc(d.stage.lv)}</span><span class="tama-shell-tag">${esc(shellName)}</span></div>
+      <div class="tama-stage-row">
+        <div class="tama-mascot-wrap${happyCls}" data-tama="b" style="cursor:pointer">${mascot}<span class="tama-heart-pop">♥</span></div>
+        <div class="tama-info">
+          <div class="tama-name">${esc(d.stage.name)}</div>
+          <div class="tama-meters"><span>心情 ${hearts}</span><span>进度 ${d.st.pct}%</span></div>
+        </div>
+      </div>
+      <div class="tama-msg">${esc(d.msg)}</div>
+      <div class="tama-abc" role="group" aria-label="拓麻歌子按键">
+        <button type="button" class="tama-btn a" data-tama="a" title="投喂学习">喂学</button>
+        <button type="button" class="tama-btn b" data-tama="b" title="摸摸小宠">摸摸</button>
+        <button type="button" class="tama-btn c" data-tama="c" title="切换配色模式">换色</button>
+      </div>`;
+  }
+  if (heroSlot) {
+    heroSlot.innerHTML = `
+      <button type="button" class="th-mascot-btn" data-tama="b" title="点我摸摸小宠">
+        <span class="th-bubble">${esc(d.msg)}</span>
+        <span class="tama-mascot-wrap${happyCls}">${mascot}<span class="tama-heart-pop">♥</span></span>
+      </button>`;
+  }
+}
+function handleTamaAction(act) {
+  if (act === 'a') {
+    const st = overallStats();
+    if (st.wc.due > 0) {
+      navigate('vocab'); UI.vocabTab = 'test'; startVocabTest('mixed', 'due');
+      toast(`🍙 先喂到期词（${st.wc.due} 个），小宠最爱背词！`);
+    } else if (st.wrongOpen > 0) {
+      navigate('stats', { top: true });
+      toast(`🍙 投喂错题复盘（${st.wrongOpen} 题），帮小宠加满元气！`);
+    } else {
+      navigate('plan', { top: true });
+      toast('🍙 开始今日冲刺任务！');
+    }
+  } else if (act === 'b') {
+    const pet = loadTamaPet();
+    pet.pets = (pet.pets || 0) + 1;
+    pet.lastPetDay = todayISO();
+    saveTamaPet(pet);
+    tamaHappyUntil = Date.now() + 920;
+    renderTamaPet(true);
+    clearTimeout(tamaHappyTimer);
+    tamaHappyTimer = setTimeout(() => renderTamaPet(true), 960);
+    toast(TAMA_CHEERS[(pet.pets - 1) % TAMA_CHEERS.length]);
+  } else if (act === 'c') {
+    const cur = loadTamaShell();
+    const idx = TAMA_SHELL_ORDER.indexOf(cur);
+    const next = TAMA_SHELL_ORDER[(idx + 1) % TAMA_SHELL_ORDER.length];
+    applyTamaShell(next);
+    renderTamaPet(true);
+    toast(`🎨 已切换主题：${TAMA_SHELLS[next].name}`);
+  }
+}
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-tama]');
+  if (!btn) return;
+  e.preventDefault();
+  handleTamaAction(btn.dataset.tama);
+});
+
 /* ---------- init ---------- */
 function init() {
+  applyTamaShell(loadTamaShell());
   buildSideNav();
   buildSearchIndex();
   bindStatic();
@@ -3077,6 +4167,7 @@ function init() {
   if (initial === 'plan') { UI.planDay = currentDayNum(); UI.planWeek = Math.ceil(UI.planDay / 7); }
   save();
   renderPage(initial, { top: true });
+  renderTamaPet(true);
   if (S.current === 'mock') { /* AFTER.mock starts timer */ }
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
