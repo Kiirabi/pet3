@@ -1660,12 +1660,77 @@ th{background:var(--paper-2);color:var(--ink-2)}
 .bank-word-cell{display:inline-flex;align-items:center;gap:6px;min-width:0}
 .bank-word-cell .speak-btn.icon{width:23px;height:23px;font-size:10.5px}
 .test-prompt-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+/* ===== Multi-Device Cloud Sync & Sync Code ===== */
+.sync-btn{
+  background:#eaf5fd;border-color:var(--sky-border);color:#2b5478;
+  display:inline-flex;align-items:center;gap:4px;
+  box-shadow:0 2px 0 rgba(158,203,232,.25);
+}
+.sync-btn:hover{background:#dceefa;border-color:#7fb8df;color:#1e4161}
+.sync-dot{
+  width:7px;height:7px;border-radius:50%;background:#b8c7d4;
+  display:inline-block;flex:none;
+}
+.sync-dot.ok{background:#5ec25c;box-shadow:0 0 0 2px rgba(94,194,92,.25)}
+.sync-dot.busy{background:#f0b43c;animation:syncPulse .9s ease-in-out infinite}
+.sync-dot.err{background:#e05b6d}
+@keyframes syncPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.25)}}
+.sync-section{
+  background:var(--paper-2);border:1.5px solid var(--line);border-radius:16px;
+  padding:14px 16px;margin-bottom:12px;
+}
+.sync-section:last-child{margin-bottom:0}
+.sync-section h4{
+  font-family:var(--font-body);font-size:15px;font-weight:800;color:var(--ink);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  margin-bottom:8px;
+}
+.sync-status-line{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  background:var(--paper);border:1.5px solid var(--line);border-radius:12px;
+  padding:8px 11px;font-size:12.5px;color:var(--ink-2);margin-bottom:10px;
+}
+.sync-status-line.ok{background:var(--green-bg);border-color:var(--green-line);color:var(--green)}
+.sync-status-line.err{background:var(--red-bg);border-color:var(--red-line);color:var(--red)}
+.sync-steps{
+  background:var(--paper);border:1.5px dashed var(--sky-border);border-radius:12px;
+  padding:9px 12px;font-size:12px;line-height:1.7;color:var(--ink-2);margin-bottom:10px;
+}
+.sync-steps ol{margin:4px 0 0;padding-left:18px}
+.sync-steps a{color:#2b68a3;font-weight:700;text-decoration:underline}
+.sync-field{margin-bottom:9px}
+.sync-field label{display:block;font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:4px}
+.sync-input-row{display:flex;gap:6px;align-items:center}
+.sync-field input[type="text"],
+.sync-field input[type="password"]{
+  width:100%;border:1.5px solid var(--line-2);border-radius:11px;
+  padding:8px 11px;background:var(--paper);color:var(--ink);font-size:13px;outline:none;
+}
+.sync-field input:focus,.sync-code-box:focus{
+  border-color:var(--sky-border);box-shadow:0 0 0 3px #e3f2fc;
+}
+.sync-check{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-2);cursor:pointer;margin:4px 0 10px}
+.sync-check input{accent-color:var(--primary);width:15px;height:15px}
+.sync-code-box{
+  width:100%;min-height:74px;font-family:var(--font-pixel);font-size:11px;
+  border:1.5px solid var(--line-2);border-radius:11px;padding:8px 10px;
+  background:var(--paper);color:var(--ink);resize:vertical;word-break:break-all;outline:none;
+}
+.sync-divider{height:1px;border-top:1px dashed var(--line-2);margin:12px 0}
 @media (max-width:700px){
   .bank-row{grid-template-columns:minmax(125px,1fr) auto;gap:3px 8px}
   .wd-ex-row{flex-direction:column}
+  #syncBtnLabel{display:none}
+}
+@media (max-width:480px){
+  .brand-mark{width:32px;height:32px;padding:2px}
+  .topbar{padding:0 8px;gap:5px}
+  .top-actions{gap:4px}
+  .top-btn{padding:5px 7px;font-size:11px}
+  .icon-btn{width:34px;height:34px;font-size:17px}
 }
 @media print{
-  .tama-deck,.th-mascot-btn,.tts-bar,.speak-btn{display:none!important}
+  .tama-deck,.th-mascot-btn,.tts-bar,.speak-btn,.sync-btn{display:none!important}
   body{background:#fff;background-image:none}
 }
 </style>
@@ -1685,6 +1750,7 @@ th{background:var(--paper-2);color:var(--ink-2)}
   </div>
   <div class="top-actions">
     <button type="button" class="top-btn mode-pill" id="tamaModeBtn" data-tama="c" title="切换配色模式">😊 <span id="tamaModeLabel">晴空草地</span> ⌄</button>
+    <button type="button" class="top-btn sync-btn" id="syncBtn" title="多端云同步 / 同步码">☁<span class="sync-dot" id="syncDot"></span><span id="syncBtnLabel">同步</span></button>
     <button type="button" class="top-btn" id="searchBtn">搜索 <kbd>Ctrl K</kbd></button>
     <button type="button" class="top-btn" id="favBtn">收藏 <span id="favCount">0</span></button>
     <button type="button" class="top-btn accent" id="todayBtn">今日任务</button>
@@ -1735,6 +1801,13 @@ th{background:var(--paper-2);color:var(--ink-2)}
   <div class="modal-card wide">
     <div class="modal-head"><h3 id="wordModalTitle">单词精讲</h3><button type="button" class="modal-close" data-close="wordModal">×</button></div>
     <div class="modal-body" id="wordModalBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="syncModal" aria-hidden="true">
+  <div class="modal-card wide">
+    <div class="modal-head"><h3>多端学习同步 <small>手机 · PC · 离线 HTML 进度互通（支持智能合并，不互相覆盖）</small></h3><button type="button" class="modal-close" data-close="syncModal">×</button></div>
+    <div class="modal-body" id="syncModalBody"></div>
   </div>
 </div>
 
@@ -1823,8 +1896,10 @@ function loadState() {
 let S = loadState();
 let saveTimer = null;
 function save() {
+  S._updated = Date.now();
   try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) {}
   updateGlobalUI();
+  if (typeof scheduleCloudSync === 'function') scheduleCloudSync();
 }
 function saveSoon() {
   clearTimeout(saveTimer);
@@ -1875,16 +1950,21 @@ function srsUpdate(wid, correct) {
     st.status = st.status === 'mastered' ? 'forgotten' : 'wrong';
     st.box = 0; st.due = todayISO();
   }
+  st.updatedAt = Date.now();
   S.words[wid] = st;
 }
 function setWordStatus(wid, status) {
   const st = wState(wid);
   st.last = todayISO(); st.seen = (st.seen || 0) + 1;
-  if (status === 'new') { delete S.words[wid]; save(); return; }
+  if (status === 'new') {
+    S.words[wid] = { status: 'new', box: 0, due: null, last: todayISO(), correct: 0, wrong: 0, seen: 0, updatedAt: Date.now() };
+    save(); return;
+  }
   if (status === 'mastered') { st.status = 'mastered'; st.box = 4; st.due = addDays(todayISO(), 14); }
   else if (status === 'learning') { st.status = 'learning'; st.box = 1; st.due = addDays(todayISO(), 1); }
   else if (status === 'forgotten') { st.status = 'forgotten'; st.box = 0; st.due = addDays(todayISO(), 1); }
   else if (status === 'wrong') { st.status = 'wrong'; st.box = 0; st.due = todayISO(); }
+  st.updatedAt = Date.now();
   S.words[wid] = st; save();
 }
 
@@ -1898,6 +1978,7 @@ function recordAttempt({ id, correct, meta, user }) {
     a.wrong++; a.streak = 0; a.last = 'wrong'; a.mastered = false;
   }
   a.updated = new Date().toISOString();
+  a.updatedTs = Date.now();
   if (meta) a.meta = Object.assign({}, a.meta || {}, meta);
   if (user !== undefined) a.lastAnswer = user;
   S.attempts[id] = a; save();
@@ -3552,11 +3633,12 @@ PAGES.stats = function () {
     <div class="card">
       <p class="small muted">导出内容包含：词汇状态与复习日期、语法/阅读/完形/模拟答题记录、错题本、每日课程完成情况、收藏、阅读进度与模拟历史。导入会覆盖当前记录，请确认后再操作。</p>
       <div class="data-actions mt12">
-        <button type="button" class="btn primary" data-action="export-data">导出学习数据（JSON）</button>
+        <button type="button" class="btn primary" data-action="open-sync">☁ 云同步 / 同步码设置</button>
+        <button type="button" class="btn" data-action="export-data">导出学习数据（JSON）</button>
         <label class="file-label">导入学习数据<input type="file" id="importFile" accept="application/json,.json" hidden></label>
         <button type="button" class="btn danger" data-action="reset-data">清空全部记录</button>
       </div>
-      <p class="tiny muted mt12">提示：本站不联网、不上传数据；所有记录保存在当前浏览器的 localStorage。清理浏览器数据会丢失记录。</p>
+      <p class="tiny muted mt12">提示：支持通过 GitHub 私有 Gist 自动云同步或同步码在手机 / PC / 离线 HTML 间互通（智能合并，不覆盖各自进度）。记录同时保存在本机 localStorage，断网可用。</p>
     </div>
   </div>`;
 };
@@ -3787,6 +3869,7 @@ document.addEventListener('click', e => {
   const d = el.dataset;
 
   switch (act) {
+    case 'open-sync': openSyncModal(); break;
     case 'toggle-task': {
       togglePlanTask(Number(d.day), Number(d.idx));
       const info = dayInfo(Number(d.day));
@@ -4009,6 +4092,7 @@ function bindStatic() {
   $('#brandHome').addEventListener('click', () => navigate('home', { top: true }));
   $('#brandHome').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigate('home', { top: true }); } });
   $('#searchBtn').addEventListener('click', openSearch);
+  $('#syncBtn').addEventListener('click', openSyncModal);
   $('#favBtn').addEventListener('click', () => { renderFavList(); openModal('favModal'); });
   $('#todayBtn').addEventListener('click', () => navigate('plan', { top: true }));
   $('#prevBtn').addEventListener('click', () => { const i = PAGE_ORDER.indexOf(S.current); if (i > 0) navigate(PAGE_ORDER[i - 1], { top: true }); });
@@ -4157,6 +4241,520 @@ function speakBtnHtml(text, opts = {}) {
   const slowAttr = opts.slow ? ' data-speak-slow="1"' : '';
   return `<button type="button" class="${cls.join(' ')}" data-speak="${esc(text)}"${slowAttr} title="${esc(title)}" aria-label="${esc(title)}">${label}</button>`;
 }
+
+/* ---------- Multi-device Sync (GitHub Gist + Sync Code) ---------- */
+const SYNC_CFG_KEY = 'pets3_sync_cfg';
+const SYNC_GIST_FILE = 'pets3-sync-data.json';
+const SYNC_GIST_DESC = '[PETS3-Sync] PETS-3 Learning Progress (Private)';
+let syncBusy = false;
+let syncTimer = null;
+let syncLastHash = '';
+
+function loadSyncCfg() {
+  try {
+    const raw = localStorage.getItem(SYNC_CFG_KEY);
+    if (!raw) return { token: '', gistId: '', auto: true, lastSync: 0, lastError: '' };
+    const o = JSON.parse(raw);
+    return {
+      token: String(o.token || '').trim(),
+      gistId: String(o.gistId || '').trim(),
+      auto: o.auto !== false,
+      lastSync: Number(o.lastSync) || 0,
+      lastError: String(o.lastError || '')
+    };
+  } catch (e) { return { token: '', gistId: '', auto: true, lastSync: 0, lastError: '' }; }
+}
+function saveSyncCfg(cfg) {
+  try { localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+  updateSyncDot();
+}
+function updateSyncDot(state) {
+  const dot = $('#syncDot');
+  if (!dot) return;
+  const cfg = loadSyncCfg();
+  dot.classList.remove('ok', 'busy', 'err');
+  if (state === 'busy' || syncBusy) dot.classList.add('busy');
+  else if (state === 'err' || (cfg.token && cfg.lastError)) dot.classList.add('err');
+  else if (cfg.token && cfg.lastSync) dot.classList.add('ok');
+}
+function studyContentHash(stateObj) {
+  const s = stateObj || S;
+  const slim = {
+    words: s.words || {},
+    grammar: s.grammar || {},
+    attempts: s.attempts || {},
+    mockHistory: s.mockHistory || [],
+    plan: s.plan || {},
+    visited: s.visited || {},
+    favs: s.favs || [],
+    daily: s.daily || {}
+  };
+  return JSON.stringify(slim);
+}
+function mergeWordEntry(a, b) {
+  if (!a) return Object.assign({}, b);
+  if (!b) return Object.assign({}, a);
+  const rank = { mastered: 4, learning: 3, forgotten: 2, wrong: 2, new: 1 };
+  const ta = Number(a.updatedAt) || 0, tb = Number(b.updatedAt) || 0;
+  let winner = a;
+  if (tb > ta) winner = b;
+  else if (ta === tb) {
+    const la = String(a.last || ''), lb = String(b.last || '');
+    if (lb > la) winner = b;
+    else if (la === lb) {
+      const sa = Number(a.seen) || 0, sb = Number(b.seen) || 0;
+      if (sb > sa) winner = b;
+      else if (sa === sb && (rank[b.status] || 0) > (rank[a.status] || 0)) winner = b;
+    }
+  }
+  const out = Object.assign({}, winner);
+  if (out.status !== 'new') {
+    out.seen = Math.max(Number(a.seen) || 0, Number(b.seen) || 0);
+    out.correct = Math.max(Number(a.correct) || 0, Number(b.correct) || 0);
+    out.wrong = Math.max(Number(a.wrong) || 0, Number(b.wrong) || 0);
+  }
+  out.updatedAt = Math.max(ta, tb);
+  return out;
+}
+function mergeAttemptEntry(a, b) {
+  if (!a) return Object.assign({}, b);
+  if (!b) return Object.assign({}, a);
+  const ta = Number(a.updatedTs) || Date.parse(a.updated || '') || 0;
+  const tb = Number(b.updatedTs) || Date.parse(b.updated || '') || 0;
+  const ca = (Number(a.correct) || 0) + (Number(a.wrong) || 0);
+  const cb = (Number(b.correct) || 0) + (Number(b.wrong) || 0);
+  let winner = a;
+  if (tb > ta) winner = b;
+  else if (ta === tb && cb > ca) winner = b;
+  const meta = Object.assign({}, winner === b ? a.meta : b.meta, winner.meta);
+  return Object.assign({}, winner, { meta, updatedTs: Math.max(ta, tb) });
+}
+function mergeStudyState(localS, remoteS) {
+  const base = defaultState();
+  const L = Object.assign({}, base, localS || {});
+  const R = Object.assign({}, base, remoteS || {});
+  const words = {};
+  new Set([...Object.keys(L.words || {}), ...Object.keys(R.words || {})]).forEach(k => {
+    words[k] = mergeWordEntry((L.words || {})[k], (R.words || {})[k]);
+  });
+  const attempts = {};
+  new Set([...Object.keys(L.attempts || {}), ...Object.keys(R.attempts || {})]).forEach(k => {
+    attempts[k] = mergeAttemptEntry((L.attempts || {})[k], (R.attempts || {})[k]);
+  });
+  const grammar = {};
+  new Set([...Object.keys(L.grammar || {}), ...Object.keys(R.grammar || {})]).forEach(k => {
+    const a = (L.grammar || {})[k] || {}, b = (R.grammar || {})[k] || {};
+    const drills = Object.assign({}, a.drills || {}, b.drills || {});
+    Object.keys(drills).forEach(dk => { drills[dk] = !!((a.drills || {})[dk] || (b.drills || {})[dk]); });
+    grammar[k] = Object.assign({}, a, b, { done: !!(a.done || b.done), drills });
+  });
+  const lp = L.plan || { start: todayISO(), days: {} };
+  const rp = R.plan || { start: todayISO(), days: {} };
+  const start = (lp.start && rp.start) ? (lp.start < rp.start ? lp.start : rp.start) : (lp.start || rp.start || todayISO());
+  const days = {};
+  new Set([...Object.keys(lp.days || {}), ...Object.keys(rp.days || {})]).forEach(d => {
+    const a = (lp.days || {})[d] || {}, b = (rp.days || {})[d] || {};
+    const tasks = {};
+    new Set([...Object.keys(a.tasks || {}), ...Object.keys(b.tasks || {})]).forEach(ti => {
+      tasks[ti] = !!((a.tasks || {})[ti] || (b.tasks || {})[ti]);
+    });
+    days[d] = Object.assign({}, a, b, { tasks, done: !!(a.done || b.done), date: a.date || b.date });
+    if (!days[d].date) delete days[d].date;
+  });
+  const visited = {};
+  new Set([...Object.keys(L.visited || {}), ...Object.keys(R.visited || {})]).forEach(k => {
+    if ((L.visited || {})[k] || (R.visited || {})[k]) visited[k] = true;
+  });
+  const favMap = new Map();
+  [...(Array.isArray(L.favs) ? L.favs : []), ...(Array.isArray(R.favs) ? R.favs : [])].forEach(it => {
+    if (!it || !it.id) return;
+    const prev = favMap.get(it.id);
+    if (!prev || (Number(it.ts) || 0) >= (Number(prev.ts) || 0)) favMap.set(it.id, it);
+  });
+  const favs = Array.from(favMap.values()).sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
+  const mhMap = new Map();
+  [...(Array.isArray(L.mockHistory) ? L.mockHistory : []), ...(Array.isArray(R.mockHistory) ? R.mockHistory : [])].forEach(it => {
+    if (!it) return;
+    const key = it.ts ? String(it.ts) : `${it.date || ''}|${it.total || ''}`;
+    if (!mhMap.has(key)) mhMap.set(key, it);
+  });
+  const mockHistory = Array.from(mhMap.values()).sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0) || String(b.date || '').localeCompare(String(a.date || '')));
+  const daily = {};
+  new Set([...Object.keys(L.daily || {}), ...Object.keys(R.daily || {})]).forEach(k => {
+    daily[k] = { seconds: Math.max(Number(((L.daily || {})[k] || {}).seconds) || 0, Number(((R.daily || {})[k] || {}).seconds) || 0) };
+  });
+  return {
+    version: 1,
+    current: L.current || 'home',
+    visited,
+    scroll: L.scroll || {},
+    favs,
+    words,
+    grammar,
+    attempts,
+    mockHistory,
+    mock: L.mock || null,
+    plan: { start, days },
+    daily,
+    cram: Object.assign({}, R.cram || {}, L.cram || {}),
+    _updated: Math.max(Number(L._updated) || 0, Number(R._updated) || 0, Date.now())
+  };
+}
+function mergePetState(localP, remoteP) {
+  const a = localP || { pets: 0, lastPetDay: '' };
+  const b = remoteP || { pets: 0, lastPetDay: '' };
+  return {
+    pets: Math.max(Number(a.pets) || 0, Number(b.pets) || 0),
+    lastPetDay: (String(a.lastPetDay || '') >= String(b.lastPetDay || '')) ? String(a.lastPetDay || '') : String(b.lastPetDay || '')
+  };
+}
+function buildSyncPayload() {
+  const stateCopy = {
+    version: 1,
+    visited: S.visited || {},
+    favs: Array.isArray(S.favs) ? S.favs : [],
+    words: S.words || {},
+    grammar: S.grammar || {},
+    attempts: S.attempts || {},
+    mockHistory: Array.isArray(S.mockHistory) ? S.mockHistory : [],
+    plan: S.plan || { start: todayISO(), days: {} },
+    daily: S.daily || {},
+    cram: S.cram || {},
+    _updated: S._updated || Date.now()
+  };
+  return { app: 'pets3-sprint', v: 1, updatedAt: Date.now(), state: stateCopy, pet: loadTamaPet() };
+}
+function applyMergedEnvelope(env, mode = 'merge') {
+  const remoteState = (env && env.state && typeof env.state === 'object') ? env.state : env;
+  if (!remoteState || typeof remoteState !== 'object' || !remoteState.words || !remoteState.plan) {
+    throw new Error('同步数据格式无效');
+  }
+  if (mode === 'replace') {
+    const base = defaultState();
+    S = Object.assign(base, remoteState, {
+      current: S.current || 'home',
+      scroll: S.scroll || {},
+      visited: remoteState.visited || {},
+      favs: Array.isArray(remoteState.favs) ? remoteState.favs : [],
+      words: remoteState.words || {},
+      grammar: remoteState.grammar || {},
+      attempts: remoteState.attempts || {},
+      mockHistory: Array.isArray(remoteState.mockHistory) ? remoteState.mockHistory : [],
+      plan: Object.assign({ start: todayISO(), days: {} }, remoteState.plan || {}),
+      daily: remoteState.daily || {},
+      _updated: Date.now()
+    });
+    if (env && env.pet) saveTamaPet(env.pet);
+  } else {
+    S = mergeStudyState(S, remoteState);
+    if (env && env.pet) saveTamaPet(mergePetState(loadTamaPet(), env.pet));
+  }
+  syncLastHash = studyContentHash(S);
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) {}
+  renderPage(S.current || 'home', { keep: true });
+  renderTamaPet(true);
+}
+function formatSyncTime(ts) {
+  if (!ts) return '尚未同步';
+  const d = new Date(ts);
+  return `${d.getMonth() + 1}/${d.getDate()} ${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
+}
+function gistHeaders(token) {
+  return {
+    'Authorization': `Bearer ${token}`,
+    'Accept': 'application/vnd.github+json',
+    'Content-Type': 'application/json',
+    'X-GitHub-Api-Version': '2022-11-28'
+  };
+}
+function friendlyGistError(status, fallback) {
+  if (status === 401) return 'Token 无效或已过期（401），请重新生成';
+  if (status === 403) return 'Token 缺少 gist 权限或触发限流（403）';
+  if (status === 404) return '未找到对应 Gist（404），可清空 Gist ID 重新自动查找';
+  return fallback || `同步失败（HTTP ${status}）`;
+}
+async function cloudSyncNow(opts = {}) {
+  const silent = !!opts.silent;
+  const cfg = loadSyncCfg();
+  if (!cfg.token) {
+    if (!silent) toast('请先填入 GitHub Token');
+    return;
+  }
+  if (!navigator.onLine) {
+    if (!silent) toast('当前处于离线状态，联网后再试');
+    return;
+  }
+  if (syncBusy) return;
+  syncBusy = true;
+  updateSyncDot('busy');
+  try {
+    let gistId = cfg.gistId;
+    if (!gistId) {
+      const listRes = await fetch('https://api.github.com/gists?per_page=30', { headers: gistHeaders(cfg.token) });
+      if (!listRes.ok) throw new Error(friendlyGistError(listRes.status));
+      const gists = await listRes.json();
+      const found = Array.isArray(gists) ? gists.find(g => g && g.files && g.files[SYNC_GIST_FILE]) : null;
+      if (found) gistId = found.id;
+    }
+    if (!gistId) {
+      const payload = buildSyncPayload();
+      const createRes = await fetch('https://api.github.com/gists', {
+        method: 'POST',
+        headers: gistHeaders(cfg.token),
+        body: JSON.stringify({
+          description: SYNC_GIST_DESC,
+          public: false,
+          files: { [SYNC_GIST_FILE]: { content: JSON.stringify(payload) } }
+        })
+      });
+      if (!createRes.ok) throw new Error(friendlyGistError(createRes.status));
+      const created = await createRes.json();
+      cfg.gistId = created.id;
+      cfg.lastSync = Date.now();
+      cfg.lastError = '';
+      syncLastHash = studyContentHash(S);
+      saveSyncCfg(cfg);
+      if (!silent) toast('☁ 已创建私密 Gist 并完成首次备份！');
+      return;
+    }
+    const getRes = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, { headers: gistHeaders(cfg.token) });
+    if (!getRes.ok) throw new Error(friendlyGistError(getRes.status));
+    const gist = await getRes.json();
+    const fileObj = gist && gist.files && gist.files[SYNC_GIST_FILE];
+    let remoteEnv = null;
+    if (fileObj) {
+      let rawText = fileObj.content || '';
+      if (fileObj.truncated && fileObj.raw_url) {
+        const rawRes = await fetch(fileObj.raw_url);
+        if (rawRes.ok) rawText = await rawRes.text();
+      }
+      if (rawText.trim()) remoteEnv = JSON.parse(rawText);
+    }
+    const beforeLocalHash = studyContentHash(S);
+    const remoteHash = remoteEnv && remoteEnv.state ? studyContentHash(remoteEnv.state) : '';
+    let localChanged = false;
+    if (remoteEnv && (remoteEnv.state || remoteEnv.words)) {
+      applyMergedEnvelope(remoteEnv, 'merge');
+      localChanged = studyContentHash(S) !== beforeLocalHash;
+    }
+    const afterHash = studyContentHash(S);
+    if (afterHash !== remoteHash || !remoteEnv || opts.pushOnly) {
+      const mergedPayload = buildSyncPayload();
+      const patchRes = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
+        method: 'PATCH',
+        headers: gistHeaders(cfg.token),
+        body: JSON.stringify({
+          description: SYNC_GIST_DESC,
+          files: { [SYNC_GIST_FILE]: { content: JSON.stringify(mergedPayload) } }
+        })
+      });
+      if (!patchRes.ok) throw new Error(friendlyGistError(patchRes.status));
+    }
+    cfg.gistId = gistId;
+    cfg.lastSync = Date.now();
+    cfg.lastError = '';
+    syncLastHash = afterHash;
+    saveSyncCfg(cfg);
+    if (!silent) {
+      toast(localChanged ? '☁ 同步完成：已合并云端最新学习进度！' : '☁ 同步完成：云端已是最新进度！');
+    } else if (localChanged) {
+      toast('☁ 已自动同步云端学习进度');
+    }
+  } catch (err) {
+    cfg.lastError = (err && err.message) ? err.message : '网络异常，同步失败';
+    saveSyncCfg(cfg);
+    if (!silent) toast('同步失败：' + cfg.lastError);
+  } finally {
+    syncBusy = false;
+    updateSyncDot();
+    if ($('#syncModal') && $('#syncModal').classList.contains('open')) renderSyncModal();
+  }
+}
+function scheduleCloudSync() {
+  const cfg = loadSyncCfg();
+  if (!cfg.token || !cfg.auto) return;
+  const h = studyContentHash(S);
+  if (h === syncLastHash) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => {
+    if (navigator.onLine) cloudSyncNow({ silent: true });
+  }, 1500);
+}
+function bytesToBase64Url(bytes) {
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function base64UrlToBytes(b64) {
+  let s = b64.replace(/-/g, '+').replace(/_/g, '/');
+  while (s.length % 4) s += '=';
+  const bin = atob(s);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+async function encodeSyncCode() {
+  const json = JSON.stringify(buildSyncPayload());
+  const rawBytes = new TextEncoder().encode(json);
+  if (typeof CompressionStream !== 'undefined') {
+    try {
+      const cs = new CompressionStream('gzip');
+      const writer = cs.writable.getWriter();
+      writer.write(rawBytes);
+      writer.close();
+      const buf = await new Response(cs.readable).arrayBuffer();
+      return 'PETS3-Z1:' + bytesToBase64Url(new Uint8Array(buf));
+    } catch (e) {}
+  }
+  return 'PETS3-B1:' + bytesToBase64Url(rawBytes);
+}
+async function decodeSyncCode(str) {
+  const raw = String(str || '').trim();
+  if (!raw) throw new Error('请先粘贴同步码');
+  if (raw.startsWith('PETS3-Z1:')) {
+    if (typeof DecompressionStream === 'undefined') throw new Error('当前浏览器不支持解压该同步码，请使用新版 Chrome/Edge/Safari');
+    const bytes = base64UrlToBytes(raw.slice(9).replace(/\s+/g, ''));
+    const ds = new DecompressionStream('gzip');
+    const writer = ds.writable.getWriter();
+    writer.write(bytes);
+    writer.close();
+    const text = await new Response(ds.readable).text();
+    return JSON.parse(text);
+  }
+  if (raw.startsWith('PETS3-B1:')) {
+    const bytes = base64UrlToBytes(raw.slice(9).replace(/\s+/g, ''));
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+  return JSON.parse(raw);
+}
+function renderSyncModal() {
+  const body = $('#syncModalBody');
+  if (!body) return;
+  const cfg = loadSyncCfg();
+  const statusCls = syncBusy ? '' : (cfg.token ? (cfg.lastError ? 'err' : (cfg.lastSync ? 'ok' : '')) : '');
+  const statusText = syncBusy
+    ? '正在与 GitHub Gist 同步中…'
+    : cfg.token
+      ? (cfg.lastError
+        ? `同步异常：${cfg.lastError}`
+        : `已连接 GitHub 私密 Gist${cfg.gistId ? `（${cfg.gistId.slice(0, 8)}…）` : '（首次同步时自动创建）'} · 上次同步：${formatSyncTime(cfg.lastSync)}`)
+      : '未配置云同步（目前仅保存在本机浏览器）';
+  const wc = wordCounts();
+  body.innerHTML = `
+    <div class="sync-section">
+      <h4><span>☁ GitHub Gist 自动云同步</span><span class="pill ${cfg.token && !cfg.lastError ? 'green' : 'gray'}">${cfg.token ? '已配置' : '推荐'}</span></h4>
+      <div class="sync-status-line ${statusCls}">${esc(statusText)}</div>
+      <div class="sync-steps">
+        <b>一次配置，手机 / PC / 离线 HTML 自动双向互通：</b>
+        <ol>
+          <li><a href="https://github.com/settings/tokens/new?scopes=gist&description=PETS3-Sync" target="_blank" rel="noopener">点击打开 GitHub 生成仅含 gist 权限的 Token →</a>（勾选 <code>gist</code> 即可，底部 Generate token 复制）。</li>
+          <li>把 Token 粘贴到下方，点击 <b>「保存并立即同步」</b>（Gist ID 留空会自动创建私密 Gist）。</li>
+          <li>另一台设备只需粘贴<b>同一个 Token</b>，会自动找到同一份云端进度并智能合并（当前本机已掌握 <b>${wc.mastered}</b> 词）。</li>
+        </ol>
+      </div>
+      <div class="sync-field">
+        <label for="syncTokenInput">GitHub Token（仅保存在本机，不会上传）</label>
+        <div class="sync-input-row">
+          <input type="password" id="syncTokenInput" placeholder="ghp_... 或 github_pat_..." value="${esc(cfg.token)}" autocomplete="off">
+          <button type="button" class="btn sm ghost" id="syncToggleToken">显示</button>
+        </div>
+      </div>
+      <div class="sync-field">
+        <label for="syncGistInput">Gist ID（可选，留空自动查找或创建）</label>
+        <input type="text" id="syncGistInput" placeholder="留空自动匹配 pets3-sync-data.json" value="${esc(cfg.gistId)}" autocomplete="off">
+      </div>
+      <label class="sync-check"><input type="checkbox" id="syncAutoCheck" ${cfg.auto ? 'checked' : ''}> 学习后自动静默同步，打开/切回页面自动拉取</label>
+      <div class="btn-row">
+        <button type="button" class="btn primary" id="syncSaveRunBtn">保存并立即同步</button>
+        <button type="button" class="btn soft" id="syncPullBtn" ${cfg.token ? '' : 'disabled'}>立即拉取合并</button>
+        ${cfg.token ? '<button type="button" class="btn danger sm" id="syncDisconnectBtn">断开云同步</button>' : ''}
+      </div>
+    </div>
+
+    <div class="sync-section">
+      <h4><span>📋 同步码速传</span><span class="pill">免 Token</span></h4>
+      <p class="small muted mb8">不想配置 Token？点一下生成压缩同步码发到微信，另一端粘贴即可智能合并（离线 HTML 也适用）。</p>
+      <div class="btn-row mb8">
+        <button type="button" class="btn primary sm" id="syncGenCodeBtn">生成并复制同步码</button>
+      </div>
+      <textarea id="syncCodeOut" class="sync-code-box" readonly placeholder="点击上方按钮生成本机进度同步码…"></textarea>
+      <div class="sync-divider"></div>
+      <p class="small muted mb8">粘贴来自另一台设备的同步码：</p>
+      <textarea id="syncCodeIn" class="sync-code-box" placeholder="粘贴 PETS3-Z1:... 或 PETS3-B1:... 或导出的 JSON"></textarea>
+      <div class="btn-row mt8">
+        <button type="button" class="btn soft sm" id="syncMergeCodeBtn">智能合并导入（推荐）</button>
+        <button type="button" class="btn ghost sm" id="syncReplaceCodeBtn">覆盖导入</button>
+      </div>
+    </div>`;
+
+  $('#syncToggleToken').addEventListener('click', () => {
+    const inp = $('#syncTokenInput');
+    const isPw = inp.type === 'password';
+    inp.type = isPw ? 'text' : 'password';
+    $('#syncToggleToken').textContent = isPw ? '隐藏' : '显示';
+  });
+  $('#syncSaveRunBtn').addEventListener('click', async () => {
+    const token = ($('#syncTokenInput').value || '').trim();
+    const gistId = ($('#syncGistInput').value || '').trim();
+    const auto = $('#syncAutoCheck').checked;
+    if (!token) { toast('请先粘贴 GitHub Token'); return; }
+    saveSyncCfg({ token, gistId, auto, lastSync: cfg.lastSync, lastError: '' });
+    await cloudSyncNow({ silent: false });
+  });
+  const pullBtn = $('#syncPullBtn');
+  if (pullBtn) pullBtn.addEventListener('click', () => cloudSyncNow({ silent: false }));
+  const discBtn = $('#syncDisconnectBtn');
+  if (discBtn) discBtn.addEventListener('click', () => {
+    if (!window.confirm('断开后会清除本机保存的 Token，不会删除你的学习进度和云端 Gist。确定断开吗？')) return;
+    saveSyncCfg({ token: '', gistId: '', auto: true, lastSync: 0, lastError: '' });
+    toast('已断开 GitHub Gist 云同步');
+    renderSyncModal();
+  });
+  $('#syncGenCodeBtn').addEventListener('click', async () => {
+    try {
+      const code = await encodeSyncCode();
+      const box = $('#syncCodeOut');
+      box.value = code;
+      box.select();
+      try { await navigator.clipboard.writeText(code); toast(`✅ 已生成并复制同步码（${code.length} 字符）`); }
+      catch (e) { toast(`已生成同步码（${code.length} 字符），请手动复制`); }
+    } catch (e) { toast('生成同步码失败：' + (e.message || e)); }
+  });
+  $('#syncMergeCodeBtn').addEventListener('click', async () => {
+    try {
+      const env = await decodeSyncCode($('#syncCodeIn').value);
+      applyMergedEnvelope(env, 'merge');
+      scheduleCloudSync();
+      toast('✅ 已智能合并同步码进度！');
+      renderSyncModal();
+    } catch (e) { toast('导入失败：' + (e.message || '同步码无效')); }
+  });
+  $('#syncReplaceCodeBtn').addEventListener('click', async () => {
+    try {
+      const env = await decodeSyncCode($('#syncCodeIn').value);
+      if (!window.confirm('覆盖导入会用同步码替换当前设备进度。确定继续吗？')) return;
+      applyMergedEnvelope(env, 'replace');
+      scheduleCloudSync();
+      toast('✅ 已覆盖导入同步码进度！');
+      renderSyncModal();
+    } catch (e) { toast('导入失败：' + (e.message || '同步码无效')); }
+  });
+}
+function openSyncModal() {
+  renderSyncModal();
+  openModal('syncModal');
+}
+window.addEventListener('online', () => {
+  const cfg = loadSyncCfg();
+  if (cfg.token && cfg.auto) cloudSyncNow({ silent: true });
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  const cfg = loadSyncCfg();
+  if (cfg.token && cfg.auto && navigator.onLine && Date.now() - cfg.lastSync > 30000) {
+    cloudSyncNow({ silent: true });
+  }
+});
 
 /* ---------- Tamagotchi (拓麻歌子) companion ---------- */
 const TAMA_SHELL_KEY = 'pets3_tama_shell';
@@ -4432,8 +5030,14 @@ function init() {
   UI.planDay = currentDayNum(); UI.planWeek = Math.ceil(UI.planDay / 7);
   if (initial === 'plan') { UI.planDay = currentDayNum(); UI.planWeek = Math.ceil(UI.planDay / 7); }
   save();
+  syncLastHash = studyContentHash(S);
   renderPage(initial, { top: true });
   renderTamaPet(true);
+  updateSyncDot();
+  const scfg = loadSyncCfg();
+  if (scfg.token && scfg.auto && navigator.onLine) {
+    setTimeout(() => cloudSyncNow({ silent: true }), 800);
+  }
   if (S.current === 'mock') { /* AFTER.mock starts timer */ }
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
