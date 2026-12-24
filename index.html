@@ -1660,6 +1660,22 @@ th{background:var(--paper-2);color:var(--ink-2)}
 .bank-word-cell{display:inline-flex;align-items:center;gap:6px;min-width:0}
 .bank-word-cell .speak-btn.icon{width:23px;height:23px;font-size:10.5px}
 .test-prompt-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+/* ===== Reading TTS (小喇叭) ===== */
+.para-tools-right{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ph-title-tts{display:inline-flex;align-items:center;vertical-align:middle;margin-left:8px}
+.ph-title-tts .speak-btn.icon{width:24px;height:24px;font-size:11px}
+.passage-tts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.passage-tts .tts-bar{margin:0;padding:7px 12px}
+.kw-chip .speak-btn.icon,.conflict-item .speak-btn.icon,.match-opt .speak-btn.icon,.q-option .speak-btn.icon,.analysis-card li .speak-btn.icon{margin-left:auto;flex:none}
+.analysis-card ul li{display:flex;align-items:flex-start;gap:6px;justify-content:space-between}
+.kw-chip .speak-btn.icon{width:21px;height:21px;font-size:10px}
+.q-option .speak-btn.icon,.match-opt .speak-btn.icon{width:22px;height:22px;font-size:10.5px}
+.q-option .speak-btn.icon,.match-opt .speak-btn.icon,.speak-btn.icon{user-select:none}
+.q-stem{display:flex;align-items:flex-start;gap:8px}
+.q-stem .speak-btn.icon{width:24px;height:24px;font-size:11px;margin-top:1px}
+.qe-row .speak-btn.icon{width:21px;height:21px;font-size:10px;vertical-align:middle;margin-left:4px}
+.match-person h4{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.match-person h4 .speak-btn.icon{width:23px;height:23px;font-size:10.5px}
 /* ===== Multi-Device Cloud Sync & Sync Code ===== */
 .sync-btn{
   background:#eaf5fd;border-color:var(--sky-border);color:#2b5478;
@@ -3096,19 +3112,19 @@ function renderReadingQuestion(p, q) {
     const letter = 'ABCD'[i];
     let oc = '';
     if (revealed) { if (letter === q.answer) oc = 'correct'; else if (a && a.lastAnswer === o) oc = 'wrong'; else oc = 'dim'; }
-    return `<button type="button" class="q-option ${oc}" data-action="answer-reading" data-pid="${p.id}" data-no="${q.no}" data-val="${i}" ${(a || revealed) ? 'disabled' : ''}><span class="ok">${letter}</span><span class="en">${esc(o)}</span></button>`;
+    return `<button type="button" class="q-option ${oc}" data-action="answer-reading" data-pid="${p.id}" data-no="${q.no}" data-val="${i}" ${(a || revealed) ? 'disabled' : ''}><span class="ok">${letter}</span><span class="en">${esc(o)}</span>${speakSpanHtml(o, { title: '朗读选项 ' + letter })}</button>`;
   }).join('');
   const attTag = a ? `<span class="pill ${a.last === 'correct' ? 'green' : 'red'}">${a.last === 'correct' ? '✓ 答对' : '✗ 答错'}</span>` : '';
   return `<div class="q-card ${cls} ${revealed ? 'revealed' : ''}">
     <div class="q-head"><span class="q-no">Q${q.no}</span><span class="q-type">${esc(q.type)}</span><span class="q-type" style="background:var(--primary-soft)">${esc(q.knowledge)}</span>${attTag}</div>
-    <div class="q-stem">${esc(q.q)}</div>
+    <div class="q-stem"><span>${esc(q.q)}</span>${speakBtnHtml(q.q, { icon: true, title: '朗读题干' })}</div>
     <div class="q-options">${opts}</div>
     <div class="btn-row mt12">
       ${a ? `<button type="button" class="btn sm ghost" data-action="retry-reading" data-pid="${p.id}" data-no="${q.no}">重做本题</button>` : (!revealed ? `<button type="button" class="btn sm soft" data-action="reveal-reading" data-qid="${qid}">查看解析（不计分）</button>` : '')}
       ${revealed ? '<span class="tiny muted">答案与原文依据已展开</span>' : ''}
     </div>
     <div class="q-explain">
-      <div class="qe-row"><span class="qe-tag ans">答案</span><div><b>${q.answer}. ${esc(correctText)}</b>${a && a.last === 'wrong' ? `　<span style="color:var(--red)">你的答案：${esc(a.lastAnswer)}</span>` : ''}</div></div>
+      <div class="qe-row"><span class="qe-tag ans">答案</span><div><b>${q.answer}. ${esc(correctText)}</b>${speakBtnHtml(correctText, { icon: true, title: '朗读正确答案' })}${a && a.last === 'wrong' ? `　<span style="color:var(--red)">你的答案：${esc(a.lastAnswer)}</span>` : ''}</div></div>
       <div class="qe-row"><span class="qe-tag ev">原文依据</span><div class="en">${esc(q.evidence)}</div></div>
       <div class="qe-row"><span class="qe-tag why">解析</span><div>${esc(q.explain)}</div></div>
       <div class="qe-row"><span class="qe-tag wrong">其他选项</span><div><ul class="wrong-list">${q.whyWrong.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div></div>
@@ -3117,19 +3133,21 @@ function renderReadingQuestion(p, q) {
 }
 function renderPassage(p) {
   const paras = p.paragraphs.map((para, i) => `<div class="para ${UI.readingZh ? '' : 'hide-zh'}">
-    <div class="para-tools"><span class="para-no">PARAGRAPH ${pad2(i + 1)}</span><span class="tiny muted">${UI.readingZh ? '英中对照' : '仅英文 · 先自己理解'}</span></div>
+    <div class="para-tools"><span class="para-no">PARAGRAPH ${pad2(i + 1)}</span><span class="para-tools-right"><span class="tiny muted">${UI.readingZh ? '英中对照' : '仅英文 · 先自己理解'}</span>${speakBtnHtml(para.en, { label: '🔊 朗读本段', title: '朗读本段英文' })}${speakBtnHtml(para.en, { label: '🐢 慢读', slow: true, title: '慢速朗读本段英文' })}</span></div>
     <div class="para-en">${esc(para.en)}</div><div class="para-zh">${esc(para.zh)}</div>
   </div>`).join('');
-  const words = p.words.map(w => `<span class="kw-chip"><b>${esc(w.w)}</b><span>${esc(w.ph)} ${esc(w.zh)}</span></span>`).join('');
-  const phrases = p.phrases.map(x => `<div class="conflict-item"><b>${esc(x.en)}</b><span>${esc(x.zh)}</span></div>`).join('');
+  const words = p.words.map(w => `<span class="kw-chip"><b>${esc(w.w)}</b>${speakBtnHtml(w.w, { icon: true, title: '朗读 ' + w.w })}<span>${esc(w.ph)} ${esc(w.zh)}</span></span>`).join('');
+  const phrases = p.phrases.map(x => `<div class="conflict-item"><b>${esc(x.en)}</b><span>${esc(x.zh)}</span>${speakBtnHtml(extractEnglishForTTS(x.en), { icon: true, title: '朗读短语' })}</div>`).join('');
   const structure = p.structure.map(s => `<div class="conflict-item"><b>${esc(s.p)}</b><span><b>${esc(s.role)}：</b>${esc(s.main)}</span></div>`).join('');
+  const allEn = p.paragraphs.map(x => x.en);
   return `<div class="passage">
     <div class="passage-head">
       <div class="between" style="align-items:flex-start">
-        <div><div class="ph-meta"><span class="pill">${esc(p.source)}</span>${stars(p.priority)}</div><h2>${esc(p.title)}</h2><div class="small muted mt8">主题：${esc(p.theme)}</div></div>
+        <div><div class="ph-meta"><span class="pill">${esc(p.source)}</span>${stars(p.priority)}</div><h2>${esc(p.title)}<span class="ph-title-tts">${speakBtnHtml(p.title, { icon: true, title: '朗读标题' })}</span></h2><div class="small muted mt8">主题：${esc(p.theme)}</div></div>
         <div class="btn-row"><button type="button" class="btn sm ${isFav('r:' + p.id) ? 'success' : ''}" data-action="fav" data-fid="r:${p.id}" data-title="${esc(p.title)}" data-page="reading" data-sub="${esc(p.source)}">${isFav('r:' + p.id) ? '★ 已收藏' : '☆ 收藏'}</button><button type="button" class="btn sm soft" data-action="toggle-reading-zh">${UI.readingZh ? '隐藏中文译文' : '显示中文译文'}</button></div>
       </div>
       <p class="ph-intro mt12">${esc(p.intro)}</p>
+      <div class="passage-tts mt12">${ttsToolbarHtml()}<button type="button" class="speak-btn" data-speak-seq="${esc(JSON.stringify(allEn))}" title="按顺序朗读全文各段">🔊 连读全文（${allEn.length} 段）</button></div>
     </div>
     <div class="passage-body">${paras}</div>
     <div class="analysis-panel">
@@ -3137,8 +3155,8 @@ function renderPassage(p) {
       <div class="analysis-grid">
         <div class="analysis-card"><h4>重点词汇</h4><div class="kw-grid">${words}</div></div>
         <div class="analysis-card"><h4>重点短语</h4><div class="conflict-list">${phrases}</div></div>
-        <div class="analysis-card"><h4>重要语法结构</h4><ul>${p.grammar.map(g => `<li>${esc(g)}</li>`).join('')}</ul></div>
-        <div class="analysis-card"><h4>长难句分析</h4><p class="en" style="font-size:13px">${esc(p.longSentence.s)}</p><p class="mt8">${esc(p.longSentence.analysis)}</p></div>
+        <div class="analysis-card"><h4>重要语法结构</h4><ul>${p.grammar.map(g => { const en = extractEnglishForTTS(g); return `<li>${esc(g)}${en ? speakBtnHtml(en, { icon: true, title: '朗读英文结构' }) : ''}</li>`; }).join('')}</ul></div>
+        <div class="analysis-card"><h4>长难句分析</h4><div class="wd-head-row"><p class="en" style="font-size:13px">${esc(p.longSentence.s)}</p>${speakBtnHtml(p.longSentence.s, { icon: true, title: '朗读长难句' })}</div><p class="mt8">${esc(p.longSentence.analysis)}</p></div>
         <div class="analysis-card"><h4>段落主旨与整体逻辑</h4><div class="conflict-list">${structure}</div></div>
         <div class="analysis-card"><h4>本篇阅读技巧</h4><p>先读题干圈关键词，再回原文定位。细节题找同义替换；推理题只走一步，不脑补；主旨题看首尾段和每段首句。做完后把错题的错误选项错在哪个词写出来。</p></div>
       </div>
@@ -3165,12 +3183,12 @@ function renderMatching() {
   const people = M.people.map(per => {
     const show = !!UI.matchEv[per.name];
     return `<div class="match-person ${show ? 'revealed' : ''}">
-      <div class="between"><h4>${esc(per.name)}</h4><button type="button" class="btn sm ghost" data-action="toggle-match-evidence" data-name="${esc(per.name)}">${show ? '隐藏依据' : '显示依据'}</button></div>
+      <div class="between"><h4>${esc(per.name)}${speakBtnHtml(per.text, { icon: true, title: '朗读 ' + per.name + ' 自述' })}</h4><button type="button" class="btn sm ghost" data-action="toggle-match-evidence" data-name="${esc(per.name)}">${show ? '隐藏依据' : '显示依据'}</button></div>
       <p>${esc(per.text)}</p><div class="mp-zh">${esc(per.zh)}</div>
       <div class="mp-ev"><b>匹配：${per.answer}</b>　${esc(per.evidence)}</div>
     </div>`;
   }).join('');
-  const opts = M.options.map(o => `<div class="match-opt"><b>${o.key}</b><span class="en">${esc(o.text)}</span></div>`).join('');
+  const opts = M.options.map(o => `<div class="match-opt"><b>${o.key}</b><span class="en">${esc(o.text)}</span>${speakBtnHtml(o.text, { icon: true, title: '朗读陈述 ' + o.key })}</div>`).join('');
   const qs = M.people.map((per, i) => {
     const no = 61 + i; const qid = readingQid('2022m', no); const a = S.attempts[qid];
     const chosen = a ? (a.lastAnswer || '').split('.')[0] : '';
@@ -3181,7 +3199,8 @@ function renderMatching() {
       <div class="mq-res">${a ? (a.last === 'correct' ? `<span style="color:var(--green)"><b>✓ 正确：${per.answer}</b>　${esc(per.evidence)}</span>` : `<span style="color:var(--red)"><b>✗ 你选 ${esc(chosen || '未选')}，正确答案 ${per.answer}</b>　${esc(per.evidence)}</span>`) : ''}</div>
     </div>`;
   }).join('');
-  return `<div class="note orange mb12"><b>匹配题做法：</b>先读每个人，划出“态度 + 核心诉求”，用自己的话概括；再读 A–G，找同义替换。不要因为某个原词在两项里都出现就选它。61–65 共 5 题，A–G 有 2 项多余。</div>
+  return `<div class="passage-tts mb12">${ttsToolbarHtml()}</div>
+    <div class="note orange mb12"><b>匹配题做法：</b>先读每个人，划出“态度 + 核心诉求”，用自己的话概括；再读 A–G，找同义替换。不要因为某个原词在两项里都出现就选它。61–65 共 5 题，A–G 有 2 项多余。</div>
     <div class="match-grid"><div>${people}</div><div><div class="match-opts"><h4>STATEMENTS A–G</h4>${opts}</div><div class="card mt12"><h3 style="font-size:15px;color:var(--primary-ink)">作答区</h3>${qs}</div></div></div>`;
 }
 function render2004Table() {
@@ -4404,6 +4423,11 @@ function speakBtnHtml(text, opts = {}) {
   const title = opts.title || ('朗读：' + text);
   const slowAttr = opts.slow ? ' data-speak-slow="1"' : '';
   return `<button type="button" class="${cls.join(' ')}" data-speak="${esc(text)}"${slowAttr} title="${esc(title)}" aria-label="${esc(title)}">${label}</button>`;
+}
+/* 用于嵌在 <button> 内部（如阅读选项）的 span 版小喇叭，避免 button 嵌套 button */
+function speakSpanHtml(text, opts = {}) {
+  const title = opts.title || ('朗读：' + text);
+  return `<span class="speak-btn icon" data-speak="${esc(text)}" title="${esc(title)}">🔊</span>`;
 }
 
 /* ---------- Multi-device Sync (GitHub Gist + Sync Code) ---------- */
