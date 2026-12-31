@@ -4,13 +4,14 @@
  *   - same-origin GET assets : cache-first -> network fallback
  *   - update flow : new SW waits -> page shows "发现新版本" -> SKIP_WAITING -> reload
  */
-const VERSION = 'pets3-sprint-pwa-v24';
+const VERSION = 'pets3-sprint-pwa-v25';
 const INDEX = './index.html';
 const NAV_TIMEOUT = 2500;
 const PRECACHE = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './icons/favicon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
