@@ -1906,6 +1906,7 @@ th{background:var(--paper-2);color:var(--ink-2)}
 .focus-mark{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.focus-mark>p{font-size:12px;color:var(--muted);margin-bottom:12px}.focus-library{scroll-margin-top:88px}.focus-library .word-toolbar{margin:16px 0}
 #pager.focus-pager{display:none}.core-main .shell{padding-bottom:40px}.core-main .sidebar{bottom:0}.focus-home{max-width:1050px;margin:auto}
 .sidebar button.side-item{width:100%;text-align:left;background:transparent}.sidebar button.side-item:hover{background:var(--paper)}.side-item.focus-nav-main.active{background:var(--primary);color:var(--paper)}
+.lang-btn{display:inline-flex;align-items:center;gap:3px;font-weight:700;white-space:nowrap}.lang-btn .lb-zh,.lang-btn .lb-en{opacity:.45}.lang-btn .lb-sep{opacity:.35}.lang-btn[data-lang="zh"] .lb-zh,.lang-btn[data-lang="en"] .lb-en{opacity:1;color:var(--primary)}
 @media(max-width:700px){.focus-hub{padding:22px 18px;border-radius:20px}.focus-today{flex-direction:column;align-items:stretch;padding:16px;gap:14px}.focus-main-btn{width:100%}.focus-steps{grid-template-columns:1fr;gap:10px}.focus-steps>div{padding:16px}.focus-library-link{flex-direction:column;align-items:stretch}.focus-secondary{gap:6px}.focus-secondary .btn{font-size:12px;padding:8px 10px}.focus-details{padding:12px}#wordModal .modal-body{max-height:72vh}.focus-head{grid-template-columns:1fr;gap:10px;margin-top:12px}.focus-head h2{font-size:30px;line-height:1.25}.focus-usage{padding:10px 12px;font-size:12.5px}.focus-defs{font-size:14.5px;margin-top:12px}.fd-row{gap:8px}.fd-pos{min-width:32px;font-size:13px}.focus-mark .btn-row{display:grid;grid-template-columns:1.2fr 1fr;gap:8px}.focus-mark .btn{padding:9px 8px;font-size:13px}.focus-word-top{flex-wrap:wrap}.focus-memory{margin-top:12px}.focus-ex{margin-top:14px}.focus-ex-en .en{font-size:16px}.focus-mark{margin-top:14px;padding-top:12px}}
 @media print{
   .tama-deck,.th-mascot-btn,.tts-bar,.speak-btn,.sync-btn{display:none!important}
@@ -1922,14 +1923,15 @@ th{background:var(--paper-2);color:var(--ink-2)}
     <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 58"><path d="M18 16 C18 6, 46 6, 46 16 C51 18, 56 26, 56 31 C56 35, 51 37, 47 36 C47 45, 42 49, 39 49 L39 53 C39 55, 34 55, 34 53 L34 49 L30 49 L30 53 C30 55, 25 55, 25 53 L25 49 C20 49, 16 45, 16 36 C12 37, 8 35, 8 31 C8 26, 13 18, 18 16 Z" fill="#c7ea2c" stroke="#2c3e5a" stroke-width="3.2" stroke-linejoin="round"/><circle cx="24" cy="24" r="2.6" fill="#2c3e5a"/><circle cx="40" cy="24" r="2.6" fill="#2c3e5a"/><ellipse cx="19.5" cy="29" rx="3.2" ry="2" fill="#f7a4b9" opacity=".9"/><ellipse cx="44.5" cy="29" rx="3.2" ry="2" fill="#f7a4b9" opacity=".9"/><ellipse cx="32" cy="31" rx="8.5" ry="6.2" fill="#dff56a"/><ellipse cx="32" cy="31.5" rx="6" ry="4.2" fill="#324a6b"/></svg></span>
   </div>
   <div class="top-progress" title="1000 精选词掌握进度，不按翻页计算">
-    <span>精选词掌握 <b id="topPct">0%</b></span>
+    <span><span id="topProgLabel">精选词掌握</span> <b id="topPct">0%</b></span>
     <div class="tp-bar"><i id="topProgress"></i></div>
   </div>
   <div class="top-actions">
     <button type="button" class="top-btn mode-pill" id="tamaModeBtn" data-tama="c" title="切换配色模式">😊 <span id="tamaModeLabel">晴空草地</span> ⌄</button>
     <button type="button" class="top-btn sync-btn" id="syncBtn" title="多端云同步 / 同步码">☁<span class="sync-dot" id="syncDot"></span><span id="syncBtnLabel">同步</span></button>
-    <button type="button" class="top-btn" id="searchBtn">搜索 <kbd>Ctrl K</kbd></button>
-    <button type="button" class="top-btn" id="favBtn">收藏 <span id="favCount">0</span></button>
+    <button type="button" class="top-btn" id="searchBtn"><span id="searchBtnLabel">搜索</span> <kbd>Ctrl K</kbd></button>
+    <button type="button" class="top-btn" id="favBtn"><span id="favBtnLabel">收藏</span> <span id="favCount">0</span></button>
+    <button type="button" class="top-btn lang-btn" id="langBtn" data-lang="zh" title="切换界面语言：中文 / English" aria-label="切换界面语言"><span class="lb-zh">中</span><span class="lb-sep">/</span><span class="lb-en">EN</span></button>
     <button type="button" class="top-btn accent" id="todayBtn">今日单词</button>
   </div>
 </header>
@@ -1937,11 +1939,11 @@ th{background:var(--paper-2);color:var(--ink-2)}
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 <div class="shell">
   <aside class="sidebar" id="sidebar" aria-label="目录">
-    <div class="side-head">学习主线 · 1000 WORDS</div>
+    <div class="side-head" id="sideHead">学习主线 · 1000 WORDS</div>
     <nav id="sideNav"></nav>
     <div class="side-foot">
       <div class="tama-deck" id="tamaDeck"></div>
-      <div class="tama-foot-note">离线可用 · 记录保存在本机浏览器</div>
+      <div class="tama-foot-note" id="sideFootNote">离线可用 · 记录保存在本机浏览器</div>
       <div class="side-mini"><span id="sideDays">已学 0 天</span><span id="sideWords">掌握 0 词</span></div>
     </div>
   </aside>
@@ -1949,17 +1951,17 @@ th{background:var(--paper-2);color:var(--ink-2)}
 </div>
 
 <footer class="pager" id="pager">
-  <button type="button" class="pager-btn" id="prevBtn"><span>←</span><span class="pb-text"><small>上一页</small><b id="prevTitle"></b></span></button>
+  <button type="button" class="pager-btn" id="prevBtn"><span>←</span><span class="pb-text"><small id="prevLabel">上一页</small><b id="prevTitle"></b></span></button>
   <div class="pager-center">
     <div class="pager-count"><b id="pageNow">1</b> / <span id="pageTotal">11</span> · <span id="pageName">首页与目标</span></div>
     <div class="pager-bar"><i id="pagerProgress"></i></div>
   </div>
-  <button type="button" class="pager-btn next" id="nextBtn"><span class="pb-text"><small>下一页</small><b id="nextTitle"></b></span><span>→</span></button>
+  <button type="button" class="pager-btn next" id="nextBtn"><span class="pb-text"><small id="nextLabel">下一页</small><b id="nextTitle"></b></span><span>→</span></button>
 </footer>
 
 <div class="modal" id="searchModal" aria-hidden="true">
   <div class="modal-card wide">
-    <div class="modal-head"><h3>搜索全站 <small>单词 / 语法 / 真题 / 速记，输入关键词</small></h3><button type="button" class="modal-close" data-close="searchModal">×</button></div>
+    <div class="modal-head"><h3 id="searchModalTitle">搜索全站 <small>单词 / 语法 / 真题 / 速记，输入关键词</small></h3><button type="button" class="modal-close" data-close="searchModal">×</button></div>
     <div class="modal-body">
       <input id="searchInput" class="search-input" type="search" placeholder="试试：affect、定语从句、serve as、Memo、grade inflation" autocomplete="off">
       <div id="searchResults" class="search-results"></div>
@@ -1969,7 +1971,7 @@ th{background:var(--paper-2);color:var(--ink-2)}
 
 <div class="modal" id="favModal" aria-hidden="true">
   <div class="modal-card">
-    <div class="modal-head"><h3>我的收藏 <small>重点词、语法主题、阅读篇目、速记条目</small></h3><button type="button" class="modal-close" data-close="favModal">×</button></div>
+    <div class="modal-head"><h3 id="favModalTitle">我的收藏 <small>重点词、语法主题、阅读篇目、速记条目</small></h3><button type="button" class="modal-close" data-close="favModal">×</button></div>
     <div class="modal-body" id="favList"></div>
   </div>
 </div>
@@ -1984,7 +1986,7 @@ th{background:var(--paper-2);color:var(--ink-2)}
 
 <div class="modal" id="syncModal" aria-hidden="true">
   <div class="modal-card wide">
-    <div class="modal-head"><h3>多端学习同步 <small>手机 · PC · 离线 HTML 进度互通（支持智能合并，不互相覆盖）</small></h3><button type="button" class="modal-close" data-close="syncModal">×</button></div>
+    <div class="modal-head"><h3 id="syncModalTitle">多端学习同步 <small>手机 · PC · 离线 HTML 进度互通（支持智能合并，不互相覆盖）</small></h3><button type="button" class="modal-close" data-close="syncModal">×</button></div>
     <div class="modal-body" id="syncModalBody"></div>
   </div>
 </div>
@@ -2056,6 +2058,71 @@ function toast(msg) {
 }
 function pct(n, d) { return d ? Math.round(n / d * 100) : 0; }
 
+/* ---------- interface language (zh / en) ---------- */
+const LANG_KEY = 'pets3_ui_lang';
+let LANG = (() => { try { return localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'zh'; } catch (e) { return 'zh'; } })();
+function i18n(zh, en) { return LANG === 'en' ? en : zh; }
+const NAV_EN = { home: 'Today', analysis: 'Exam Analysis', vocab: '1000 Words', grammar: 'Grammar', reading: 'Reading', cloze: 'Cloze', papers: 'Past Papers', plan: 'Plan', mock: 'Mock Exam', stats: 'Progress', cram: 'Cram Sheet' };
+function navName(m) { return LANG === 'en' ? (NAV_EN[m.id] || m.nav) : m.nav; }
+const SHELL_EN = { meadow: 'Meadow', sakura: 'Sakura', mint: 'Mint', lavender: 'Lavender' };
+function shellName(key) { return LANG === 'en' ? (SHELL_EN[key] || key) : (TAMA_SHELLS[key]?.name || key); }
+function applyLangStatic() {
+  const en = LANG === 'en';
+  document.documentElement.lang = en ? 'en' : 'zh-CN';
+  document.title = en ? '1000 Core Words' : '1000 精选词';
+  const set = (sel, text) => { const el = $(sel); if (el) el.textContent = text; };
+  const html = (sel, h) => { const el = $(sel); if (el) el.innerHTML = h; };
+  const attr = (sel, name, val) => { const el = $(sel); if (el) el.setAttribute(name, val); };
+  attr('#menuBtn', 'aria-label', i18n('打开目录', 'Open menu'));
+  attr('#brandHome', 'aria-label', i18n('回到首页', 'Back to home'));
+  attr('.top-progress', 'title', i18n('1000 精选词掌握进度，不按翻页计算', 'Mastery of the 1000 core words (not page views)'));
+  set('#topProgLabel', i18n('精选词掌握', 'Words mastered'));
+  attr('#tamaModeBtn', 'title', i18n('切换配色模式', 'Switch theme'));
+  attr('#syncBtn', 'title', i18n('多端云同步 / 同步码', 'Cloud sync / sync code'));
+  set('#syncBtnLabel', i18n('同步', 'Sync'));
+  set('#searchBtnLabel', i18n('搜索', 'Search'));
+  set('#favBtnLabel', i18n('收藏', 'Saved'));
+  set('#todayBtn', i18n('今日单词', "Today's Words"));
+  const lb = $('#langBtn');
+  if (lb) { lb.dataset.lang = LANG; attr('#langBtn', 'title', i18n('切换界面语言：中文 / English', 'Switch interface language: 中文 / English')); attr('#langBtn', 'aria-label', i18n('切换界面语言', 'Switch interface language')); }
+  set('#sideHead', i18n('学习主线 · 1000 WORDS', 'MAIN PATH · 1000 WORDS'));
+  set('#sideFootNote', i18n('离线可用 · 记录保存在本机浏览器', 'Works offline · Saved in this browser'));
+  set('#prevLabel', i18n('上一页', 'Prev'));
+  set('#nextLabel', i18n('下一页', 'Next'));
+  html('#searchModalTitle', i18n('搜索全站 <small>单词 / 语法 / 真题 / 速记，输入关键词</small>', 'Search <small>Words / grammar / papers / cram</small>'));
+  attr('#searchInput', 'placeholder', i18n('试试：affect、定语从句、serve as、Memo、grade inflation', 'Try: affect, relative clause, serve as, Memo, grade inflation'));
+  html('#favModalTitle', i18n('我的收藏 <small>重点词、语法主题、阅读篇目、速记条目</small>', 'Saved <small>Words, grammar topics, reading, cram notes</small>'));
+  html('#syncModalTitle', i18n('多端学习同步 <small>手机 · PC · 离线 HTML 进度互通（支持智能合并，不互相覆盖）</small>', 'Sync <small>Phone · PC · offline HTML (smart merge, never overwrites)</small>'));
+  set('#pwaInstallText', i18n('安装到桌面', 'Install app'));
+  html('#pwaUpdate > span', i18n('发现新版本', 'Update available'));
+  set('#pwaUpdateBtn', i18n('立即刷新', 'Refresh'));
+  attr('#pwaUpdateClose', 'aria-label', i18n('稍后', 'Later'));
+  set('#pwaGuideTitle', i18n('添加到主屏幕', 'Add to Home Screen'));
+  set('#pwaGuideDesc', i18n('把复习系统装到桌面，像 App 一样全屏打开，断网也能继续学。', 'Install the review app for full-screen use and offline study.'));
+  html('#pwaGuideSteps', en
+    ? '<li>Tap the Share button at the bottom of Safari (square with an up arrow).</li><li>Scroll down and choose “Add to Home Screen”.</li><li>Tap “Add”, then open it from the home screen icon.</li>'
+    : '<li>点击 Safari 底部的「分享」按钮（方框带向上箭头）。</li><li>在菜单里向下滑，选择「添加到主屏幕」。</li><li>点右上角「添加」，之后从桌面图标进入即可。</li>');
+  set('#pwaGuideOk', i18n('知道了', 'Got it'));
+}
+function setLang(lang) {
+  LANG = lang === 'en' ? 'en' : 'zh';
+  try { localStorage.setItem(LANG_KEY, LANG); } catch (e) {}
+  applyLangStatic();
+  buildSideNav();
+  applyTamaShell(loadTamaShell());
+  updateGlobalUI();
+  renderPage(S.current || 'home', { keep: true, keepModal: true });
+  if ($('#wordModal')?.classList.contains('open')) {
+    if (currentCoreWordKey) refreshCoreModalInPlace(currentCoreWordKey);
+    else if (currentModalWordId) refreshWordModalInPlace(currentModalWordId);
+  }
+  if ($('#searchModal')?.classList.contains('open')) openSearch();
+  if ($('#favModal')?.classList.contains('open')) renderFavList();
+  if ($('#syncModal')?.classList.contains('open')) renderSyncModal();
+  renderTamaPet(true);
+  toast(i18n('界面语言：中文', 'Interface language: English'));
+}
+
 function defaultState() {
   return {
     version: 1, current: 'home', visited: {}, scroll: {}, favs: [],
@@ -2109,7 +2176,17 @@ function wState(id) {
   return Object.assign({ status: 'new', box: 0, due: null, last: null, correct: 0, wrong: 0, seen: 0 }, S.words[id] || {});
 }
 function statusLabel(st) {
-  return { new: '未学习', learning: '学习中', mastered: '已掌握', forgotten: '容易遗忘', wrong: '错题词汇' }[st] || '未学习';
+  const m = { new: ['未学习', 'New'], learning: ['学习中', 'Learning'], mastered: ['已掌握', 'Mastered'], forgotten: ['容易遗忘', 'Forgetful'], wrong: ['错题词汇', 'Wrong'] };
+  const x = m[st] || m.new;
+  return i18n(x[0], x[1]);
+}
+function statusLabelShort(k) {
+  const m = { new: ['未学习', 'New'], learning: ['学习中', 'Learning'], mastered: ['已掌握', 'Mastered'], forgotten: ['容易遗忘', 'Forgetful'], wrong: ['错词', 'Wrong'] };
+  const x = m[k] || m.new;
+  return i18n(x[0], x[1]);
+}
+function statusOptionsHtml(cur) {
+  return ['new', 'learning', 'mastered', 'forgotten', 'wrong'].map(k => `<option value="${k}" ${cur === k ? 'selected' : ''}>${statusLabelShort(k)}</option>`).join('');
 }
 function isDue(id) {
   const st = wState(id);
@@ -2181,15 +2258,23 @@ function coreHubHtml() {
   const { c, daily, reviewed, pct: progress } = coreFocusStats();
   const allStarted = c.new === 0;
   const ready = daily.remaining.length > 0;
-  return `<section class="focus-hub" aria-label="精选词学习主线">
-    <div class="focus-eyebrow">当前只做一件事</div>
-    <h1>先拿下 1000 精选词</h1>
-    <p class="focus-intro">每天一小组，学完就测。先认识核心义、读懂例句，不用一次记住所有派生词。</p>
-    <div class="focus-progress"><div><b>已掌握 ${c.mastered} / ${CORE.length}</b><span>${progress}%</span></div>${progressBar(progress)}<p>已接触 ${CORE.length - c.new} 词 · 仍需巩固 ${c.learning + c.wrong + c.forgotten} 词</p></div>
-    <div class="focus-today"><div><b>${ready ? '今天新学 ' + CORE_DAILY_TARGET + ' 词' : (daily.learned.length ? '今天的新词已学过，来测一遍' : '新词第一轮已完成，继续巩固') }</b><p>今日新学 ${daily.learned.length} 词 · 今日测过 ${reviewed} 词${ready ? ' · 本组剩 ' + daily.remaining.length + ' 词' : ''}</p></div>
-    <button type="button" class="btn primary focus-main-btn" data-action="${ready ? 'core-focus-start' : 'core-focus-test'}" ${!ready && daily.learned.length ? 'data-scope="batch"' : 'data-scope="level"'}>${ready ? (daily.learned.length ? '继续今天的词 →' : '开始今天的 ' + CORE_DAILY_TARGET + ' 词 →') : '开始巩固测验 →'}</button></div>
-    <div class="focus-secondary"><button type="button" class="btn soft" data-action="core-focus-test" data-scope="due" ${c.due ? '' : 'disabled'}>到期复习 ${c.due}</button><button type="button" class="btn ghost" data-action="core-focus-test" data-scope="wrong" ${c.wrong + c.forgotten ? '' : 'disabled'}>错词重测 ${c.wrong + c.forgotten}</button><button type="button" class="btn ghost" data-action="core-focus-test" data-scope="batch" ${daily.learned.length ? '' : 'disabled'}>测今天学过的词</button></div>
-    <p class="focus-footnote">${allStarted ? '复习时仍可打开任意词卡。' : CORE_DAILY_TARGET + ' 是每日新词目标，100 是每关词数；可以分几次完成，不要求一次学完。'} 到期复习不锁新词，已有记录继续沿用。</p>
+  const title = ready
+    ? i18n(`今天新学 ${CORE_DAILY_TARGET} 词`, `Learn ${CORE_DAILY_TARGET} new words today`)
+    : (daily.learned.length ? i18n('今天的新词已学过，来测一遍', 'Today’s new words are done — take a quiz') : i18n('新词第一轮已完成，继续巩固', 'First pass complete — keep reviewing'));
+  const meta = i18n(`今日新学 ${daily.learned.length} 词 · 今日测过 ${reviewed} 词${ready ? ' · 本组剩 ' + daily.remaining.length + ' 词' : ''}`,
+    `${daily.learned.length} new today · ${reviewed} tested today${ready ? ' · ' + daily.remaining.length + ' left in this batch' : ''}`);
+  const mainBtn = ready
+    ? (daily.learned.length ? i18n('继续今天的词 →', 'Continue today’s words →') : i18n(`开始今天的 ${CORE_DAILY_TARGET} 词 →`, `Start today’s ${CORE_DAILY_TARGET} words →`))
+    : i18n('开始巩固测验 →', 'Start review quiz →');
+  return `<section class="focus-hub" aria-label="${i18n('精选词学习主线', 'Core word learning path')}">
+    <div class="focus-eyebrow">${i18n('当前只做一件事', 'ONE THING AT A TIME')}</div>
+    <h1>${i18n('先拿下 1000 精选词', 'Master 1000 core words first')}</h1>
+    <p class="focus-intro">${i18n('每天一小组，学完就测。先认识核心义、读懂例句，不用一次记住所有派生词。', 'One small batch a day, then a quick quiz. Focus on the core meaning and the example first — no need to memorize every derivative at once.')}</p>
+    <div class="focus-progress"><div><b>${i18n('已掌握', 'Mastered')} ${c.mastered} / ${CORE.length}</b><span>${progress}%</span></div>${progressBar(progress)}<p>${i18n(`已接触 ${CORE.length - c.new} 词 · 仍需巩固 ${c.learning + c.wrong + c.forgotten} 词`, `${CORE.length - c.new} seen · ${c.learning + c.wrong + c.forgotten} still to reinforce`)}</p></div>
+    <div class="focus-today"><div><b>${title}</b><p>${meta}</p></div>
+    <button type="button" class="btn primary focus-main-btn" data-action="${ready ? 'core-focus-start' : 'core-focus-test'}" ${!ready && daily.learned.length ? 'data-scope="batch"' : 'data-scope="level"'}>${mainBtn}</button></div>
+    <div class="focus-secondary"><button type="button" class="btn soft" data-action="core-focus-test" data-scope="due" ${c.due ? '' : 'disabled'}>${i18n('到期复习', 'Due review')} ${c.due}</button><button type="button" class="btn ghost" data-action="core-focus-test" data-scope="wrong" ${c.wrong + c.forgotten ? '' : 'disabled'}>${i18n('错词重测', 'Wrong words')} ${c.wrong + c.forgotten}</button><button type="button" class="btn ghost" data-action="core-focus-test" data-scope="batch" ${daily.learned.length ? '' : 'disabled'}>${i18n('测今天学过的词', 'Quiz today’s words')}</button></div>
+    <p class="focus-footnote">${allStarted ? i18n('复习时仍可打开任意词卡。', 'You can open any word card while reviewing.') : i18n(CORE_DAILY_TARGET + ' 是每日新词目标，100 是每关词数；可以分几次完成，不要求一次学完。', CORE_DAILY_TARGET + ' is the daily new-word goal; 100 is the size of one level. Split it across the day if you like.')} ${i18n('到期复习不锁新词，已有记录继续沿用。', 'Due review never locks new words, and your existing records carry over.')}</p>
   </section>`;
 }
 function openCoreLibrary() {
@@ -2199,7 +2284,7 @@ function openCoreLibrary() {
 }
 function startCoreFocus() {
   const d = coreDailyRows();
-  if (!d.remaining.length) { toast('今天这组新词已学过，可以测验或浏览词库'); return; }
+  if (!d.remaining.length) { toast(i18n('今天这组新词已学过，可以测验或浏览词库', 'Today’s batch is done — take a quiz or browse the library')); return; }
   if (typeof stopSpeech === 'function') stopSpeech();
   closeAllModals(); UI.coreTest = null; UI.vocabTab = 'core';
   const keys = d.rows.map(r => r[0].toLowerCase());
@@ -2233,19 +2318,19 @@ function coreFocusCardHtml(row) {
   if (!w) return '';
   const st = coreState(row[0]);
   return `<div class="focus-word">
-    <div class="focus-word-top"><span class="pill">今日小组 · 第 ${row[5]} 关</span>${statusPill(st.status)}</div>
+    <div class="focus-word-top"><span class="pill">${i18n(`今日小组 · 第 ${row[5]} 关`, `Today’s batch · Level ${row[5]}`)}</span>${statusPill(st.status)}</div>
     <div class="focus-head">
       <div class="focus-head-main">
-        <h2>${esc(row[0])} ${speakBtnHtml(row[0], { icon: true, title: '朗读单词' })}</h2>
+        <h2>${esc(row[0])} ${speakBtnHtml(row[0], { icon: true, title: i18n('朗读单词', 'Say the word') })}</h2>
         <div class="wd-ph">${esc(w.ph)} · ${esc(w.pos)}</div>
       </div>
-      <div class="focus-usage"><b>用法考法</b><p>${esc(w.exam)}</p></div>
+      <div class="focus-usage"><b>${i18n('用法考法', 'Usage & exam')}</b><p>${esc(w.exam)}</p></div>
     </div>
     <div class="focus-defs">${corePosDefsHtml(w)}</div>
-    <div class="focus-memory"><b>记忆提示</b><p>${esc(w.mem)}</p></div>
-    <div class="focus-ex"><div class="focus-ex-en"><span class="en">${highlightCoreEx(w.ex, w.w)}</span>${speakBtnHtml(w.ex, { icon: true, title: '朗读例句' })}</div><p class="focus-ex-zh">${esc(w.exZh)}</p></div>
-    <div class="focus-mark"><p>看懂后标记，再继续下一个；只翻页不会记为学过。</p><div class="btn-row"><button type="button" class="btn primary" data-action="core-focus-mark" data-word="${esc(row[0])}" data-status="learning">学过了，继续 →</button><button type="button" class="btn soft" data-action="core-focus-mark" data-word="${esc(row[0])}" data-status="wrong" title="加入错词，稍后重测">没记住</button></div></div>
-  </div><details class="focus-details"><summary>查看完整精讲 · 搭配 / 易混 / 派生</summary>${coreWordDetailHtml(w, row[3], { embedded: true })}</details>`;
+    <div class="focus-memory"><b>${i18n('记忆提示', 'Memory tip')}</b><p>${esc(w.mem)}</p></div>
+    <div class="focus-ex"><div class="focus-ex-en"><span class="en">${highlightCoreEx(w.ex, w.w)}</span>${speakBtnHtml(w.ex, { icon: true, title: i18n('朗读例句', 'Read the example') })}</div><p class="focus-ex-zh">${esc(w.exZh)}</p></div>
+    <div class="focus-mark"><p>${i18n('看懂后标记，再继续下一个；只翻页不会记为学过。', 'Mark it to move on. Flipping pages alone does not count as learned.')}</p><div class="btn-row"><button type="button" class="btn primary" data-action="core-focus-mark" data-word="${esc(row[0])}" data-status="learning">${i18n('学过了，继续 →', 'Got it, next →')}</button><button type="button" class="btn soft" data-action="core-focus-mark" data-word="${esc(row[0])}" data-status="wrong" title="${i18n('加入错词，稍后重测', 'Add to wrong words for later review')}">${i18n('没记住', 'Not yet')}</button></div></div>
+  </div><details class="focus-details"><summary>${i18n('查看完整精讲 · 搭配 / 易混 / 派生', 'Full details · collocations / confusables / derivatives')}</summary>${coreWordDetailHtml(w, row[3], { embedded: true })}</details>`;
 }
 function markCoreFocus(word, status) {
   const key = String(word).toLowerCase();
@@ -2255,7 +2340,7 @@ function markCoreFocus(word, status) {
   else {
     closeModal('wordModal');
     renderPage(S.current, { keep: true });
-    toast('今天这组学完了！可以测一遍，看哪些词还不熟');
+    toast(i18n('今天这组学完了！可以测一遍，看哪些词还不熟', 'Today’s batch is done! Take a quiz to see which words need work.'));
   }
 }
 function coreIsDue(w) {
@@ -2311,7 +2396,7 @@ function setCoreStatus(w, status) {
   st.updatedAt = Date.now();
   S.coreWords[w] = st; save();
 }
-const CORE_TEST_TYPES = [['en2zh', '英译中'], ['zh2en', '中译英'], ['spelling', '拼写'], ['mixed', '混合回忆']];
+const CORE_TEST_TYPES = [['en2zh', '英译中', 'EN→中文'], ['zh2en', '中译英', '中文→EN'], ['spelling', '拼写', 'Spelling'], ['mixed', '混合回忆', 'Mixed']];
 function makeCoreQuestion(row, type) {
   if (type === 'mixed') type = shuffle(['en2zh', 'zh2en', 'spelling'])[0];
   const word = row[0], detail = window.PETS_CORE_FULL[word.toLowerCase()];
@@ -2321,12 +2406,12 @@ function makeCoreQuestion(row, type) {
   const zh = def;
   let prompt = word, sub = '', options = null, answer = word, isInput = false;
   if (type === 'en2zh') {
-    prompt = word; sub = `${ph} · 选择最贴切的中文义`;
+    prompt = word; sub = `${ph} · ${i18n('选择最贴切的中文义', 'Choose the closest meaning')}`;
     options = makeOptions(zh, others.map(meaning)); answer = zh;
   } else if (type === 'zh2en') {
-    prompt = zh; sub = '选择对应的英文单词'; options = makeOptions(word, others.map(r => r[0])); answer = word;
+    prompt = zh; sub = i18n('选择对应的英文单词', 'Choose the English word'); options = makeOptions(word, others.map(r => r[0])); answer = word;
   } else if (type === 'spelling') {
-    prompt = zh; sub = `${ph} · 根据中文和音标拼写单词`; isInput = true; answer = word;
+    prompt = zh; sub = `${ph} · ${i18n('根据中文和音标拼写单词', 'Spell the word from the meaning and phonetic')}`; isInput = true; answer = word;
   }
   return { qid: `core:${word}:${type}`, word, type, prompt, sub, options, answer, isInput, explain: `${word} ${ph}：${def}` };
 }
@@ -2449,12 +2534,12 @@ function closeAllModals() {
 /* ---------- global UI ---------- */
 function buildSideNav() {
   const other = META.filter(m => !['home', 'vocab'].includes(m.id));
-  $('#sideNav').innerHTML = `<div class="focus-nav-caption">先把 1000 词学稳</div>
-    <a class="side-item" href="#home" data-goto="home"><span class="si-num">01</span><span class="si-title">今天学什么</span><span class="si-dot" data-dot="home"></span></a>
-    <a class="side-item focus-nav-main" href="#vocab" data-goto="vocab"><span class="si-num">02</span><span class="si-title">1000 精选词</span><span class="si-dot" data-dot="vocab"></span></a>
-    <button type="button" class="side-item" data-action="core-focus-test" data-scope="due"><span class="si-num">03</span><span class="si-title">到期复习</span></button>
-    <button type="button" class="side-item" data-action="core-focus-test" data-scope="wrong"><span class="si-num">04</span><span class="si-title">错词重测</span></button>
-    <details class="side-more" ${other.some(m => m.id === S.current) ? 'open' : ''}><summary>其他备考 · 按需展开</summary>${other.map(m => `<a class="side-item" href="#${m.id}" data-goto="${m.id}"><span class="si-num">${m.num}</span><span class="si-title">${esc(m.nav)}</span><span class="si-dot" data-dot="${m.id}"></span></a>`).join('')}</details>`;
+  $('#sideNav').innerHTML = `<div class="focus-nav-caption">${i18n('先把 1000 词学稳', 'Master the 1000 words first')}</div>
+    <a class="side-item" href="#home" data-goto="home"><span class="si-num">01</span><span class="si-title">${i18n('今天学什么', 'Today')}</span><span class="si-dot" data-dot="home"></span></a>
+    <a class="side-item focus-nav-main" href="#vocab" data-goto="vocab"><span class="si-num">02</span><span class="si-title">${i18n('1000 精选词', '1000 Core Words')}</span><span class="si-dot" data-dot="vocab"></span></a>
+    <button type="button" class="side-item" data-action="core-focus-test" data-scope="due"><span class="si-num">03</span><span class="si-title">${i18n('到期复习', 'Due Review')}</span></button>
+    <button type="button" class="side-item" data-action="core-focus-test" data-scope="wrong"><span class="si-num">04</span><span class="si-title">${i18n('错词重测', 'Wrong Words')}</span></button>
+    <details class="side-more" ${other.some(m => m.id === S.current) ? 'open' : ''}><summary>${i18n('其他备考 · 按需展开', 'Other Prep · optional')}</summary>${other.map(m => `<a class="side-item" href="#${m.id}" data-goto="${m.id}"><span class="si-num">${m.num}</span><span class="si-title">${esc(navName(m))}</span><span class="si-dot" data-dot="${m.id}"></span></a>`).join('')}</details>`;
 }
 function scrollRatio() {
   const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -2476,11 +2561,11 @@ function updateGlobalUI() {
   document.body.classList.toggle('core-main', mainPath);
   $('#pageNow').textContent = idx + 1;
   $('#pageTotal').textContent = PAGE_ORDER.length;
-  $('#pageName').textContent = PAGE_MAP[S.current]?.nav || '';
+  $('#pageName').textContent = PAGE_MAP[S.current] ? navName(PAGE_MAP[S.current]) : '';
   const prev = META[idx - 1], next = META[idx + 1];
   $('#prevBtn').disabled = !prev; $('#nextBtn').disabled = !next;
-  $('#prevTitle').textContent = prev ? prev.nav : '已经是第一页';
-  $('#nextTitle').textContent = next ? next.nav : '已经是最后一页';
+  $('#prevTitle').textContent = prev ? navName(prev) : i18n('已经是第一页', 'First page');
+  $('#nextTitle').textContent = next ? navName(next) : i18n('已经是最后一页', 'Last page');
   $$('.side-item').forEach(a => {
     const id = a.dataset.goto;
     a.classList.toggle('active', id === S.current);
@@ -2488,8 +2573,8 @@ function updateGlobalUI() {
     if (dot) dot.classList.toggle('done', !!S.visited[id] || (id === 'home' && Object.keys(S.visited).length > 0));
   });
   $('#favCount').textContent = S.favs.length;
-  $('#sideDays').textContent = `今天新学 ${focus.daily.learned.length} 词`;
-  $('#sideWords').textContent = `掌握 ${focus.c.mastered}/1000`;
+  $('#sideDays').textContent = i18n(`今天新学 ${focus.daily.learned.length} 词`, `New today: ${focus.daily.learned.length}`);
+  $('#sideWords').textContent = i18n(`掌握 ${focus.c.mastered}/1000`, `Mastered ${focus.c.mastered}/1000`);
   const more = $('.side-more');
   if (more && !['home', 'vocab'].includes(S.current)) more.open = true;
   if (typeof renderTamaPet === 'function') renderTamaPet(false);
@@ -2517,7 +2602,8 @@ function renderPage(id, opts = {}) {
   if (!PAGES[id]) id = 'home';
   const stage = $('#stage');
   const keepRatio = opts.keep ? scrollRatio() : 0;
-  stage.innerHTML = PAGES[id]();
+  const enNote = (LANG === 'en' && !['home', 'vocab'].includes(id)) ? `<div class="note mb12">ℹ️ ${i18n('', 'The interface is in English; detailed explanations on this page remain in Chinese.')}</div>` : '';
+  stage.innerHTML = enNote + PAGES[id]();
   if (AFTER[id]) AFTER[id]();
   updateGlobalUI();
   if (opts.keep) requestAnimationFrame(() => { const max = document.documentElement.scrollHeight - window.innerHeight; window.scrollTo(0, keepRatio * Math.max(0, max)); });
@@ -2555,13 +2641,13 @@ PAGES.home = function () {
   const { c } = coreFocusStats();
   return `<div class="focus-home">
     ${coreHubHtml()}
-    <section class="focus-road"><div class="section-head"><h2>每天就走这三步</h2><p>先把词汇这条主线走稳</p></div><div class="focus-steps">
-      <div><span>01</span><b>学一小组</b><p>每天 ${CORE_DAILY_TARGET} 个未学词，可分几次完成；核心义 + 例句，读懂后标记“学过了”。</p></div>
-      <div><span>02</span><b>回忆测验</b><p>测今天学过的词。记不住很正常，答错自动留在错词里。</p></div>
-      <div><span>03</span><b>隔天再见</b><p>按到期时间复习；已掌握词不再占新词名额。</p></div>
+    <section class="focus-road"><div class="section-head"><h2>${i18n('每天就走这三步', 'Three steps a day')}</h2><p>${i18n('先把词汇这条主线走稳', 'Keep the vocabulary path steady first')}</p></div><div class="focus-steps">
+      <div><span>01</span><b>${i18n('学一小组', 'Learn a batch')}</b><p>${i18n(`每天 ${CORE_DAILY_TARGET} 个未学词，可分几次完成；核心义 + 例句，读懂后标记“学过了”。`, `${CORE_DAILY_TARGET} new words a day, split as you like. Read the meaning and example, then mark it done.`)}</p></div>
+      <div><span>02</span><b>${i18n('回忆测验', 'Recall quiz')}</b><p>${i18n('测今天学过的词。记不住很正常，答错自动留在错词里。', 'Quiz today’s words. Forgetting is normal — missed words stay in your wrong list.')}</p></div>
+      <div><span>03</span><b>${i18n('隔天再见', 'Review later')}</b><p>${i18n('按到期时间复习；已掌握词不再占新词名额。', 'Review when words are due; mastered words no longer take new-word slots.')}</p></div>
     </div></section>
-    <div class="focus-library-link"><div><b>1000 词完整词库</b><p>10 关 × 100 词 · 已掌握 ${c.mastered} · 未学习 ${c.new}</p></div><button type="button" class="btn soft" data-action="core-library">浏览词库与关卡 →</button></div>
-    <details class="focus-details"><summary>其他备考 · 暂时不用分心</summary><p class="small muted mt12">72 精讲词、大纲查词、语法、阅读和模考都还在，已有记录没有删除。先把精选词学稳，再按需要补专项；学完 1000 词不等于保证考试及格。</p><div class="focus-other-links">${META.filter(m => !['home', 'vocab'].includes(m.id)).map(m => `<button type="button" class="btn ghost sm" data-goto="${m.id}">${esc(m.nav)}</button>`).join('')}<button type="button" class="btn ghost sm" data-action="vocab-extra">词汇补充资料</button></div></details>
+    <div class="focus-library-link"><div><b>${i18n('1000 词完整词库', 'Full 1000-word library')}</b><p>${i18n(`10 关 × 100 词 · 已掌握 ${c.mastered} · 未学习 ${c.new}`, `10 levels × 100 words · Mastered ${c.mastered} · New ${c.new}`)}</p></div><button type="button" class="btn soft" data-action="core-library">${i18n('浏览词库与关卡 →', 'Browse library & levels →')}</button></div>
+    <details class="focus-details"><summary>${i18n('其他备考 · 暂时不用分心', 'Other prep · optional, don’t get distracted')}</summary><p class="small muted mt12">${i18n('72 精讲词、大纲查词、语法、阅读和模考都还在，已有记录没有删除。先把精选词学稳，再按需要补专项；学完 1000 词不等于保证考试及格。', 'The 72 curated words, outline dictionary, grammar, reading and mock exams are still here, and your records are kept. Master the core words first, then add other sections as needed. Finishing 1000 words does not guarantee a pass.')}</p><div class="focus-other-links">${META.filter(m => !['home', 'vocab'].includes(m.id)).map(m => `<button type="button" class="btn ghost sm" data-goto="${m.id}">${esc(navName(m))}</button>`).join('')}<button type="button" class="btn ghost sm" data-action="vocab-extra">${i18n('词汇补充资料', 'Extra vocabulary')}</button></div></details>
   </div>`;
 };
 
@@ -2592,10 +2678,10 @@ PAGES.analysis = function () {
 
   return `
   <div class="page-head">
-    <div class="kicker"><span class="kicker-num">02</span>真题与考点分析 · SOURCE ANALYSIS</div>
-    <h1>先看清“考什么”，再决定“学什么”</h1>
+    <div class="kicker"><span class="kicker-num">02</span>${i18n('真题与考点分析 · SOURCE ANALYSIS', 'EXAM & SOURCE ANALYSIS')}</div>
+    <h1>${i18n('先看清“考什么”，再决定“学什么”', 'See what is tested before deciding what to study')}</h1>
     <p class="page-en">What the uploaded papers actually tell us — and what they do not</p>
-    <p class="lead">这一页先做资料体检：哪些能读、哪些只能部分核实、哪些没有采用。然后按题型、语法点、词汇和教材单元整理复习范围。所有优先级都基于两套可逐题核验的真卷（2022 节选、2004.9）与常见 PETS-3 题型，不编造跨年份统计。</p>
+    <p class="lead">${i18n('这一页先做资料体检：哪些能读、哪些只能部分核实、哪些没有采用。然后按题型、语法点、词汇和教材单元整理复习范围。所有优先级都基于两套可逐题核验的真卷（2022 节选、2004.9）与常见 PETS-3 题型，不编造跨年份统计。', 'This page checks the source materials: what can be read, what can only be partly verified, and what was not used. Then it outlines the scope by question type, grammar point, vocabulary and textbook unit. Priorities are based on two verifiable papers (2022 excerpt, 2004.9) and common PETS-3 task types — no fabricated cross-year statistics.')}</p>
   </div>
 
   <div class="grid-2">
@@ -2781,11 +2867,11 @@ function renderWordModalNav(id) {
   footEl.hidden = false;
   footEl.innerHTML = `
     <button type="button" class="wd-nav-btn prev" data-action="word-prev" ${prevW ? '' : 'disabled'}>
-      <span>←</span><span class="wd-nav-text"><small>上一个</small><b>${prevW ? esc(prevW.w) : '已是第一个'}</b></span>
+      <span>←</span><span class="wd-nav-text"><small>${i18n('上一个', 'Prev')}</small><b>${prevW ? esc(prevW.w) : i18n('已是第一个', 'First')}</b></span>
     </button>
-    <div class="wd-nav-mid"><b>${idx + 1} / ${total}</b><small>← / → 键切换</small></div>
+    <div class="wd-nav-mid"><b>${idx + 1} / ${total}</b><small>${i18n('← / → 键切换', '← / → to switch')}</small></div>
     <button type="button" class="wd-nav-btn next" data-action="word-next" ${nextW ? '' : 'disabled'}>
-      <span class="wd-nav-text"><small>下一个 · Next</small><b>${nextW ? esc(nextW.w) : '已是最后一个'}</b></span><span>→</span>
+      <span class="wd-nav-text"><small>${i18n('下一个 · Next', 'Next')}</small><b>${nextW ? esc(nextW.w) : i18n('已是最后一个', 'Last')}</b></span><span>→</span>
     </button>`;
 }
 function refreshWordModalInPlace(id) {
@@ -2804,8 +2890,8 @@ function stepWordModal(delta) {
   const idx = modalWordQueue.indexOf(currentModalWordId);
   if (idx < 0) return;
   const nextIdx = idx + delta;
-  if (nextIdx < 0) { toast('已经是第一个单词啦'); return; }
-  if (nextIdx >= modalWordQueue.length) { toast('已经是最后一个单词啦'); return; }
+  if (nextIdx < 0) { toast(i18n('已经是第一个单词啦', 'Already at the first word')); return; }
+  if (nextIdx >= modalWordQueue.length) { toast(i18n('已经是最后一个单词啦', 'Already at the last word')); return; }
   if (typeof stopSpeech === 'function') stopSpeech();
   openWordModal(modalWordQueue[nextIdx], { keepQueue: true });
 }
@@ -2817,15 +2903,15 @@ function openWordModal(id, opts = {}) {
     currentModalWordId = w.id;
     currentCoreWordKey = null;
     if (!opts.keepQueue || !modalWordQueue.includes(w.id)) modalWordQueue = buildWordQueueFor(w.id);
-    $('#wordModalTitle').textContent = '单词精讲 · ' + w.w;
+    $('#wordModalTitle').textContent = i18n('单词精讲 · ', 'Word · ') + w.w;
     body.innerHTML = wordDetailHtml(w);
     renderWordModalNav(w.id);
   } else {
     const row = P.wordbank.find(x => x[0].toLowerCase() === id) || P.wordbank.find(x => x[0].toLowerCase().startsWith(id));
-    if (!row) { toast('词库中未找到该词'); return; }
+    if (!row) { toast(i18n('词库中未找到该词', 'Word not found in the dictionary')); return; }
     currentModalWordId = null;
     currentCoreWordKey = null;
-    $('#wordModalTitle').textContent = '大纲词库 · ' + row[0];
+    $('#wordModalTitle').textContent = i18n('大纲词库 · ', 'Dictionary · ') + row[0];
     body.innerHTML = `${ttsToolbarHtml()}<div class="wd-hero"><div><div class="wd-word-row"><h2>${esc(row[0])}</h2>${speakBtnHtml(row[0], { label: '🔊 读单词', title: '朗读单词 ' + row[0] })}</div><div class="wd-ph">${esc(row[1])}</div><div class="wd-core">${esc(row[2])}</div></div></div>
       <div class="note orange"><b>大纲词库速查：</b>这个词条来自上传的乱序词汇 PDF，仅提供音标与简明释义。需要搭配、派生词、易混辨析和真题用法，请学习 72 个精讲高频词。</div>`;
     renderWordModalNav(null);
@@ -3074,49 +3160,50 @@ function coreWordDetailHtml(w, ec, opts = {}) {
   const collocEnList = (w.colloc || []).map(c => extractEnglishForTTS(c)).filter(Boolean);
   const collocHtml = (w.colloc || []).map(c => {
     const en = extractEnglishForTTS(c);
-    return `<li class="wd-colloc-item"><span class="en">${esc(c)}</span>${en ? speakBtnHtml(en, { icon: true, title: '朗读搭配：' + en }) : ''}</li>`;
+    return `<li class="wd-colloc-item"><span class="en">${esc(c)}</span>${en ? speakBtnHtml(en, { icon: true, title: i18n('朗读搭配：', 'Say collocation: ') + en }) : ''}</li>`;
   }).join('');
   const derivHtml = (w.deriv || []).map(c => {
     const en = extractEnglishForTTS(c, true);
-    return `<li class="wd-deriv-item"><span>${esc(c)}</span>${en ? speakBtnHtml(en, { icon: true, title: '朗读派生词：' + en }) : ''}</li>`;
+    return `<li class="wd-deriv-item"><span>${esc(c)}</span>${en ? speakBtnHtml(en, { icon: true, title: i18n('朗读派生词：', 'Say derivative: ') + en }) : ''}</li>`;
   }).join('');
   const validSyn = (w.syn || []).filter(s => /[A-Za-z]/.test(s));
   const validAnt = (w.ant || []).filter(s => /[A-Za-z]/.test(s));
-  const synHtml = validSyn.length ? `<div class="wd-syn-wrap">${validSyn.map(s => `<span class="wd-syn-chip"><span class="en">${esc(s)}</span>${speakBtnHtml(s, { icon: true, title: '朗读同义词：' + s })}</span>`).join('')}</div>` : '<span class="muted">暂无</span>';
-  const antHtml = validAnt.length ? `<div class="wd-syn-wrap">${validAnt.map(s => `<span class="wd-syn-chip"><span class="en">${esc(s)}</span>${speakBtnHtml(s, { icon: true, title: '朗读反义词：' + s })}</span>`).join('')}</div>` : '<span class="muted">暂无</span>';
-  const conf = (w.conf || []).length ? w.conf.map(c => `<div class="conflict-item"><div class="ci-main"><b>${esc(c.w)}</b><span>${esc(c.diff)}</span></div>${speakBtnHtml(c.w, { icon: true, title: '朗读易混词：' + c.w })}</div>`).join('') : '<span class="muted">暂无</span>';
-  const btns = [['new', '未学习'], ['learning', '学习中'], ['mastered', '已掌握'], ['forgotten', '易遗忘'], ['wrong', '错词']]
-    .map(([k, l]) => `<button type="button" class="btn sm ${st === k ? 'primary' : ''}" data-action="core-card-status" data-word="${esc(w.id)}" data-status="${k}">${l}</button>`).join('');
-  const tag = ec >= 3 ? '真题高频' : (ec > 0 ? '真题出现' : '大纲核心');
+  const none = `<span class="muted">${i18n('暂无', 'None')}</span>`;
+  const synHtml = validSyn.length ? `<div class="wd-syn-wrap">${validSyn.map(s => `<span class="wd-syn-chip"><span class="en">${esc(s)}</span>${speakBtnHtml(s, { icon: true, title: i18n('朗读同义词：', 'Say synonym: ') + s })}</span>`).join('')}</div>` : none;
+  const antHtml = validAnt.length ? `<div class="wd-syn-wrap">${validAnt.map(s => `<span class="wd-syn-chip"><span class="en">${esc(s)}</span>${speakBtnHtml(s, { icon: true, title: i18n('朗读反义词：', 'Say antonym: ') + s })}</span>`).join('')}</div>` : none;
+  const conf = (w.conf || []).length ? w.conf.map(c => `<div class="conflict-item"><div class="ci-main"><b>${esc(c.w)}</b><span>${esc(c.diff)}</span></div>${speakBtnHtml(c.w, { icon: true, title: i18n('朗读易混词：', 'Say confusable word: ') + c.w })}</div>`).join('') : none;
+  const btns = [['new', '未学习', 'New'], ['learning', '学习中', 'Learning'], ['mastered', '已掌握', 'Mastered'], ['forgotten', '易遗忘', 'Forgetful'], ['wrong', '错词', 'Wrong']]
+    .map(([k, zh, en]) => `<button type="button" class="btn sm ${st === k ? 'primary' : ''}" data-action="core-card-status" data-word="${esc(w.id)}" data-status="${k}">${i18n(zh, en)}</button>`).join('');
+  const tag = ec >= 3 ? i18n('真题高频', 'High-frequency') : (ec > 0 ? i18n('真题出现', 'Seen in papers') : i18n('大纲核心', 'Core syllabus'));
   const heroHtml = embedded ? '' : `
   <div class="wd-hero">
-    <div class="wd-hero-main"><div class="wd-word-row"><h2>${esc(w.w)}</h2>${speakBtnHtml(w.w, { label: '🔊 读单词', title: '朗读单词 ' + w.w })}</div><div class="wd-ph">${esc(w.ph)} · ${esc(w.pos)} · 核心词第 ${w.level} 关</div><div class="wd-core">${esc(w.core)}</div></div>
-    ${w.mem ? `<div class="wd-mem-inline"><b>💡 记忆技巧</b>${esc(w.mem)}</div>` : ''}
-    <div class="wd-hero-side"><div>${statusPill(st)}</div><div class="mt8"><span class="pill ${ec >= 3 ? 'orange' : ''}">${tag}${ec ? ' · 真题 ' + ec + ' 次' : ''}</span></div>
-      <div class="mt8"><button type="button" class="btn sm ${isFav('w:' + w.id) ? 'success' : ''}" data-action="fav" data-fid="w:${w.id}" data-title="${esc(w.w + ' · ' + w.core)}" data-page="vocab" data-sub="${esc(w.ph)}">${isFav('w:' + w.id) ? '★ 已收藏' : '☆ 收藏'}</button></div></div>
+    <div class="wd-hero-main"><div class="wd-word-row"><h2>${esc(w.w)}</h2>${speakBtnHtml(w.w, { label: '🔊 ' + i18n('读单词', 'Say word'), title: i18n('朗读单词 ', 'Say word ') + w.w })}</div><div class="wd-ph">${esc(w.ph)} · ${esc(w.pos)} · ${i18n('核心词第', 'Core word · Level')} ${w.level} ${i18n('关', '')}</div><div class="wd-core">${esc(w.core)}</div></div>
+    ${w.mem ? `<div class="wd-mem-inline"><b>💡 ${i18n('记忆技巧', 'Memory tip')}</b>${esc(w.mem)}</div>` : ''}
+    <div class="wd-hero-side"><div>${statusPill(st)}</div><div class="mt8"><span class="pill ${ec >= 3 ? 'orange' : ''}">${tag}${ec ? i18n(' · 真题 ', ' · in papers × ') + ec + i18n(' 次', '') : ''}</span></div>
+      <div class="mt8"><button type="button" class="btn sm ${isFav('w:' + w.id) ? 'success' : ''}" data-action="fav" data-fid="w:${w.id}" data-title="${esc(w.w + ' · ' + w.core)}" data-page="vocab" data-sub="${esc(w.ph)}">${isFav('w:' + w.id) ? i18n('★ 已收藏', '★ Saved') : i18n('☆ 收藏', '☆ Save')}</button></div></div>
   </div>`;
-  const meaningsBlockHtml = embedded ? '' : `<div class="wd-block"><h4>常见词义</h4><p>${esc(w.meanings)}</p></div>`;
-  const examBlockHtml = embedded ? '' : `<div class="wd-block"><h4>PETS-3 考法 / 用法</h4><p>${esc(w.exam)}</p></div>`;
-  const exampleBlockHtml = embedded ? '' : `<div class="wd-block wd-full"><div class="wd-head-row"><h4>例句</h4><div class="flex" style="gap:6px">${speakBtnHtml(w.ex, { label: '🔊 读例句', title: '朗读例句' })}${speakBtnHtml(w.ex, { label: '🐢 慢读', slow: true, title: '慢速朗读例句' })}</div></div><p class="wd-ex">${esc(w.ex)}</p><p class="small muted mt8">${esc(w.exZh)}</p></div>`;
+  const meaningsBlockHtml = embedded ? '' : `<div class="wd-block"><h4>${i18n('常见词义', 'Meanings')}</h4><p>${esc(w.meanings)}</p></div>`;
+  const examBlockHtml = embedded ? '' : `<div class="wd-block"><h4>${i18n('PETS-3 考法 / 用法', 'Usage & exam (PETS-3)')}</h4><p>${esc(w.exam)}</p></div>`;
+  const exampleBlockHtml = embedded ? '' : `<div class="wd-block wd-full"><div class="wd-head-row"><h4>${i18n('例句', 'Example')}</h4><div class="flex" style="gap:6px">${speakBtnHtml(w.ex, { label: '🔊 ' + i18n('读例句', 'Read example'), title: i18n('朗读例句', 'Read the example') })}${speakBtnHtml(w.ex, { label: '🐢 ' + i18n('慢读', 'Slow'), slow: true, title: i18n('慢速朗读例句', 'Read the example slowly') })}</div></div><p class="wd-ex">${esc(w.ex)}</p><p class="small muted mt8">${esc(w.exZh)}</p></div>`;
   const noteHtml = embedded
-    ? `<p class="tiny muted mt12">教学辅助内容，非真题原句；词频来自 16 份真题统计，仅作优先级参考。</p>`
-    : `<div class="note orange mb12"><b>内容说明：</b>本卡为<b>自主编写的教学辅助</b>（词义、搭配、例句、记忆技巧等），非真题原句；词频来自 16 份上传真题的词形归并统计，OCR 有局限，仅作优先级参考。</div>`;
+    ? `<p class="tiny muted mt12">${i18n('教学辅助内容，非真题原句；词频来自 16 份真题统计，仅作优先级参考。', 'Study aid written by us — not original exam sentences. Frequency counts come from 16 past papers and are only a priority guide.')}</p>`
+    : `<div class="note orange mb12"><b>${i18n('内容说明：', 'Note: ')}</b>${i18n('本卡为<b>自主编写的教学辅助</b>（词义、搭配、例句、记忆技巧等），非真题原句；词频来自 16 份上传真题的词形归并统计，OCR 有局限，仅作优先级参考。', 'This card is a <b>study aid written by us</b> (meanings, collocations, examples, memory tips, etc.) — not original exam sentences. Frequency counts come from 16 uploaded past papers with OCR limits and are only a priority guide.')}</div>`;
   return `
   ${ttsToolbarHtml()}
   ${heroHtml}
-  <div class="note purple mb12"><b>学习状态：</b><div class="btn-row mt8">${btns}</div></div>
+  <div class="note purple mb12"><b>${i18n('学习状态：', 'Status:')}</b><div class="btn-row mt8">${btns}</div></div>
   ${noteHtml}
   <div class="wd-grid">
     ${meaningsBlockHtml}
     ${examBlockHtml}
     ${exampleBlockHtml}
-    <div class="wd-block wd-full"><div class="wd-head-row"><h4>易混淆单词</h4>${(w.conf || []).length ? `<button type="button" class="speak-btn" data-speak-seq="${esc(JSON.stringify((w.conf || []).map(c => c.w)))}" title="按顺序连读易混词">🔊 连读</button>` : ''}</div><div class="conflict-list">${conf}</div></div>
-    <div class="wd-block"><div class="wd-head-row"><h4>高频搭配</h4>${collocEnList.length ? `<button type="button" class="speak-btn" data-speak-seq="${esc(JSON.stringify(collocEnList))}" title="按顺序连读全部搭配">🔊 连读</button>` : ''}</div><ul class="wd-colloc-list">${collocHtml}</ul></div>
-    <div class="wd-block"><h4>派生词</h4><ul class="wd-deriv-list">${derivHtml}</ul></div>
-    <div class="wd-block"><h4>同义词</h4>${synHtml}</div>
-    <div class="wd-block"><h4>反义词</h4>${antHtml}</div>
+    <div class="wd-block wd-full"><div class="wd-head-row"><h4>${i18n('易混淆单词', 'Confusables')}</h4>${(w.conf || []).length ? `<button type="button" class="speak-btn" data-speak-seq="${esc(JSON.stringify((w.conf || []).map(c => c.w)))}" title="${i18n('按顺序连读易混词', 'Play all confusable words')}">🔊 ${i18n('连读', 'Play all')}</button>` : ''}</div><div class="conflict-list">${conf}</div></div>
+    <div class="wd-block"><div class="wd-head-row"><h4>${i18n('高频搭配', 'Collocations')}</h4>${collocEnList.length ? `<button type="button" class="speak-btn" data-speak-seq="${esc(JSON.stringify(collocEnList))}" title="${i18n('按顺序连读全部搭配', 'Play all collocations')}">🔊 ${i18n('连读', 'Play all')}</button>` : ''}</div><ul class="wd-colloc-list">${collocHtml}</ul></div>
+    <div class="wd-block"><h4>${i18n('派生词', 'Derivatives')}</h4><ul class="wd-deriv-list">${derivHtml}</ul></div>
+    <div class="wd-block"><h4>${i18n('同义词', 'Synonyms')}</h4>${synHtml}</div>
+    <div class="wd-block"><h4>${i18n('反义词', 'Antonyms')}</h4>${antHtml}</div>
   </div>
-  <div class="btn-row mt12"><button type="button" class="btn soft" data-action="core-card-quiz" data-word="${esc(w.id)}">用第 ${w.level} 关题目测试</button></div>`;
+  <div class="btn-row mt12"><button type="button" class="btn soft" data-action="core-card-quiz" data-word="${esc(w.id)}">${i18n(`用第 ${w.level} 关题目测试`, `Quiz this word (Level ${w.level})`)}</button></div>`;
 }
 
 function coreVisibleKeys() {
@@ -3157,11 +3244,11 @@ function renderCoreModalNav(key) {
   footEl.hidden = false;
   footEl.innerHTML = `
     <button type="button" class="wd-nav-btn prev" data-action="core-prev" ${prevRow ? '' : 'disabled'}>
-      <span>←</span><span class="wd-nav-text"><small>上一个</small><b>${prevRow ? esc(prevRow[0]) : '已是第一个'}</b></span>
+      <span>←</span><span class="wd-nav-text"><small>${i18n('上一个', 'Prev')}</small><b>${prevRow ? esc(prevRow[0]) : i18n('已是第一个', 'First')}</b></span>
     </button>
-    <div class="wd-nav-mid"><b>${idx + 1} / ${total}</b><small>← / → 键切换</small></div>
+    <div class="wd-nav-mid"><b>${idx + 1} / ${total}</b><small>${i18n('← / → 键切换', '← / → to switch')}</small></div>
     <button type="button" class="wd-nav-btn next" data-action="core-next" ${nextRow ? '' : 'disabled'}>
-      <span class="wd-nav-text"><small>下一个 · Next</small><b>${nextRow ? esc(nextRow[0]) : '已是最后一个'}</b></span><span>→</span>
+      <span class="wd-nav-text"><small>${i18n('下一个 · Next', 'Next')}</small><b>${nextRow ? esc(nextRow[0]) : i18n('已是最后一个', 'Last')}</b></span><span>→</span>
     </button>`;
 }
 function stepCoreModal(delta) {
@@ -3169,8 +3256,8 @@ function stepCoreModal(delta) {
   const idx = coreModalQueue.indexOf(currentCoreWordKey);
   if (idx < 0) return;
   const nextIdx = idx + delta;
-  if (nextIdx < 0) { toast('已经是第一个单词啦'); return; }
-  if (nextIdx >= coreModalQueue.length) { toast('已经是最后一个单词啦'); return; }
+  if (nextIdx < 0) { toast(i18n('已经是第一个单词啦', 'Already at the first word')); return; }
+  if (nextIdx >= coreModalQueue.length) { toast(i18n('已经是最后一个单词啦', 'Already at the last word')); return; }
   if (typeof stopSpeech === 'function') stopSpeech();
   openCoreCard(coreModalQueue[nextIdx], { keepQueue: true });
 }
@@ -3186,7 +3273,7 @@ function refreshCoreModalInPlace(key) {
 function openCoreCard(word, opts = {}) {
   const key = String(word || '').toLowerCase();
   const row = CORE_MAP[key];
-  if (!row) { toast('未在核心词表找到该词'); return; }
+  if (!row) { toast(i18n('未在核心词表找到该词', 'Word not found in the core list')); return; }
   currentModalWordId = null;
   currentCoreWordKey = key;
   if (!opts.keepQueue) UI.coreSession = null;
@@ -3196,7 +3283,7 @@ function openCoreCard(word, opts = {}) {
   const inCurated = !!WORD_MAP[key];
   if (full) {
     // 完整精讲卡优先（含例句/搭配/派生/同反义/易混/记忆技巧），与 72 精讲词布局一致
-    $('#wordModalTitle').textContent = '单词精讲 · ' + w;
+    $('#wordModalTitle').textContent = i18n('单词精讲 · ', 'Word · ') + w;
     $('#wordModalBody').innerHTML = UI.coreSession?.mode === 'learn' && UI.coreSession.keys.includes(key) ? coreFocusCardHtml(row) : coreWordDetailHtml(full, ec);
     if (!$('#wordModal').classList.contains('open')) openModal('wordModal');
     renderCoreModalNav(key);
@@ -3207,23 +3294,23 @@ function openCoreCard(word, opts = {}) {
   // 轻量卡（尚未补全的关卡）
   const st = coreState(w);
   const card = (window.PETS_CORE_CARDS || {})[key] || { s: [], r: [] };
-  const tag = ec >= 3 ? '真题高频' : (ec > 0 ? '真题出现' : '大纲核心');
-  const statusBtns = [['new', '未学习'], ['learning', '学习中'], ['mastered', '已掌握'], ['forgotten', '容易遗忘'], ['wrong', '错词']]
-    .map(([k, l]) => `<button type="button" class="btn sm ${st.status === k ? 'primary' : ''}" data-action="core-card-status" data-word="${esc(w)}" data-status="${k}">${l}</button>`).join('');
+  const tag = ec >= 3 ? i18n('真题高频', 'High-frequency') : (ec > 0 ? i18n('真题出现', 'Seen in papers') : i18n('大纲核心', 'Core syllabus'));
+  const statusBtns = ['new', 'learning', 'mastered', 'forgotten', 'wrong']
+    .map(k => `<button type="button" class="btn sm ${st.status === k ? 'primary' : ''}" data-action="core-card-status" data-word="${esc(w)}" data-status="${k}">${statusLabelShort(k)}</button>`).join('');
   const sentHtml = (card.s || []).length
     ? `<div class="wd-block wd-full"><h4>真题原句（OCR 节选）</h4>${card.s.map(([s, lab]) => `<div class="core-ex"><p class="en">${esc(s)}</p><div class="between mt8"><span class="tiny muted">来源：${esc(lab)}</span>${speakBtnHtml(s, { icon: true, title: '朗读真题原句' })}</div></div>`).join('')}</div>`
     : `<div class="wd-block wd-full"><h4>例句</h4><p class="small muted">上传的真题文本为 OCR 扫描，未收录含该词的完整干净原句，<b>这里不虚构例句</b>。建议用下方发音 + 相关词 + 测试来记忆。</p></div>`;
   const relHtml = (card.r || []).length
     ? `<div class="wd-block wd-full"><h4>拼写相近 / 同词干词（助记，非派生关系）</h4><div class="wd-syn-wrap">${card.r.map(rw => `<span class="wd-syn-chip"><span class="en">${esc(rw)}</span>${CORE_MAP[rw.toLowerCase()] || WORD_MAP[rw.toLowerCase()] ? `<button type="button" class="core-rel-btn" data-action="core-card-open" data-word="${esc(rw)}" title="查看 ${esc(rw)}">→</button>` : ''}${speakBtnHtml(rw, { icon: true, title: '朗读 ' + rw })}</span>`).join('')}</div></div>`
     : '';
-  $('#wordModalTitle').textContent = '核心词 · ' + w;
+  $('#wordModalTitle').textContent = i18n('核心词 · ', 'Core word · ') + w;
   $('#wordModalBody').innerHTML = `${ttsToolbarHtml()}
     <div class="wd-hero"><div class="wd-hero-main"><div class="wd-word-row"><h2>${esc(w)}</h2>${speakBtnHtml(w, { label: '🔊 读单词', title: '朗读 ' + w })}${speakBtnHtml(w, { label: '🐢 慢读', slow: true, title: '慢速朗读 ' + w })}</div>
       <div class="wd-ph">${esc(ph)}</div><div class="wd-core">${esc(def)}</div></div>
       <div class="wd-hero-side"><div>${statusPill(st.status)}</div><div class="mt8"><span class="pill ${ec >= 3 ? 'orange' : ''}">${tag}${ec ? ' · 真题出现 ' + ec + ' 次' : ''}</span></div></div></div>
-    <div class="note purple mb12"><b>学习状态：</b><div class="btn-row mt8">${statusBtns}</div></div>
+    <div class="note purple mb12"><b>${i18n('学习状态：', 'Status:')}</b><div class="btn-row mt8">${statusBtns}</div></div>
     <div class="wd-grid">
-      <div class="wd-block wd-full"><h4>词源与考频说明</h4><p class="small muted">大纲词库词条 · ${tag}${ec ? '：在 16 份上传的真题文本中经词形归并统计出现 ' + ec + ' 次，OCR 有局限，次数仅作优先级参考，不代表只考这些词。' : '：大纲核心补充，未逐词真题统计，不代表不考。'}</p></div>
+      <div class="wd-block wd-full"><h4>${i18n('词源与考频说明', 'Word source & frequency')}</h4><p class="small muted">大纲词库词条 · ${tag}${ec ? '：在 16 份上传的真题文本中经词形归并统计出现 ' + ec + ' 次，OCR 有局限，次数仅作优先级参考，不代表只考这些词。' : '：大纲核心补充，未逐词真题统计，不代表不考。'}</p></div>
       ${sentHtml}
       ${relHtml}
     </div>
@@ -3242,12 +3329,23 @@ function coreLevelGrid() {
     const st = coreLevelStats(L);
     const pctv = Math.round(st.mastered / st.total * 100);
     cells.push(`<button type="button" class="core-lv ${UI.coreLevel === L ? 'active' : ''} ${st.mastered === st.total ? 'done' : ''}" data-action="core-level" data-level="${L}">
-      <div class="cl-top"><span class="cl-num">第 ${L} 关</span><span class="cl-cnt">${st.mastered}/${st.total}</span></div>
+      <div class="cl-top"><span class="cl-num">${i18n(`第 ${L} 关`, `Level ${L}`)}</span><span class="cl-cnt">${st.mastered}/${st.total}</span></div>
       <div class="cl-bar"><i style="width:${pctv}%"></i></div>
-      <div class="cl-sub">${st.mastered === st.total ? '✓ 已通关' : (st.due ? `${st.due} 个到期` : (st.wrong ? `${st.wrong} 个错词` : `已掌握 ${pctv}%`))}</div>
+      <div class="cl-sub">${st.mastered === st.total ? i18n('✓ 已通关', '✓ Done') : (st.due ? i18n(`${st.due} 个到期`, `${st.due} due`) : (st.wrong ? i18n(`${st.wrong} 个错词`, `${st.wrong} wrong`) : i18n(`已掌握 ${pctv}%`, `${pctv}% mastered`)))}</div>
     </button>`);
   }
   return `<div class="core-levels">${cells.join('')}</div>`;
+}
+function coreTestTypeLabel(type) {
+  const x = CORE_TEST_TYPES.find(t => t[0] === type);
+  return x ? i18n(x[1], x[2]) : (type || '');
+}
+function coreTestLabel(t) {
+  if (!t) return '';
+  if (t.scope === 'level') return i18n(`第 ${t.level || UI.coreLevel} 关`, `Level ${t.level || UI.coreLevel}`);
+  const map = { due: ['到期复习', 'Due review'], wrong: ['错词重测', 'Wrong words'], batch: ['今天学过的词', 'Today’s words'], random: ['随机抽查', 'Random check'] };
+  const x = map[t.scope] || ['测试', 'Quiz'];
+  return i18n(x[0], x[1]);
 }
 function coreTestBox() {
   const t = UI.coreTest; if (!t) return '';
@@ -3255,11 +3353,11 @@ function coreTestBox() {
     const right = t.answers.filter(a => a.correct).length;
     const wrongList = t.questions.filter((q, i) => t.answers[i] && !t.answers[i].correct);
     return `<div class="test-box">
-      <div class="test-meta"><span class="pill">测试完成</span><span class="small muted">${esc(t.label)} · ${esc(CORE_TEST_TYPES.find(x => x[0] === t.type)?.[1] || t.type)}</span></div>
-      <div class="test-prompt">得分：${right} / ${t.questions.length}</div>
-      <div class="test-sub">${right === t.questions.length ? '全对！这些词已按艾宾浩斯间隔安排下次复习。' : '错词已回到“错词”，并安排在今天复习。'}</div>
-      ${wrongList.length ? `<div class="note red mt12"><b>本次错词：</b>${wrongList.map(q => `<span class="en">${esc(q.word)}</span>（${esc(q.explain.split('：')[1] || q.explain)}）`).join('；')}</div>` : ''}
-      <div class="btn-row mt16"><button type="button" class="btn primary" data-action="core-test-again">再测一组</button><button type="button" class="btn ghost" data-action="core-test-close">关闭</button></div>
+      <div class="test-meta"><span class="pill">${i18n('测试完成', 'Quiz complete')}</span><span class="small muted">${esc(coreTestLabel(t))} · ${esc(coreTestTypeLabel(t.type))}</span></div>
+      <div class="test-prompt">${i18n('得分：', 'Score: ')}${right} / ${t.questions.length}</div>
+      <div class="test-sub">${right === t.questions.length ? i18n('全对！这些词已按艾宾浩斯间隔安排下次复习。', 'All correct! These words are scheduled for spaced review.') : i18n('错词已回到“错词”，并安排在今天复习。', 'Missed words are marked as wrong and scheduled for today.')}</div>
+      ${wrongList.length ? `<div class="note red mt12"><b>${i18n('本次错词：', 'Missed this round: ')}</b>${wrongList.map(q => `<span class="en">${esc(q.word)}</span>${i18n('（', ' (')}${esc(q.explain.split('：')[1] || q.explain)}${i18n('）', ')')}`).join(i18n('；', '; '))}</div>` : ''}
+      <div class="btn-row mt16"><button type="button" class="btn primary" data-action="core-test-again">${i18n('再测一组', 'Another round')}</button><button type="button" class="btn ghost" data-action="core-test-close">${i18n('关闭', 'Close')}</button></div>
     </div>`;
   }
   const q = t.questions[t.idx], ans = t.answers[t.idx], answered = !!ans;
@@ -3272,21 +3370,20 @@ function coreTestBox() {
       return `<button type="button" class="opt-btn ${cls}" data-action="core-answer" data-val="${i}" ${answered ? 'disabled' : ''}><span class="opt-key">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`;
     }).join('')}</div>`;
   } else {
-    body = `<input class="test-input" id="coreTestInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入英文单词，按 Enter 提交" value="${answered ? esc(ans.user) : ''}" ${answered ? 'disabled' : ''}>
-      ${answered ? '' : `<div class="btn-row mt8"><button type="button" class="btn primary" data-action="core-answer">提交</button></div>`}`;
+    body = `<input class="test-input" id="coreTestInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${i18n('输入英文单词，按 Enter 提交', 'Type the English word and press Enter')}" value="${answered ? esc(ans.user) : ''}" ${answered ? 'disabled' : ''}>
+      ${answered ? '' : `<div class="btn-row mt8"><button type="button" class="btn primary" data-action="core-answer">${i18n('提交', 'Submit')}</button></div>`}`;
   }
   return `<div class="test-box">
-    <div class="test-meta"><span class="pill">${esc(t.label)}</span><span class="small muted">${t.idx + 1} / ${t.questions.length} · ${esc(CORE_TEST_TYPES.find(x => x[0] === t.type)?.[1] || t.type)}</span><span class="test-bars">${bars}</span></div>
-    <div class="test-prompt-row"><div class="test-prompt">${esc(q.prompt)}</div>${q.options ? '' : ''}${q.type === 'en2zh' || answered ? speakBtnHtml(q.word, { icon: true, title: '朗读 ' + q.word }) : ''}</div>
+    <div class="test-meta"><span class="pill">${esc(coreTestLabel(t))}</span><span class="small muted">${t.idx + 1} / ${t.questions.length} · ${esc(coreTestTypeLabel(t.type))}</span><span class="test-bars">${bars}</span></div>
+    <div class="test-prompt-row"><div class="test-prompt">${esc(q.prompt)}</div>${q.options ? '' : ''}${q.type === 'en2zh' || answered ? speakBtnHtml(q.word, { icon: true, title: i18n('朗读 ', 'Say ') + q.word }) : ''}</div>
     ${q.sub ? `<div class="test-sub">${esc(q.sub)}</div>` : ''}
     ${body}
-    ${answered ? `<div class="feedback ${ans.correct ? 'ok' : 'bad'}"><b>${ans.correct ? '✓ 正确' : '✗ 答错'}</b>${ans.correct ? '' : `<br>正确答案：<span class="en">${esc(q.answer)}</span>`}<br>${esc(q.explain)}</div>
-      <div class="btn-row mt12"><button type="button" class="btn primary" data-action="core-test-next">${t.idx < t.questions.length - 1 ? '下一题 →' : '看结果'}</button></div>` : ''}
+    ${answered ? `<div class="feedback ${ans.correct ? 'ok' : 'bad'}"><b>${ans.correct ? i18n('✓ 正确', '✓ Correct') : i18n('✗ 答错', '✗ Wrong')}</b>${ans.correct ? '' : `<br>${i18n('正确答案：', 'Answer: ')}<span class="en">${esc(q.answer)}</span>`}<br>${esc(q.explain)}</div>
+      <div class="btn-row mt12"><button type="button" class="btn primary" data-action="core-test-next">${t.idx < t.questions.length - 1 ? i18n('下一题 →', 'Next →') : i18n('看结果', 'See results')}</button></div>` : ''}
   </div>`;
 }
 function renderCore() {
-  if (UI.coreTest) return `<div class="focus-test-area"><div class="between mb12"><h2>精选词回忆测验</h2><button type="button" class="btn ghost sm" data-action="core-test-close">回到精选词学习</button></div>${coreTestBox()}</div>`;
-  const c = coreCounts();
+  if (UI.coreTest) return `<div class="focus-test-area"><div class="between mb12"><h2>${i18n('精选词回忆测验', 'Core word quiz')}</h2><button type="button" class="btn ghost sm" data-action="core-test-close">${i18n('回到精选词学习', 'Back to word learning')}</button></div>${coreTestBox()}</div>`;
   const L = UI.coreLevel;
   const rows = CORE.filter(r => r[5] === L);
   const q = normLoose(UI.coreQuery);
@@ -3298,42 +3395,40 @@ function renderCore() {
   const list = q ? filt.filter(r => r[0].toLowerCase().includes(q) || r[2].toLowerCase().includes(q)) : filt;
   const stLv = coreLevelStats(L);
   const wordRows = list.map(r => {
-    const [w, ph, def, ec, src] = r;
+    const [w, ph, def, ec] = r;
     const st = coreState(w);
-    const tag = ec >= 3 ? '真题高频' : (ec > 0 ? '真题出现' : '大纲核心');
+    const tag = ec >= 3 ? i18n('真题高频', 'High-frequency') : (ec > 0 ? i18n('真题出现', 'In papers') : i18n('大纲核心', 'Syllabus core'));
     return `<div class="core-word-row">
-      <div class="cw-main">${speakBtnHtml(w, { icon: true, title: '朗读 ' + w })}<button type="button" class="cw-word-btn" data-action="core-card-open" data-word="${esc(w)}" title="打开单词卡">${esc(w)}</button><span class="cw-ph">${esc(ph)}</span><span class="cw-def">${esc(def)}</span></div>
-      <div class="cw-side"><span class="pill ${st.status === 'mastered' ? 'green' : st.status === 'wrong' || st.status === 'forgotten' ? 'red' : st.status === 'learning' ? '' : 'gray'}">${statusLabel(st.status)}</span><span class="tiny muted">${tag}${ec ? ' · ' + ec + '次' : ''}</span>
-      <select class="core-status-sel" data-core-status="${esc(w)}" aria-label="设置 ${esc(w)} 学习状态">
-        ${[['new', '未学习'], ['learning', '学习中'], ['mastered', '已掌握'], ['forgotten', '容易遗忘'], ['wrong', '错词']].map(([k, l]) => `<option value="${k}" ${st.status === k ? 'selected' : ''}>${l}</option>`).join('')}
-      </select></div>
+      <div class="cw-main">${speakBtnHtml(w, { icon: true, title: i18n('朗读 ', 'Say ') + w })}<button type="button" class="cw-word-btn" data-action="core-card-open" data-word="${esc(w)}" title="${i18n('打开单词卡', 'Open word card')}">${esc(w)}</button><span class="cw-ph">${esc(ph)}</span><span class="cw-def">${esc(def)}</span></div>
+      <div class="cw-side"><span class="pill ${st.status === 'mastered' ? 'green' : st.status === 'wrong' || st.status === 'forgotten' ? 'red' : st.status === 'learning' ? '' : 'gray'}">${statusLabel(st.status)}</span><span class="tiny muted">${tag}${ec ? ' · ' + ec + i18n('次', '') : ''}</span>
+      <select class="core-status-sel" data-core-status="${esc(w)}" aria-label="${i18n('设置 ', 'Set status for ') + esc(w)}">${statusOptionsHtml(st.status)}</select></div>
     </div>`;
   }).join('');
-  return `<details class="focus-details focus-library" id="coreLibrary" ${UI.coreLibraryOpen ? 'open' : ''}><summary>浏览 1000 词完整词库 · 10 关 × 100 词</summary>
-    <p class="small muted">关卡用于归类，不是每日任务。每日新词目标 ${CORE_DAILY_TARGET} 词；你也可以在这里自由查词、标记、测试。</p>
-    <div class="section-head mt20"><h2>选择关卡</h2><p>每关 100 词，按自己的节奏推进</p></div>
+  return `<details class="focus-details focus-library" id="coreLibrary" ${UI.coreLibraryOpen ? 'open' : ''}><summary>${i18n('浏览 1000 词完整词库 · 10 关 × 100 词', 'Browse the full 1000-word library · 10 levels × 100')}</summary>
+    <p class="small muted">${i18n(`关卡用于归类，不是每日任务。每日新词目标 ${CORE_DAILY_TARGET} 词；你也可以在这里自由查词、标记、测试。`, `Levels are for grouping, not a daily quota. The daily new-word goal is ${CORE_DAILY_TARGET}; you can also look up, mark and quiz any word here.`)}</p>
+    <div class="section-head mt20"><h2>${i18n('选择关卡', 'Choose a level')}</h2><p>${i18n('每关 100 词，按自己的节奏推进', '100 words per level — go at your own pace')}</p></div>
     ${coreLevelGrid()}
-    <div class="section-head mt20"><h2>第 ${L} 关 · ${stLv.total} 词</h2><p>已掌握 ${stLv.mastered} · 到期 ${stLv.due} · 错词 ${stLv.wrong}</p></div><button type="button" class="btn soft sm" data-action="core-test-start" data-scope="level">测试本关 10 词</button>
+    <div class="section-head mt20"><h2>${i18n(`第 ${L} 关 · ${stLv.total} 词`, `Level ${L} · ${stLv.total} words`)}</h2><p>${i18n(`已掌握 ${stLv.mastered} · 到期 ${stLv.due} · 错词 ${stLv.wrong}`, `Mastered ${stLv.mastered} · Due ${stLv.due} · Wrong ${stLv.wrong}`)}</p></div><button type="button" class="btn soft sm" data-action="core-test-start" data-scope="level">${i18n('测试本关 10 词', 'Quiz this level (10)')}</button>
     <div class="word-toolbar">
-      <div class="chips">${[['all', '全部'], ['unlearned', '未学习'], ['due', '今天到期'], ['wrong', '错词'], ['mastered', '已掌握']].map(([k, l]) => `<button type="button" class="chip ${UI.coreFilter === k ? 'active' : ''}" data-action="core-filter" data-filter="${k}">${l}</button>`).join('')}</div>
-      <input class="search-mini" id="coreSearch" type="search" placeholder="本关搜英文 / 中文" value="${esc(UI.coreQuery)}">
-      <span class="small muted" id="coreCount">显示 ${list.length} / ${rows.length}</span>
+      <div class="chips">${[['all', '全部', 'All'], ['unlearned', '未学习', 'New'], ['due', '今天到期', 'Due'], ['wrong', '错词', 'Wrong'], ['mastered', '已掌握', 'Mastered']].map(([k, zh, en]) => `<button type="button" class="chip ${UI.coreFilter === k ? 'active' : ''}" data-action="core-filter" data-filter="${k}">${i18n(zh, en)}</button>`).join('')}</div>
+      <input class="search-mini" id="coreSearch" type="search" placeholder="${i18n('本关搜英文 / 中文', 'Search this level (EN / 中文)')}" value="${esc(UI.coreQuery)}">
+      <span class="small muted" id="coreCount">${i18n(`显示 ${list.length} / ${rows.length}`, `Showing ${list.length} / ${rows.length}`)}</span>
     </div>
-    <div class="core-word-list" id="coreWordList">${wordRows || emptyBox('该筛选下没有单词', '切换筛选或关卡看看。')}</div>
-    <div class="note orange mt12"><b>关于词源：</b>真题出现次数由本站对上传的 16 份真题文本做词形归并统计得出，OCR 质量参差，次数仅作优先级参考；未标注次数的词为大纲核心补充，不代表真题不会考。精讲内容为自主编写的教学辅助，非真题原句。</div>
-    <details class="focus-details"><summary>发音设置 · 美音 / 英音 / 语速</summary>${ttsToolbarHtml()}</details></details>`;
+    <div class="core-word-list" id="coreWordList">${wordRows || emptyBox(i18n('该筛选下没有单词', 'No words match this filter'), i18n('切换筛选或关卡看看。', 'Try another filter or level.'))}</div>
+    <div class="note orange mt12"><b>${i18n('关于词源：', 'About the data: ')}</b>${i18n('真题出现次数由本站对上传的 16 份真题文本做词形归并统计得出，OCR 质量参差，次数仅作优先级参考；未标注次数的词为大纲核心补充，不代表真题不会考。精讲内容为自主编写的教学辅助，非真题原句。', 'Frequency counts come from 16 uploaded past papers with OCR limits and are only a priority guide; words without counts are core syllabus additions and may still appear in the exam. Detail content is a study aid written by us, not original exam sentences.')}</div>
+    <details class="focus-details"><summary>${i18n('发音设置 · 美音 / 英音 / 语速', 'Pronunciation · US / UK / speed')}</summary>${ttsToolbarHtml()}</details></details>`;
 }
 function startCoreTest(scope, type) {
   type = type || 'mixed';
-  let pool; let label;
-  if (scope === 'due') { pool = CORE.filter(r => coreIsDue(r[0])); label = '到期复习'; }
-  else if (scope === 'wrong') { pool = CORE.filter(r => ['wrong', 'forgotten'].includes(coreState(r[0]).status)); label = '错词重测'; }
-  else if (scope === 'batch') { pool = coreDailyRows().learned; label = '今天学过的词'; }
-  else if (scope === 'level') { pool = CORE.filter(r => r[5] === UI.coreLevel); label = `第 ${UI.coreLevel} 关`; }
-  else { pool = CORE.slice(); label = '随机抽查'; }
-  if (!pool.length) { toast(scope === 'batch' ? '先学几词再测验，不会随机抽到没学过的词' : '当前没有需要复习的词，可以继续学新词'); return; }
+  let pool;
+  if (scope === 'due') pool = CORE.filter(r => coreIsDue(r[0]));
+  else if (scope === 'wrong') pool = CORE.filter(r => ['wrong', 'forgotten'].includes(coreState(r[0]).status));
+  else if (scope === 'batch') pool = coreDailyRows().learned;
+  else if (scope === 'level') pool = CORE.filter(r => r[5] === UI.coreLevel);
+  else pool = CORE.slice();
+  if (!pool.length) { toast(scope === 'batch' ? i18n('先学几词再测验，不会随机抽到没学过的词', 'Learn a few words first — the quiz only includes words you studied today') : i18n('当前没有需要复习的词，可以继续学新词', 'Nothing to review right now — keep learning new words')); return; }
   pool = shuffle(pool).slice(0, scope === 'batch' ? CORE_DAILY_TARGET : 10);
-  UI.coreTest = { questions: pool.map(r => makeCoreQuestion(r, type)), idx: 0, answers: [], done: false, type, scope, label };
+  UI.coreTest = { questions: pool.map(r => makeCoreQuestion(r, type)), idx: 0, answers: [], done: false, type, scope, level: UI.coreLevel };
   UI.vocabTab = 'core';
   rerender(false);
   const el = $('#coreTestInput'); if (el) setTimeout(() => el.focus(), 80);
@@ -3344,7 +3439,7 @@ function answerCoreTest(val) {
   let user;
   if (q.isInput) user = ($('#coreTestInput')?.value || '').trim();
   else user = q.options[Number(val)];
-  if (!user) { toast('请先输入答案'); return; }
+  if (!user) { toast(i18n('请先输入答案', 'Type your answer first')); return; }
   const correct = q.isInput ? normAns(user) === normAns(q.answer) : user === q.answer;
   t.answers[t.idx] = { user, correct };
   coreSrsUpdate(q.word, correct);
@@ -3359,7 +3454,14 @@ function nextCoreTest() {
 
 PAGES.vocab = function () {
   const c = wordCounts();
-  const tabs = [['overview', '72 词旧概览'], ['words', '72 词补充精讲', WORDS.length], ['test', '72 词专项测试'], ['conf', '补充易混词'], ['wrong', '72 词旧错词本', c.wrong + c.forgotten], ['bank', '大纲查词', P.wordbank.length]];
+  const tabs = [
+    ['overview', i18n('72 词旧概览', '72-word overview')],
+    ['words', i18n('72 词补充精讲', '72 extra words'), WORDS.length],
+    ['test', i18n('72 词专项测试', '72-word quiz')],
+    ['conf', i18n('补充易混词', 'Extra confusables')],
+    ['wrong', i18n('72 词旧错词本', '72-word wrong list'), c.wrong + c.forgotten],
+    ['bank', i18n('大纲查词', 'Dictionary'), P.wordbank.length]
+  ];
   let panel = '';
   if (UI.vocabTab === 'overview') panel = renderVocabOverview();
   else if (UI.vocabTab === 'core') panel = renderCore();
@@ -3372,11 +3474,11 @@ PAGES.vocab = function () {
   return `<div class="focus-vocab">
     ${UI.coreTest && !extras ? '' : coreHubHtml()}
     <div id="vocabPanel">${extras ? '' : panel}</div>
-    <details class="focus-details" id="vocabExtras" ${extras ? 'open' : ''}><summary>补充资料 · 72 精讲词 / 大纲查词（不是当前主线）</summary>
-      <p class="small muted mb12">这部分沿用原来的 72 词学习记录，和 1000 精选词分开统计；当前先学 1000 词即可。</p>
+    <details class="focus-details" id="vocabExtras" ${extras ? 'open' : ''}><summary>${i18n('补充资料 · 72 精讲词 / 大纲查词（不是当前主线）', 'Extra materials · 72 curated words / dictionary (not the main path)')}</summary>
+      <p class="small muted mb12">${i18n('这部分沿用原来的 72 词学习记录，和 1000 精选词分开统计；当前先学 1000 词即可。', 'This part keeps the original 72-word records, separate from the 1000 core words. For now, just focus on the 1000 words.')}</p>
       <div class="tabs">${tabs.map(([k, l, n]) => `<button type="button" class="tab ${UI.vocabTab === k ? 'active' : ''}" data-action="vocab-tab" data-tab="${k}">${l}${n !== undefined ? `<span class="cnt">${n}</span>` : ''}</button>`).join('')}</div>
-      ${extras ? `<div>${panel}</div>` : '<p class="small muted">选择上面的标签查看补充资料。</p>'}
-      <button type="button" class="btn ghost sm mt12" data-action="vocab-tab" data-tab="core">回到 1000 精选词</button>
+      ${extras ? `<div>${panel}</div>` : `<p class="small muted">${i18n('选择上面的标签查看补充资料。', 'Pick a tab above to view extra materials.')}</p>`}
+      <button type="button" class="btn ghost sm mt12" data-action="vocab-tab" data-tab="core">${i18n('回到 1000 精选词', 'Back to 1000 core words')}</button>
     </details></div>`;
 };
 AFTER.vocab = function () {
@@ -3474,8 +3576,8 @@ PAGES.grammar = function () {
   if (UI.gTopic && G_MAP[UI.gTopic]) {
     const t = G_MAP[UI.gTopic]; const idx = GRAMMAR.findIndex(x => x.id === t.id);
     return `<div class="page-head">
-      <div class="kicker"><span class="kicker-num">04</span>语法学习中心 · GRAMMAR</div>
-      <h1>${esc(t.title)}</h1><p class="page-en">14 项讲解 · 5 道分层练习 · 即时批改</p>
+      <div class="kicker"><span class="kicker-num">04</span>${i18n('语法学习中心 · GRAMMAR', 'GRAMMAR CENTER')}</div>
+      <h1>${esc(t.title)}</h1><p class="page-en">${i18n('14 项讲解 · 5 道分层练习 · 即时批改', '14 topics · 5 graded drills · instant feedback')}</p>
     </div>
     <div class="topic-view active">${grammarTopicHtml(t)}</div>
     <div class="g-nav">
@@ -3494,10 +3596,10 @@ PAGES.grammar = function () {
   }).join('');
   return `
   <div class="page-head">
-    <div class="kicker"><span class="kicker-num">04</span>语法学习中心 · GRAMMAR</div>
-    <h1>从“看懂句子”到“做对语法题”</h1>
+    <div class="kicker"><span class="kicker-num">04</span>${i18n('语法学习中心 · GRAMMAR', 'GRAMMAR CENTER')}</div>
+    <h1>${i18n('从“看懂句子”到“做对语法题”', 'From understanding sentences to answering grammar questions')}</h1>
     <p class="page-en">14 core topics × 14 teaching blocks × 5 graded drills</p>
-    <p class="lead">你的基础薄弱，所以每个主题都按同一顺序讲：通俗解释 → 结构 → 条件 → 动词变化 → 肯定/否定/疑问 → 辨析 → 真题考法 → 高频错误 → 例题 → 5 道由易到难练习 → 记忆口诀。先理解，再做题；错题必须看“错因 + 规则 + 例句”。</p>
+    <p class="lead">${i18n('你的基础薄弱，所以每个主题都按同一顺序讲：通俗解释 → 结构 → 条件 → 动词变化 → 肯定/否定/疑问 → 辨析 → 真题考法 → 高频错误 → 例题 → 5 道由易到难练习 → 记忆口诀。先理解，再做题；错题必须看“错因 + 规则 + 例句”。', 'Each topic follows the same order: plain explanation → structure → conditions → verb forms → affirmative/negative/question → distinctions → exam usage → common mistakes → worked examples → 5 graded drills → memory formula. Understand first, then practise; for mistakes, review cause + rule + example.')}</p>
   </div>
   <div class="stats-row" style="margin-bottom:14px">
     <div class="stat-card"><div class="sc-label">语法主题</div><div class="sc-val">${GRAMMAR.length}</div><div class="sc-sub">基础 4 + 核心 10</div></div>
@@ -3665,10 +3767,10 @@ PAGES.reading = function () {
   else if (UI.readingTab === '2022m') panel = renderMatching();
   else panel = render2004Table();
   return `<div class="page-head">
-    <div class="kicker"><span class="kicker-num">05</span>阅读理解专项 · READING</div>
-    <h1>每道题都要在原文里找到“证据句”</h1>
+    <div class="kicker"><span class="kicker-num">05</span>${i18n('阅读理解专项 · READING', 'READING')}</div>
+    <h1>${i18n('每道题都要在原文里找到“证据句”', 'Find the evidence sentence in the passage for every question')}</h1>
     <p class="page-en">Genuine 2022 passages with paragraph translations, evidence and distractor analysis</p>
-    <p class="lead">两篇 2022 真题节选（46–50、56–60）与一篇段落匹配（61–65）做逐段翻译、词汇/短语/语法/长难句拆解、逐题证据定位和其他选项错误原因。先自己做，再展开解析；阅读答案与解析为据原文推导的参考解析，不是官方答案。</p>
+    <p class="lead">${i18n('两篇 2022 真题节选（46–50、56–60）与一篇段落匹配（61–65）做逐段翻译、词汇/短语/语法/长难句拆解、逐题证据定位和其他选项错误原因。先自己做，再展开解析；阅读答案与解析为据原文推导的参考解析，不是官方答案。', 'Two 2022 passages (46–50, 56–60) and one matching task (61–65), with paragraph translations, vocabulary/phrase/grammar breakdown, evidence for each answer and why other options are wrong. Try first, then open the analysis; answers are derived from the text and are not official answers.')}</p>
   </div>
   <div class="tabs">${tabs.map(([k, l]) => `<button type="button" class="tab ${UI.readingTab === k ? 'active' : ''}" data-action="reading-tab" data-tab="${k}">${l}</button>`).join('')}</div>
   <div id="readingPanel">${panel}</div>`;
@@ -3748,10 +3850,10 @@ PAGES.cloze = function () {
   }
   const tabs = P.cloze.map(c => `<button type="button" class="tab ${set.id === c.id ? 'active' : ''}" data-action="cloze-tab" data-set="${c.id}">${esc(c.label)}</button>`).join('');
   return `<div class="page-head">
-    <div class="kicker"><span class="kicker-num">06</span>完形填空专项 · CLOZE</div>
-    <h1>完形不是“凭语感”，是四把钥匙</h1>
+    <div class="kicker"><span class="kicker-num">06</span>${i18n('完形填空专项 · CLOZE', 'CLOZE')}</div>
+    <h1>${i18n('完形不是“凭语感”，是四把钥匙', 'Cloze is not guesswork — it is four keys')}</h1>
     <p class="page-en">Two genuine passages, 40 blanks, four-dimensional explanations</p>
-    <p class="lead">每空都按“语境 / 语法 / 词汇搭配 / 逻辑关系”四条解释，并说明其他三个选项为什么不对。先读首句定主题，再逐空作答；点文中空格可跳转，答错自动进错题本。</p>
+    <p class="lead">${i18n('每空都按“语境 / 语法 / 词汇搭配 / 逻辑关系”四条解释，并说明其他三个选项为什么不对。先读首句定主题，再逐空作答；点文中空格可跳转，答错自动进错题本。', 'Every blank is explained through context, grammar, collocation and logic, plus why the other three options are wrong. Read the first sentence for the topic, then answer; click a blank in the passage to jump, and wrong answers go to the mistake book automatically.')}</p>
   </div>
   <div class="tabs">${tabs}</div>
   <div class="card" style="margin-bottom:12px">
@@ -3867,10 +3969,10 @@ PAGES.papers = function () {
   else if (UI.papersTab === 'writing') panel = renderWriting();
   else panel = renderListening();
   return `<div class="page-head">
-    <div class="kicker"><span class="kicker-num">07</span>历年真题精讲 · PAST PAPERS</div>
-    <h1>真题是方向，不是“背答案”</h1>
+    <div class="kicker"><span class="kicker-num">07</span>${i18n('历年真题精讲 · PAST PAPERS', 'PAST PAPERS')}</div>
+    <h1>${i18n('真题是方向，不是“背答案”', 'Past papers show the direction — don’t just memorize answers')}</h1>
     <p class="page-en">Genuine papers, writing samples and source boundaries</p>
-    <p class="lead">这一页集中放两套真卷的说明、2004 写作范文与模板、2022 听力题干预读。完形和阅读的逐题精讲在各自专项页；所有题目都标注来源，预测题与真题分开。</p>
+    <p class="lead">${i18n('这一页集中放两套真卷的说明、2004 写作范文与模板、2022 听力题干预读。完形和阅读的逐题精讲在各自专项页；所有题目都标注来源，预测题与真题分开。', 'Notes on two past papers, 2004 writing samples and templates, and 2022 listening question previews. Cloze and reading walkthroughs live in their own sections; every question is labelled with its source, and predicted questions are kept separate from real ones.')}</p>
   </div>
   <div class="tabs">${tabs.map(([k, l]) => `<button type="button" class="tab ${UI.papersTab === k ? 'active' : ''}" data-action="papers-tab" data-tab="${k}">${l}</button>`).join('')}</div>
   <div id="papersPanel">${panel}</div>`;
@@ -3905,10 +4007,10 @@ PAGES.plan = function () {
   const rules = P.plan.rules.map(r => `<li>${esc(r)}</li>`).join('');
   const adjust = P.plan.adjust.map(a => `<div class="mini-card"><b>如果：${esc(a.if)}</b>那么：${esc(a.then)}</div>`).join('');
   return `<div class="page-head">
-    <div class="kicker"><span class="kicker-num">08</span>每日课程 · 8-WEEK PLAN</div>
-    <h1>56 天，每天 80—90 分钟：知道今天做什么</h1>
+    <div class="kicker"><span class="kicker-num">08</span>${i18n('每日课程 · 8-WEEK PLAN', '8-WEEK PLAN')}</div>
+    <h1>${i18n('56 天，每天 80—90 分钟：知道今天做什么', '56 days, 80–90 minutes a day: know what to do today')}</h1>
     <p class="page-en">From basic sentences to timed mock — one day at a time</p>
-    <p class="lead">不是空泛计划：每天 6 个小任务（回顾 → 词汇 → 语法 → 阅读/完形 → 输出/听力 → 错题），具体到章节、题号或篇目。勾选后自动保存；进度、正确率低时按“动态调整”规则改第二天任务。</p>
+    <p class="lead">${i18n('不是空泛计划：每天 6 个小任务（回顾 → 词汇 → 语法 → 阅读/完形 → 输出/听力 → 错题），具体到章节、题号或篇目。勾选后自动保存；进度、正确率低时按“动态调整”规则改第二天任务。', 'A concrete plan: 6 small tasks a day (review → vocabulary → grammar → reading/cloze → output/listening → mistakes), tied to specific chapters, question numbers or passages. Ticks are saved automatically; if progress or accuracy is low, the next day adapts.')}</p>
   </div>
   <div class="card" style="margin-bottom:14px">
     <div class="between">
@@ -4109,10 +4211,10 @@ PAGES.mock = function () {
   const done = S.mock && S.mock.submitted && S.mock.result;
   const body = active ? renderMockExam() : done ? renderMockResult() : mockIntroHtml();
   return `<div class="page-head">
-    <div class="kicker"><span class="kicker-num">09</span>综合模拟考试 · MOCK EXAM</div>
-    <h1>60 分钟整卷：把“会做”变成“限时做对”</h1>
+    <div class="kicker"><span class="kicker-num">09</span>${i18n('综合模拟考试 · MOCK EXAM', 'MOCK EXAM')}</div>
+    <h1>${i18n('60 分钟整卷：把“会做”变成“限时做对”', '60-minute mock: turn “can do” into “right on time”')}</h1>
     <p class="page-en">40 objective questions + 2 writing tasks · self-scored out of 100</p>
-    <p class="lead">本卷是自主预测练习，不是真实试卷。客观题 40 × 1.5 = 60 分，写作按评分要点自评 40 分；交卷后自动统计各题型、各知识点正确率，找出最薄弱环节并给出下一步建议。</p>
+    <p class="lead">${i18n('本卷是自主预测练习，不是真实试卷。客观题 40 × 1.5 = 60 分，写作按评分要点自评 40 分；交卷后自动统计各题型、各知识点正确率，找出最薄弱环节并给出下一步建议。', 'This is a self-made practice mock, not a real exam paper. 40 objective questions × 1.5 = 60 points, plus 40 points of self-scored writing; after submitting, accuracy is summarized by task type and knowledge point to find weak spots and suggest next steps.')}</p>
   </div>
   ${body}`;
 };
@@ -4205,10 +4307,10 @@ PAGES.stats = function () {
   const totalMin = Math.round(Object.values(S.daily).reduce((a, d) => a + (d.seconds || 0), 0) / 60);
 
   return `<div class="page-head">
-    <div class="kicker"><span class="kicker-num">10</span>错题与学习统计 · PROGRESS</div>
-    <h1>只看数据不够：要知道下一步补什么</h1>
+    <div class="kicker"><span class="kicker-num">10</span>${i18n('错题与学习统计 · PROGRESS', 'PROGRESS')}</div>
+    <h1>${i18n('只看数据不够：要知道下一步补什么', 'Data is not enough — know what to fix next')}</h1>
     <p class="page-en">Mistake book, mastery meters, mock history and backup</p>
-    <p class="lead">错题本记录每道错题的原题、你的答案、正确答案、错因与知识点；支持按题型/知识点/掌握状态筛选和重测。统计页把词汇、语法、模拟成绩放在一起，帮你决定明天的时间怎么分。</p>
+    <p class="lead">${i18n('错题本记录每道错题的原题、你的答案、正确答案、错因与知识点；支持按题型/知识点/掌握状态筛选和重测。统计页把词汇、语法、模拟成绩放在一起，帮你决定明天的时间怎么分。', 'The mistake book records each missed question, your answer, the correct answer, the reason and the knowledge point; filter and retest by type, topic or status. The stats page combines vocabulary, grammar and mock scores to help you plan tomorrow’s time.')}</p>
   </div>
   <div class="stat-grid">
     <div class="stat-card"><div class="sc-label">学习天数</div><div class="sc-val">${st.planDone}<small>/56</small></div><div class="sc-sub">今日 ${Math.round(todaySec / 60)} 分钟 · 累计 ${totalMin} 分钟</div></div>
@@ -4312,10 +4414,10 @@ PAGES.cram = function () {
   const templates = P.papers.writing.templates.slice(0, 3).map(t => `<div class="card" style="box-shadow:none"><h4 style="font-size:14px;color:var(--primary-ink)">${esc(t.name)}</h4><div class="template-box mt8">${esc(t.lines.join('\n'))}</div></div>`).join('');
   const favBtn = (id, title, sub) => `<button type="button" class="btn sm ${isFav(id) ? 'success' : ''}" data-action="fav" data-fid="${id}" data-title="${esc(title)}" data-page="cram" data-sub="${esc(sub)}">${isFav(id) ? '★ 已收藏' : '☆ 收藏'}</button>`;
   return `<div class="page-head">
-    <div class="kicker"><span class="kicker-num">11</span>考前速记 · LAST-MINUTE CRAM</div>
-    <h1>进考场前，只看这一页</h1>
+    <div class="kicker"><span class="kicker-num">11</span>${i18n('考前速记 · LAST-MINUTE CRAM', 'LAST-MINUTE CRAM')}</div>
+    <h1>${i18n('进考场前，只看这一页', 'The only page to read before the exam')}</h1>
     <p class="page-en">Formulas, sentence patterns, rules and exam order</p>
-    <p class="lead">考前 1 天和进考场前 30 分钟使用：时态公式、被动/非谓语、写作句型、完形阅读铁律、答题顺序。不要在这里学新知识；只用来快速唤醒记忆。</p>
+    <p class="lead">${i18n('考前 1 天和进考场前 30 分钟使用：时态公式、被动/非谓语、写作句型、完形阅读铁律、答题顺序。不要在这里学新知识；只用来快速唤醒记忆。', 'Use it the day before and in the last 30 minutes: tense formulas, passive/non-finite verbs, writing patterns, cloze & reading rules, and exam order. Do not learn new things here — just refresh your memory.')}</p>
   </div>
   <div class="btn-row mb12"><button type="button" class="btn primary print-btn" data-action="print-cram">打印 / 存为 PDF</button><span class="small muted">建议打印 2 页，考前只看纸质版，减少手机干扰。</span></div>
 
@@ -4356,25 +4458,30 @@ PAGES.cram = function () {
 let SEARCH = [];
 let searchTimer = null;
 
+function searchTypeLabel(k) {
+  const m = { page: ['页面', 'Page'], grammar: ['语法', 'Grammar'], core: ['精选词', 'Core word'], extra: ['补充词', 'Extra word'], reading: ['阅读', 'Reading'], cloze: ['完形', 'Cloze'], writing: ['写作', 'Writing'], listening: ['听力', 'Listening'], paper: ['真题', 'Paper'], cram: ['速记', 'Cram'], plan: ['计划', 'Plan'], source: ['资料', 'Source'], dict: ['大纲词', 'Dictionary'] };
+  const x = m[k] || [k, k];
+  return i18n(x[0], x[1]);
+}
 function buildSearchIndex() {
   const idx = [];
-  META.forEach(m => idx.push({ type: '页面', title: m.title, sub: m.en, go: () => navigate(m.id, { top: true }) }));
-  GRAMMAR.forEach(t => idx.push({ type: '语法', title: t.title, sub: t.summary + ' ' + t.en, go: () => { UI.gTopic = t.id; navigate('grammar', { top: true }); } }));
-  CORE.forEach(r => idx.push({ type: '精选词', title: r[0], sub: '第 ' + r[5] + ' 关 · ' + (window.PETS_CORE_FULL[r[0].toLowerCase()]?.core || r[2]), go: () => openCoreCard(r[0]) }));
-  WORDS.forEach(w => idx.push({ type: '补充词', title: w.w, sub: w.ph + ' ' + w.core + ' ' + w.meanings, go: () => openWordModal(w.id) }));
-  P.reading.passages.forEach(p => idx.push({ type: '阅读', title: p.title, sub: p.theme + ' ' + p.source, go: () => { UI.readingTab = p.id; navigate('reading', { top: true }); } }));
-  idx.push({ type: '阅读', title: '2022 匹配题 · 全球渔业危机', sub: '段落匹配 61–65', go: () => { UI.readingTab = '2022m'; navigate('reading', { top: true }); } });
-  idx.push({ type: '阅读', title: '阅读六种题型方法', sub: '主旨 细节 推理 词义 态度 结构', go: () => { UI.readingTab = 'methods'; navigate('reading', { top: true }); } });
-  P.cloze.forEach(c => idx.push({ type: '完形', title: c.title, sub: c.label + ' ' + c.source, go: () => { UI.clozeSet = c.id; UI.clozeNo = 26; navigate('cloze', { top: true }); } }));
-  idx.push({ type: '写作', title: '2004 写作范文与模板', sub: 'Memo 备忘录 + 图画作文', go: () => { UI.papersTab = 'writing'; navigate('papers', { top: true }); } });
-  idx.push({ type: '听力', title: '听力策略与 2022 题干预读', sub: '25 题题干 · 场景词', go: () => { UI.papersTab = 'listening'; navigate('papers', { top: true }); } });
-  idx.push({ type: '真题', title: '2022 年 9 月真题节选说明', sub: '听力 完形 阅读 匹配', go: () => { UI.papersTab = '2022'; navigate('papers', { top: true }); } });
-  idx.push({ type: '真题', title: '2004 年 9 月真卷精析', sub: '完形 阅读 写作 答案', go: () => { UI.papersTab = '2004'; navigate('papers', { top: true }); } });
-  P.analysis.cram.tense.forEach(t => idx.push({ type: '速记', title: t.name + ' ' + t.form, sub: t.signal + ' ' + t.eg, go: () => navigate('cram', { top: true }) }));
-  P.analysis.cram.sentencePatterns.forEach(p => idx.push({ type: '速记', title: p.en, sub: p.zh, go: () => navigate('cram', { top: true }) }));
-  P.analysis.cram.rules.forEach((r, i) => idx.push({ type: '速记', title: '语法铁律 ' + (i + 1), sub: r, go: () => navigate('cram', { top: true }) }));
-  P.plan.weeks.forEach(w => idx.push({ type: '计划', title: 'W' + w.id + ' · ' + w.title, sub: w.goal + ' ' + w.standard, go: () => { UI.planWeek = w.id; UI.planDay = (w.id - 1) * 7 + 1; navigate('plan', { keepDay: true, top: true }); } }));
-  P.analysis.sources.forEach(s => idx.push({ type: '资料', title: s.name, sub: s.type + ' ' + s.read + ' ' + s.use, go: () => navigate('analysis', { top: true }) }));
+  META.forEach(m => idx.push({ type: 'page', title: m.title, sub: m.en, go: () => navigate(m.id, { top: true }) }));
+  GRAMMAR.forEach(t => idx.push({ type: 'grammar', title: t.title, sub: t.summary + ' ' + t.en, go: () => { UI.gTopic = t.id; navigate('grammar', { top: true }); } }));
+  CORE.forEach(r => idx.push({ type: 'core', title: r[0], sub: i18n('第 ', 'Level ') + r[5] + i18n(' 关 · ', ' · ') + (window.PETS_CORE_FULL[r[0].toLowerCase()]?.core || r[2]), go: () => openCoreCard(r[0]) }));
+  WORDS.forEach(w => idx.push({ type: 'extra', title: w.w, sub: w.ph + ' ' + w.core + ' ' + w.meanings, go: () => openWordModal(w.id) }));
+  P.reading.passages.forEach(p => idx.push({ type: 'reading', title: p.title, sub: p.theme + ' ' + p.source, go: () => { UI.readingTab = p.id; navigate('reading', { top: true }); } }));
+  idx.push({ type: 'reading', title: '2022 匹配题 · 全球渔业危机', sub: '段落匹配 61–65', go: () => { UI.readingTab = '2022m'; navigate('reading', { top: true }); } });
+  idx.push({ type: 'reading', title: '阅读六种题型方法', sub: '主旨 细节 推理 词义 态度 结构', go: () => { UI.readingTab = 'methods'; navigate('reading', { top: true }); } });
+  P.cloze.forEach(c => idx.push({ type: 'cloze', title: c.title, sub: c.label + ' ' + c.source, go: () => { UI.clozeSet = c.id; UI.clozeNo = 26; navigate('cloze', { top: true }); } }));
+  idx.push({ type: 'writing', title: '2004 写作范文与模板', sub: 'Memo 备忘录 + 图画作文', go: () => { UI.papersTab = 'writing'; navigate('papers', { top: true }); } });
+  idx.push({ type: 'listening', title: '听力策略与 2022 题干预读', sub: '25 题题干 · 场景词', go: () => { UI.papersTab = 'listening'; navigate('papers', { top: true }); } });
+  idx.push({ type: 'paper', title: '2022 年 9 月真题节选说明', sub: '听力 完形 阅读 匹配', go: () => { UI.papersTab = '2022'; navigate('papers', { top: true }); } });
+  idx.push({ type: 'paper', title: '2004 年 9 月真卷精析', sub: '完形 阅读 写作 答案', go: () => { UI.papersTab = '2004'; navigate('papers', { top: true }); } });
+  P.analysis.cram.tense.forEach(t => idx.push({ type: 'cram', title: t.name + ' ' + t.form, sub: t.signal + ' ' + t.eg, go: () => navigate('cram', { top: true }) }));
+  P.analysis.cram.sentencePatterns.forEach(p => idx.push({ type: 'cram', title: p.en, sub: p.zh, go: () => navigate('cram', { top: true }) }));
+  P.analysis.cram.rules.forEach((r, i) => idx.push({ type: 'cram', title: '语法铁律 ' + (i + 1), sub: r, go: () => navigate('cram', { top: true }) }));
+  P.plan.weeks.forEach(w => idx.push({ type: 'plan', title: 'W' + w.id + ' · ' + w.title, sub: w.goal + ' ' + w.standard, go: () => { UI.planWeek = w.id; UI.planDay = (w.id - 1) * 7 + 1; navigate('plan', { keepDay: true, top: true }); } }));
+  P.analysis.sources.forEach(s => idx.push({ type: 'source', title: s.name, sub: s.type + ' ' + s.read + ' ' + s.use, go: () => navigate('analysis', { top: true }) }));
   SEARCH_INDEX = idx;
 }
 let SEARCH_INDEX = [];
@@ -4385,7 +4492,7 @@ function openSearch() {
   setTimeout(() => { inp.focus(); inp.select(); }, 60);
   if (inp.value.trim()) doSearch(inp.value);
   else {
-    $('#searchResults').innerHTML = `<div class="note purple"><b>可以搜什么：</b>英文单词（affect）、语法主题（定语从句）、真题短语（serve as）、写作（Memo）、速记（被动语态）。<br><span class="small">也可以直接搜大纲词库里的任意英文单词，如 abandon、conclude。</span></div>`;
+    $('#searchResults').innerHTML = `<div class="note purple"><b>${i18n('可以搜什么：', 'You can search: ')}</b>${i18n('英文单词（affect）、语法主题（定语从句）、真题短语（serve as）、写作（Memo）、速记（被动语态）。<br><span class="small">也可以直接搜大纲词库里的任意英文单词，如 abandon、conclude。</span>', 'English words (affect), grammar topics, exam phrases (serve as), writing (Memo), cram notes.<br><span class="small">You can also look up any word in the outline dictionary, e.g. abandon, conclude.</span>')}</div>`;
   }
 }
 function doSearch(q) {
@@ -4397,34 +4504,34 @@ function doSearch(q) {
     const title = it.title.toLowerCase(), sub = it.sub.toLowerCase();
     let score = 0;
     if (title === q) score = 12; else if (title.startsWith(q)) score = 9; else if (title.includes(q)) score = 6; else if (sub.includes(q)) score = 3;
-    if (score) scored.push({ ...it, score: score + (it.type === '精选词' ? 2 : 0) });
+    if (score) scored.push({ ...it, score: score + (it.type === 'core' ? 2 : 0) });
   });
   if (/^[a-z][a-z' -]*$/.test(q) && q.length >= 2) {
     let n = 0;
     for (const row of P.wordbank) {
       const w = row[0].toLowerCase();
       if (w.startsWith(q) || (q.length >= 4 && w.includes(q))) {
-        scored.push({ type: '大纲词', title: row[0], sub: row[1] + ' ' + row[2], score: w === q ? 10 : 2, go: () => openWordModal(row[0].toLowerCase()) });
+        scored.push({ type: 'dict', title: row[0], sub: row[1] + ' ' + row[2], score: w === q ? 10 : 2, go: () => openWordModal(row[0].toLowerCase()) });
         if (++n >= 10) break;
       }
     }
   }
   scored.sort((a, b) => b.score - a.score);
   SEARCH = scored.slice(0, 30);
-  if (!SEARCH.length) { box.innerHTML = emptyBox('没有找到匹配内容', '试试更短的关键词，或只输入英文单词的前几个字母。'); return; }
-  box.innerHTML = SEARCH.map((r, i) => `<button type="button" class="search-result" data-action="search-go" data-idx="${i}"><span class="sr-type">${esc(r.type)}</span><span><span class="sr-title">${esc(r.title)}</span><span class="sr-sub">${esc(String(r.sub || '').slice(0, 110))}</span></span></button>`).join('');
+  if (!SEARCH.length) { box.innerHTML = emptyBox(i18n('没有找到匹配内容', 'Nothing found'), i18n('试试更短的关键词，或只输入英文单词的前几个字母。', 'Try a shorter keyword, or just the first few letters of an English word.')); return; }
+  box.innerHTML = SEARCH.map((r, i) => `<button type="button" class="search-result" data-action="search-go" data-idx="${i}"><span class="sr-type">${esc(searchTypeLabel(r.type))}</span><span><span class="sr-title">${esc(r.title)}</span><span class="sr-sub">${esc(String(r.sub || '').slice(0, 110))}</span></span></button>`).join('');
 }
 
 /* ---------- favourites ---------- */
 function renderFavList() {
   const box = $('#favList');
-  if (!S.favs.length) { box.innerHTML = emptyBox('还没有收藏', '在语法主题、阅读篇目、词卡、写作范文或速记卡片上点“☆ 收藏”。'); return; }
-  box.innerHTML = S.favs.map(f => `<div class="fav-item"><div class="fi-body"><b>${esc(f.title)}</b><span>${esc(PAGE_MAP[f.page]?.nav || f.page)} · ${esc(f.sub || '')}</span></div><div class="btn-row"><button type="button" class="btn sm soft" data-goto="${f.page}">前往</button><button type="button" class="btn sm ghost" data-action="remove-fav" data-id="${esc(f.id)}">移除</button></div></div>`).join('');
+  if (!S.favs.length) { box.innerHTML = emptyBox(i18n('还没有收藏', 'No saved items yet'), i18n('在语法主题、阅读篇目、词卡、写作范文或速记卡片上点“☆ 收藏”。', 'Tap “☆ Save” on a word card, grammar topic, reading passage, writing sample or cram card.')); return; }
+  box.innerHTML = S.favs.map(f => `<div class="fav-item"><div class="fi-body"><b>${esc(f.title)}</b><span>${esc(PAGE_MAP[f.page]?.nav || f.page)} · ${esc(f.sub || '')}</span></div><div class="btn-row"><button type="button" class="btn sm soft" data-goto="${f.page}">${i18n('前往', 'Open')}</button><button type="button" class="btn sm ghost" data-action="remove-fav" data-id="${esc(f.id)}">${i18n('移除', 'Remove')}</button></div></div>`).join('');
 }
 function removeFav(id) {
   S.favs = S.favs.filter(f => f.id !== id); save(); renderFavList();
-  $$(`[data-action="fav"][data-fid="${CSS.escape(id)}"]`).forEach(b => { b.classList.remove('success'); b.textContent = '☆ 收藏'; });
-  toast('已移除收藏');
+  $$(`[data-action="fav"][data-fid="${CSS.escape(id)}"]`).forEach(b => { b.classList.remove('success'); b.textContent = i18n('☆ 收藏', '☆ Save'); });
+  toast(i18n('已移除收藏', 'Removed from saved'));
 }
 
 /* ---------- import / export ---------- */
@@ -4469,7 +4576,7 @@ document.addEventListener('click', e => {
     e.preventDefault(); e.stopPropagation();
     saveTtsAccent(ttsAccEl.dataset.ttsAccent);
     syncTtsControls();
-    toast(ttsAccEl.dataset.ttsAccent === 'en-GB' ? '已切换为英音 (UK)' : '已切换为美音 (US)');
+    toast(ttsAccEl.dataset.ttsAccent === 'en-GB' ? i18n('已切换为英音 (UK)', 'Accent: UK English') : i18n('已切换为美音 (US)', 'Accent: US English'));
     return;
   }
   const ttsRateEl = e.target.closest('[data-tts-rate]');
@@ -4477,7 +4584,7 @@ document.addEventListener('click', e => {
     e.preventDefault(); e.stopPropagation();
     saveTtsRate(ttsRateEl.dataset.ttsRate);
     syncTtsControls();
-    toast(ttsRateEl.dataset.ttsRate === 'slow' ? '默认语速：慢速 (0.72x)' : '默认语速：正常 (0.95x)');
+    toast(ttsRateEl.dataset.ttsRate === 'slow' ? i18n('默认语速：慢速 (0.72x)', 'Default speed: Slow (0.72x)') : i18n('默认语速：正常 (0.95x)', 'Default speed: Normal (0.95x)'));
     return;
   }
 
@@ -4717,12 +4824,12 @@ document.addEventListener('input', e => {
     const box = $('#coreWordList');
     if (box) box.innerHTML = list.length ? list.map(r => {
       const [w, ph, def, ec] = r, st = coreState(w);
-      const tag = ec >= 3 ? '真题高频' : (ec > 0 ? '真题出现' : '大纲核心');
-      return `<div class="core-word-row"><div class="cw-main">${speakBtnHtml(w, { icon: true, title: '朗读 ' + w })}<button type="button" class="cw-word-btn" data-action="core-card-open" data-word="${esc(w)}" title="打开单词卡">${esc(w)}</button><span class="cw-ph">${esc(ph)}</span><span class="cw-def">${esc(def)}</span></div>
-        <div class="cw-side"><span class="pill ${st.status === 'mastered' ? 'green' : st.status === 'wrong' || st.status === 'forgotten' ? 'red' : st.status === 'learning' ? '' : 'gray'}">${statusLabel(st.status)}</span><span class="tiny muted">${tag}${ec ? ' · ' + ec + '次' : ''}</span>
-        <select class="core-status-sel" data-core-status="${esc(w)}" aria-label="设置 ${esc(w)} 学习状态">${[['new', '未学习'], ['learning', '学习中'], ['mastered', '已掌握'], ['forgotten', '容易遗忘'], ['wrong', '错词']].map(([k, l]) => `<option value="${k}" ${st.status === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div></div>`;
-    }).join('') : emptyBox('没有匹配的单词', '换个关键词试试。');
-    if ($('#coreCount')) $('#coreCount').textContent = `显示 ${list.length} / ${rows.length}`;
+      const tag = ec >= 3 ? i18n('真题高频', 'High-frequency') : (ec > 0 ? i18n('真题出现', 'In papers') : i18n('大纲核心', 'Syllabus core'));
+      return `<div class="core-word-row"><div class="cw-main">${speakBtnHtml(w, { icon: true, title: i18n('朗读 ', 'Say ') + w })}<button type="button" class="cw-word-btn" data-action="core-card-open" data-word="${esc(w)}" title="${i18n('打开单词卡', 'Open word card')}">${esc(w)}</button><span class="cw-ph">${esc(ph)}</span><span class="cw-def">${esc(def)}</span></div>
+        <div class="cw-side"><span class="pill ${st.status === 'mastered' ? 'green' : st.status === 'wrong' || st.status === 'forgotten' ? 'red' : st.status === 'learning' ? '' : 'gray'}">${statusLabel(st.status)}</span><span class="tiny muted">${tag}${ec ? ' · ' + ec + i18n('次', '') : ''}</span>
+        <select class="core-status-sel" data-core-status="${esc(w)}" aria-label="${i18n('设置 ', 'Set status for ') + esc(w)}">${statusOptionsHtml(st.status)}</select></div></div>`;
+    }).join('') : emptyBox(i18n('没有匹配的单词', 'No matching words'), i18n('换个关键词试试。', 'Try another keyword.'));
+    if ($('#coreCount')) $('#coreCount').textContent = i18n(`显示 ${list.length} / ${rows.length}`, `Showing ${list.length} / ${rows.length}`);
     return;
   }
   if (t.matches && t.matches('textarea[data-mock-writing]')) { if (S.mock && !S.mock.submitted) { S.mock.writing[t.dataset.mockWriting] = t.value; saveSoon(); } return; }
@@ -4795,6 +4902,7 @@ function bindStatic() {
   $('#syncBtn').addEventListener('click', openSyncModal);
   $('#favBtn').addEventListener('click', () => { renderFavList(); openModal('favModal'); });
   $('#todayBtn').addEventListener('click', () => navigate('home', { top: true }));
+  $('#langBtn').addEventListener('click', () => setLang(LANG === 'en' ? 'zh' : 'en'));
   $('#prevBtn').addEventListener('click', () => { const i = PAGE_ORDER.indexOf(S.current); if (i > 0) navigate(PAGE_ORDER[i - 1], { top: true }); });
   $('#nextBtn').addEventListener('click', () => { const i = PAGE_ORDER.indexOf(S.current); if (i < PAGE_ORDER.length - 1) navigate(PAGE_ORDER[i + 1], { top: true }); });
   // close modal when clicking × with data-close is handled by delegation; bind overlay via delegation above
@@ -4920,14 +5028,14 @@ function syncTtsControls() {
 }
 function ttsToolbarHtml() {
   const acc = loadTtsAccent(), rate = loadTtsRate();
-  return `<div class="tts-bar" role="group" aria-label="发音设置">
-    <div class="tts-group"><span class="tts-label">🔊 发音</span>
-      <button type="button" class="tts-pill ${acc === 'en-US' ? 'active' : ''}" data-tts-accent="en-US">美音 US</button>
-      <button type="button" class="tts-pill ${acc === 'en-GB' ? 'active' : ''}" data-tts-accent="en-GB">英音 UK</button>
+  return `<div class="tts-bar" role="group" aria-label="${i18n('发音设置', 'Pronunciation')}">
+    <div class="tts-group"><span class="tts-label">🔊 ${i18n('发音', 'Accent')}</span>
+      <button type="button" class="tts-pill ${acc === 'en-US' ? 'active' : ''}" data-tts-accent="en-US">${i18n('美音 US', 'US')}</button>
+      <button type="button" class="tts-pill ${acc === 'en-GB' ? 'active' : ''}" data-tts-accent="en-GB">${i18n('英音 UK', 'UK')}</button>
     </div>
-    <div class="tts-group"><span class="tts-label">语速</span>
-      <button type="button" class="tts-pill ${rate === 'normal' ? 'active' : ''}" data-tts-rate="normal">正常</button>
-      <button type="button" class="tts-pill ${rate === 'slow' ? 'active' : ''}" data-tts-rate="slow">慢速</button>
+    <div class="tts-group"><span class="tts-label">${i18n('语速', 'Speed')}</span>
+      <button type="button" class="tts-pill ${rate === 'normal' ? 'active' : ''}" data-tts-rate="normal">${i18n('正常', 'Normal')}</button>
+      <button type="button" class="tts-pill ${rate === 'slow' ? 'active' : ''}" data-tts-rate="slow">${i18n('慢速', 'Slow')}</button>
     </div>
   </div>`;
 }
@@ -5219,11 +5327,11 @@ async function cloudSyncNow(opts = {}) {
   const silent = !!opts.silent;
   const cfg = loadSyncCfg();
   if (!cfg.token) {
-    if (!silent) toast('请先填入 GitHub Token');
+    if (!silent) toast(i18n('请先填入 GitHub Token', 'Enter your GitHub Token first'));
     return;
   }
   if (!navigator.onLine) {
-    if (!silent) toast('当前处于离线状态，联网后再试');
+    if (!silent) toast(i18n('当前处于离线状态，联网后再试', 'You are offline — try again when connected'));
     return;
   }
   if (syncBusy) return;
@@ -5256,7 +5364,7 @@ async function cloudSyncNow(opts = {}) {
       cfg.lastError = '';
       syncLastHash = studyContentHash(S);
       saveSyncCfg(cfg);
-      if (!silent) toast('☁ 已创建私密 Gist 并完成首次备份！');
+      if (!silent) toast(i18n('☁ 已创建私密 Gist 并完成首次备份！', '☁ Private Gist created and first backup done!'));
       return;
     }
     const getRes = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, { headers: gistHeaders(cfg.token) });
@@ -5298,14 +5406,14 @@ async function cloudSyncNow(opts = {}) {
     syncLastHash = afterHash;
     saveSyncCfg(cfg);
     if (!silent) {
-      toast(localChanged ? '☁ 同步完成：已合并云端最新学习进度！' : '☁ 同步完成：云端已是最新进度！');
+      toast(localChanged ? i18n('☁ 同步完成：已合并云端最新学习进度！', '☁ Synced: merged the latest cloud progress!') : i18n('☁ 同步完成：云端已是最新进度！', '☁ Synced: cloud is up to date!'));
     } else if (localChanged) {
-      toast('☁ 已自动同步云端学习进度');
+      toast(i18n('☁ 已自动同步云端学习进度', '☁ Cloud progress synced automatically'));
     }
   } catch (err) {
     cfg.lastError = (err && err.message) ? err.message : '网络异常，同步失败';
     saveSyncCfg(cfg);
-    if (!silent) toast('同步失败：' + cfg.lastError);
+    if (!silent) toast(i18n('同步失败：', 'Sync failed: ') + cfg.lastError);
   } finally {
     syncBusy = false;
     updateSyncDot();
@@ -5375,57 +5483,57 @@ function renderSyncModal() {
   const cfg = loadSyncCfg();
   const statusCls = syncBusy ? '' : (cfg.token ? (cfg.lastError ? 'err' : (cfg.lastSync ? 'ok' : '')) : '');
   const statusText = syncBusy
-    ? '正在与 GitHub Gist 同步中…'
+    ? i18n('正在与 GitHub Gist 同步中…', 'Syncing with GitHub Gist…')
     : cfg.token
       ? (cfg.lastError
-        ? `同步异常：${cfg.lastError}`
-        : `已连接 GitHub 私密 Gist${cfg.gistId ? `（${cfg.gistId.slice(0, 8)}…）` : '（首次同步时自动创建）'} · 上次同步：${formatSyncTime(cfg.lastSync)}`)
-      : '未配置云同步（目前仅保存在本机浏览器）';
+        ? i18n('同步异常：', 'Sync error: ') + cfg.lastError
+        : i18n(`已连接 GitHub 私密 Gist${cfg.gistId ? `（${cfg.gistId.slice(0, 8)}…）` : '（首次同步时自动创建）'} · 上次同步：${formatSyncTime(cfg.lastSync)}`, `Connected to a private GitHub Gist${cfg.gistId ? ` (${cfg.gistId.slice(0, 8)}…)` : ' (created on first sync)'} · Last sync: ${formatSyncTime(cfg.lastSync)}`))
+      : i18n('未配置云同步（目前仅保存在本机浏览器）', 'Cloud sync not configured (data stays in this browser only)');
   const wc = wordCounts();
   body.innerHTML = `
     <div class="sync-section">
-      <h4><span>☁ GitHub Gist 自动云同步</span><span class="pill ${cfg.token && !cfg.lastError ? 'green' : 'gray'}">${cfg.token ? '已配置' : '推荐'}</span></h4>
+      <h4><span>☁ GitHub Gist ${i18n('自动云同步', 'auto cloud sync')}</span><span class="pill ${cfg.token && !cfg.lastError ? 'green' : 'gray'}">${cfg.token ? i18n('已配置', 'Connected') : i18n('推荐', 'Recommended')}</span></h4>
       <div class="sync-status-line ${statusCls}">${esc(statusText)}</div>
       <div class="sync-steps">
-        <b>一次配置，手机 / PC / 离线 HTML 自动双向互通：</b>
+        <b>${i18n('一次配置，手机 / PC / 离线 HTML 自动双向互通：', 'Set up once and sync phone / PC / offline HTML both ways:')}</b>
         <ol>
-          <li><a href="https://github.com/settings/tokens/new?scopes=gist&description=PETS3-Sync" target="_blank" rel="noopener">点击打开 GitHub 生成仅含 gist 权限的 Token →</a>（勾选 <code>gist</code> 即可，底部 Generate token 复制）。</li>
-          <li>把 Token 粘贴到下方，点击 <b>「保存并立即同步」</b>（Gist ID 留空会自动创建私密 Gist）。</li>
-          <li>另一台设备只需粘贴<b>同一个 Token</b>，会自动找到同一份云端进度并智能合并（当前本机已掌握 <b>${wc.mastered}</b> 词）。</li>
+          <li><a href="https://github.com/settings/tokens/new?scopes=gist&description=PETS3-Sync" target="_blank" rel="noopener">${i18n('点击打开 GitHub 生成仅含 gist 权限的 Token →', 'Open GitHub to create a token with only gist scope →')}</a>${i18n('（勾选 <code>gist</code> 即可，底部 Generate token 复制）。', ' (tick <code>gist</code>, then click Generate token and copy it).')}</li>
+          <li>${i18n('把 Token 粘贴到下方，点击 <b>「保存并立即同步」</b>（Gist ID 留空会自动创建私密 Gist）。', 'Paste the token below and click <b>Save & sync now</b> (leave Gist ID blank to create a private Gist).')}</li>
+          <li>${i18n(`另一台设备只需粘贴<b>同一个 Token</b>，会自动找到同一份云端进度并智能合并（当前本机已掌握 <b>${wc.mastered}</b> 词）。`, `On another device, paste the <b>same token</b>; it finds the same cloud progress and smart-merges it (this device has mastered <b>${wc.mastered}</b> words).`)}</li>
         </ol>
       </div>
       <div class="sync-field">
-        <label for="syncTokenInput">GitHub Token（仅保存在本机，不会上传）</label>
+        <label for="syncTokenInput">${i18n('GitHub Token（仅保存在本机，不会上传）', 'GitHub Token (stored only on this device, never uploaded)')}</label>
         <div class="sync-input-row">
-          <input type="password" id="syncTokenInput" placeholder="ghp_... 或 github_pat_..." value="${esc(cfg.token)}" autocomplete="off">
-          <button type="button" class="btn sm ghost" id="syncToggleToken">显示</button>
+          <input type="password" id="syncTokenInput" placeholder="ghp_... ${i18n('或', 'or')} github_pat_..." value="${esc(cfg.token)}" autocomplete="off">
+          <button type="button" class="btn sm ghost" id="syncToggleToken">${i18n('显示', 'Show')}</button>
         </div>
       </div>
       <div class="sync-field">
-        <label for="syncGistInput">Gist ID（可选，留空自动查找或创建）</label>
-        <input type="text" id="syncGistInput" placeholder="留空自动匹配 pets3-sync-data.json" value="${esc(cfg.gistId)}" autocomplete="off">
+        <label for="syncGistInput">${i18n('Gist ID（可选，留空自动查找或创建）', 'Gist ID (optional; blank = find or create automatically)')}</label>
+        <input type="text" id="syncGistInput" placeholder="${i18n('留空自动匹配 pets3-sync-data.json', 'Blank = auto-match pets3-sync-data.json')}" value="${esc(cfg.gistId)}" autocomplete="off">
       </div>
-      <label class="sync-check"><input type="checkbox" id="syncAutoCheck" ${cfg.auto ? 'checked' : ''}> 学习后自动静默同步，打开/切回页面自动拉取</label>
+      <label class="sync-check"><input type="checkbox" id="syncAutoCheck" ${cfg.auto ? 'checked' : ''}> ${i18n('学习后自动静默同步，打开/切回页面自动拉取', 'Auto-sync quietly after studying and pull when the page regains focus')}</label>
       <div class="btn-row">
-        <button type="button" class="btn primary" id="syncSaveRunBtn">保存并立即同步</button>
-        <button type="button" class="btn soft" id="syncPullBtn" ${cfg.token ? '' : 'disabled'}>立即拉取合并</button>
-        ${cfg.token ? '<button type="button" class="btn danger sm" id="syncDisconnectBtn">断开云同步</button>' : ''}
+        <button type="button" class="btn primary" id="syncSaveRunBtn">${i18n('保存并立即同步', 'Save & sync now')}</button>
+        <button type="button" class="btn soft" id="syncPullBtn" ${cfg.token ? '' : 'disabled'}>${i18n('立即拉取合并', 'Pull & merge now')}</button>
+        ${cfg.token ? `<button type="button" class="btn danger sm" id="syncDisconnectBtn">${i18n('断开云同步', 'Disconnect')}</button>` : ''}
       </div>
     </div>
 
     <div class="sync-section">
-      <h4><span>📋 同步码速传</span><span class="pill">免 Token</span></h4>
-      <p class="small muted mb8">不想配置 Token？点一下生成压缩同步码发到微信，另一端粘贴即可智能合并（离线 HTML 也适用）。</p>
+      <h4><span>📋 ${i18n('同步码速传', 'Quick sync code')}</span><span class="pill">${i18n('免 Token', 'No token')}</span></h4>
+      <p class="small muted mb8">${i18n('不想配置 Token？点一下生成压缩同步码发到微信，另一端粘贴即可智能合并（离线 HTML 也适用）。', 'No token? Generate a compressed sync code, send it via any chat app, and paste it on the other device to smart-merge (works for offline HTML too).')}</p>
       <div class="btn-row mb8">
-        <button type="button" class="btn primary sm" id="syncGenCodeBtn">生成并复制同步码</button>
+        <button type="button" class="btn primary sm" id="syncGenCodeBtn">${i18n('生成并复制同步码', 'Generate & copy code')}</button>
       </div>
-      <textarea id="syncCodeOut" class="sync-code-box" readonly placeholder="点击上方按钮生成本机进度同步码…"></textarea>
+      <textarea id="syncCodeOut" class="sync-code-box" readonly placeholder="${i18n('点击上方按钮生成本机进度同步码…', 'Click the button above to generate a sync code…')}"></textarea>
       <div class="sync-divider"></div>
-      <p class="small muted mb8">粘贴来自另一台设备的同步码：</p>
-      <textarea id="syncCodeIn" class="sync-code-box" placeholder="粘贴 PETS3-Z1:... 或 PETS3-B1:... 或导出的 JSON"></textarea>
+      <p class="small muted mb8">${i18n('粘贴来自另一台设备的同步码：', 'Paste a sync code from another device:')}</p>
+      <textarea id="syncCodeIn" class="sync-code-box" placeholder="${i18n('粘贴 PETS3-Z1:... 或 PETS3-B1:... 或导出的 JSON', 'Paste PETS3-Z1:... or PETS3-B1:... or exported JSON')}"></textarea>
       <div class="btn-row mt8">
-        <button type="button" class="btn soft sm" id="syncMergeCodeBtn">智能合并导入（推荐）</button>
-        <button type="button" class="btn ghost sm" id="syncReplaceCodeBtn">覆盖导入</button>
+        <button type="button" class="btn soft sm" id="syncMergeCodeBtn">${i18n('智能合并导入（推荐）', 'Smart merge (recommended)')}</button>
+        <button type="button" class="btn ghost sm" id="syncReplaceCodeBtn">${i18n('覆盖导入', 'Replace')}</button>
       </div>
     </div>`;
 
@@ -5433,13 +5541,13 @@ function renderSyncModal() {
     const inp = $('#syncTokenInput');
     const isPw = inp.type === 'password';
     inp.type = isPw ? 'text' : 'password';
-    $('#syncToggleToken').textContent = isPw ? '隐藏' : '显示';
+    $('#syncToggleToken').textContent = isPw ? i18n('隐藏', 'Hide') : i18n('显示', 'Show');
   });
   $('#syncSaveRunBtn').addEventListener('click', async () => {
     const token = ($('#syncTokenInput').value || '').trim();
     const gistId = ($('#syncGistInput').value || '').trim();
     const auto = $('#syncAutoCheck').checked;
-    if (!token) { toast('请先粘贴 GitHub Token'); return; }
+    if (!token) { toast(i18n('请先粘贴 GitHub Token', 'Paste a GitHub Token first')); return; }
     saveSyncCfg({ token, gistId, auto, lastSync: cfg.lastSync, lastError: '' });
     await cloudSyncNow({ silent: false });
   });
@@ -5447,9 +5555,9 @@ function renderSyncModal() {
   if (pullBtn) pullBtn.addEventListener('click', () => cloudSyncNow({ silent: false }));
   const discBtn = $('#syncDisconnectBtn');
   if (discBtn) discBtn.addEventListener('click', () => {
-    if (!window.confirm('断开后会清除本机保存的 Token，不会删除你的学习进度和云端 Gist。确定断开吗？')) return;
+    if (!window.confirm(i18n('断开后会清除本机保存的 Token，不会删除你的学习进度和云端 Gist。确定断开吗？', 'Disconnecting removes the token stored on this device. Your progress and cloud Gist are kept. Disconnect?'))) return;
     saveSyncCfg({ token: '', gistId: '', auto: true, lastSync: 0, lastError: '' });
-    toast('已断开 GitHub Gist 云同步');
+    toast(i18n('已断开 GitHub Gist 云同步', 'Disconnected from GitHub Gist sync'));
     renderSyncModal();
   });
   $('#syncGenCodeBtn').addEventListener('click', async () => {
@@ -5458,28 +5566,28 @@ function renderSyncModal() {
       const box = $('#syncCodeOut');
       box.value = code;
       box.select();
-      try { await navigator.clipboard.writeText(code); toast(`✅ 已生成并复制同步码（${code.length} 字符）`); }
-      catch (e) { toast(`已生成同步码（${code.length} 字符），请手动复制`); }
-    } catch (e) { toast('生成同步码失败：' + (e.message || e)); }
+      try { await navigator.clipboard.writeText(code); toast(i18n(`✅ 已生成并复制同步码（${code.length} 字符）`, `✅ Sync code generated and copied (${code.length} chars)`)); }
+      catch (e) { toast(i18n(`已生成同步码（${code.length} 字符），请手动复制`, `Sync code generated (${code.length} chars) — copy it manually`)); }
+    } catch (e) { toast(i18n('生成同步码失败：', 'Failed to generate code: ') + (e.message || e)); }
   });
   $('#syncMergeCodeBtn').addEventListener('click', async () => {
     try {
       const env = await decodeSyncCode($('#syncCodeIn').value);
       applyMergedEnvelope(env, 'merge');
       scheduleCloudSync();
-      toast('✅ 已智能合并同步码进度！');
+      toast(i18n('✅ 已智能合并同步码进度！', '✅ Sync code merged!'));
       renderSyncModal();
-    } catch (e) { toast('导入失败：' + (e.message || '同步码无效')); }
+    } catch (e) { toast(i18n('导入失败：', 'Import failed: ') + (e.message || i18n('同步码无效', 'invalid sync code'))); }
   });
   $('#syncReplaceCodeBtn').addEventListener('click', async () => {
     try {
       const env = await decodeSyncCode($('#syncCodeIn').value);
-      if (!window.confirm('覆盖导入会用同步码替换当前设备进度。确定继续吗？')) return;
+      if (!window.confirm(i18n('覆盖导入会用同步码替换当前设备进度。确定继续吗？', 'Replace will overwrite this device’s progress with the sync code. Continue?'))) return;
       applyMergedEnvelope(env, 'replace');
       scheduleCloudSync();
-      toast('✅ 已覆盖导入同步码进度！');
+      toast(i18n('✅ 已覆盖导入同步码进度！', '✅ Sync code imported (replace)!'));
       renderSyncModal();
-    } catch (e) { toast('导入失败：' + (e.message || '同步码无效')); }
+    } catch (e) { toast(i18n('导入失败：', 'Import failed: ') + (e.message || i18n('同步码无效', 'invalid sync code'))); }
   });
 }
 function openSyncModal() {
@@ -5623,6 +5731,10 @@ const TAMA_STAGES = [
   { lv: 'LV.4', name: '学霸博士', min: 55, idx: 3 },
   { lv: 'MAX',  name: '词汇皇冠宠', min: 80, idx: 4 }
 ];
+const TAMA_STAGE_EN = ['Sprout pet', 'Flower cub', 'Star pet', 'Scholar pet', 'Word crown pet'];
+const TAMA_CHEERS_EN = ["Let's do this together today!", 'Pat pat — steady on your way to 60+!', '10 more high-frequency words and you level up!', 'Review your mistakes and improve fast ♥', 'You are shining today ✨'];
+function tamaStageName(stage) { return LANG === 'en' ? (TAMA_STAGE_EN[stage.idx] || stage.name) : stage.name; }
+function tamaCheer(i) { return LANG === 'en' ? TAMA_CHEERS_EN[i % TAMA_CHEERS_EN.length] : TAMA_CHEERS[i % TAMA_CHEERS.length]; }
 let tamaLastKey = '';
 let tamaHappyUntil = 0;
 let tamaHappyTimer = null;
@@ -5653,7 +5765,7 @@ function applyTamaShell(shell) {
   const meta = document.getElementById('metaThemeColor');
   if (meta) meta.setAttribute('content', TAMA_SHELLS[key].theme);
   const label = document.getElementById('tamaModeLabel');
-  if (label) label.textContent = TAMA_SHELLS[key].name;
+  if (label) label.textContent = shellName(key);
 }
 function tamaStageFor(pct) {
   let out = TAMA_STAGES[0];
@@ -5678,11 +5790,11 @@ function computeTamaState() {
   const wordRatio = CORE.length ? wc.mastered / CORE.length : 0;
   const dueClear = wc.due === 0 ? 1 : 0;
   const food = clamp(Math.ceil(wordRatio * 3) + dueClear, 1, 4);
-  let msg = '今天也一起加油吧！';
-  if (Date.now() < tamaHappyUntil) msg = TAMA_CHEERS[(pet.pets ? pet.pets - 1 : 0) % TAMA_CHEERS.length].replace(/[✨♥~]/g, '').trim() + '!';
-  else if (wc.due > 0) msg = `有 ${wc.due} 个词到期啦，先复习哦~`;
-  else if (info.doneCount > 0 && info.doneCount < info.total) msg = `今天新学 ${info.doneCount} 词，继续！`;
-  else if (info.doneCount >= info.total) msg = '今天一小组学过了，测一遍吧！';
+  let msg = i18n('今天也一起加油吧！', "Let's do this together today!");
+  if (Date.now() < tamaHappyUntil) msg = tamaCheer(pet.pets ? pet.pets - 1 : 0).replace(/[✨♥~]/g, '').trim() + '!';
+  else if (wc.due > 0) msg = i18n(`有 ${wc.due} 个词到期啦，先复习哦~`, `${wc.due} words are due — review them first~`);
+  else if (info.doneCount > 0 && info.doneCount < info.total) msg = i18n(`今天新学 ${info.doneCount} 词，继续！`, `${info.doneCount} new words today — keep going!`);
+  else if (info.doneCount >= info.total) msg = i18n('今天一小组学过了，测一遍吧！', 'Today’s batch is done — take a quiz!');
   const isHappy = Date.now() < tamaHappyUntil;
   return { shell, st, wc, info, stage, happy, food, msg, isHappy };
 }
@@ -5693,30 +5805,30 @@ function renderTamaPet(force = false) {
   const heroSlot = $('#heroTama');
   if (!force && key === tamaLastKey && (!heroSlot || heroSlot.innerHTML)) return;
   tamaLastKey = key;
-  const shellName = TAMA_SHELLS[d.shell].name;
+  const shellLabel = shellName(d.shell);
   const happyCls = d.isHappy ? ' is-happy' : '';
   const hearts = tamaBars(d.happy, '♥', '♡');
   const mascot = kuchipatchiSvg(d.stage.idx);
   if (deck) {
     deck.innerHTML = `
-      <div class="tama-brand-row"><span>🐾 小宠 ${esc(d.stage.lv)}</span><span class="tama-shell-tag">${esc(shellName)}</span></div>
+      <div class="tama-brand-row"><span>🐾 ${i18n('小宠', 'Pet')} ${esc(d.stage.lv)}</span><span class="tama-shell-tag">${esc(shellLabel)}</span></div>
       <div class="tama-stage-row">
         <div class="tama-mascot-wrap${happyCls}" data-tama="b" style="cursor:pointer">${mascot}<span class="tama-heart-pop">♥</span></div>
         <div class="tama-info">
-          <div class="tama-name">${esc(d.stage.name)}</div>
-          <div class="tama-meters"><span>心情 ${hearts}</span><span>进度 ${d.st.pct}%</span></div>
+          <div class="tama-name">${esc(tamaStageName(d.stage))}</div>
+          <div class="tama-meters"><span>${i18n('心情', 'Mood')} ${hearts}</span><span>${i18n('进度', 'Progress')} ${d.st.pct}%</span></div>
         </div>
       </div>
       <div class="tama-msg">${esc(d.msg)}</div>
-      <div class="tama-abc" role="group" aria-label="拓麻歌子按键">
-        <button type="button" class="tama-btn a" data-tama="a" title="投喂学习">喂学</button>
-        <button type="button" class="tama-btn b" data-tama="b" title="摸摸小宠">摸摸</button>
-        <button type="button" class="tama-btn c" data-tama="c" title="切换配色模式">换色</button>
+      <div class="tama-abc" role="group" aria-label="${i18n('拓麻歌子按键', 'Pet controls')}">
+        <button type="button" class="tama-btn a" data-tama="a" title="${i18n('投喂学习', 'Feed with study')}">${i18n('喂学', 'Feed')}</button>
+        <button type="button" class="tama-btn b" data-tama="b" title="${i18n('摸摸小宠', 'Pat the pet')}">${i18n('摸摸', 'Pat')}</button>
+        <button type="button" class="tama-btn c" data-tama="c" title="${i18n('切换配色模式', 'Switch theme')}">${i18n('换色', 'Theme')}</button>
       </div>`;
   }
   if (heroSlot) {
     heroSlot.innerHTML = `
-      <button type="button" class="th-mascot-btn" data-tama="b" title="点我摸摸小宠">
+      <button type="button" class="th-mascot-btn" data-tama="b" title="${i18n('点我摸摸小宠', 'Tap to pat the pet')}">
         <span class="th-bubble">${esc(d.msg)}</span>
         <span class="tama-mascot-wrap${happyCls}">${mascot}<span class="tama-heart-pop">♥</span></span>
       </button>`;
@@ -5737,14 +5849,14 @@ function handleTamaAction(act) {
     renderTamaPet(true);
     clearTimeout(tamaHappyTimer);
     tamaHappyTimer = setTimeout(() => renderTamaPet(true), 960);
-    toast(TAMA_CHEERS[(pet.pets - 1) % TAMA_CHEERS.length]);
+    toast(tamaCheer(pet.pets - 1));
   } else if (act === 'c') {
     const cur = loadTamaShell();
     const idx = TAMA_SHELL_ORDER.indexOf(cur);
     const next = TAMA_SHELL_ORDER[(idx + 1) % TAMA_SHELL_ORDER.length];
     applyTamaShell(next);
     renderTamaPet(true);
-    toast(`🎨 已切换主题：${TAMA_SHELLS[next].name}`);
+    toast(i18n('🎨 已切换主题：', '🎨 Theme: ') + shellName(next));
   }
 }
 document.addEventListener('click', e => {
@@ -5756,6 +5868,7 @@ document.addEventListener('click', e => {
 
 /* ---------- init ---------- */
 function init() {
+  applyLangStatic();
   applyTamaShell(loadTamaShell());
   buildSideNav();
   buildSearchIndex();
@@ -5789,14 +5902,14 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 <div id="pwaUpdate" role="status"><span>发现新版本</span><button type="button" class="pu-btn" id="pwaUpdateBtn">立即刷新</button><button type="button" class="pu-close" id="pwaUpdateClose" aria-label="稍后">×</button></div>
 <div id="pwaGuide" aria-hidden="true">
   <div class="pg-card" role="dialog" aria-modal="true" aria-label="添加到主屏幕指引">
-    <h3>添加到主屏幕</h3>
-    <p>把复习系统装到桌面，像 App 一样全屏打开，断网也能继续学。</p>
-    <ol>
+    <h3 id="pwaGuideTitle">添加到主屏幕</h3>
+    <p id="pwaGuideDesc">把复习系统装到桌面，像 App 一样全屏打开，断网也能继续学。</p>
+    <ol id="pwaGuideSteps">
       <li>点击 Safari 底部的「分享」按钮（方框带向上箭头）。</li>
       <li>在菜单里向下滑，选择「添加到主屏幕」。</li>
       <li>点右上角「添加」，之后从桌面图标进入即可。</li>
     </ol>
-    <div class="pg-actions"><button type="button" class="pg-ok">知道了</button></div>
+    <div class="pg-actions"><button type="button" class="pg-ok" id="pwaGuideOk">知道了</button></div>
   </div>
 </div>
 <script id="pwa-script">
@@ -5808,6 +5921,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   'use strict';
   var doc = document;
   function $(id) { return doc.getElementById(id); }
+  function T(zh, en) { try { return (typeof i18n === 'function') ? i18n(zh, en) : zh; } catch (e) { return zh; } }
 
   var isStandalone = false;
   try {
@@ -5881,9 +5995,9 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     if (netTimer) clearTimeout(netTimer);
     if (autoHideMs) netTimer = setTimeout(function () { netEl.classList.remove('show'); }, autoHideMs);
   }
-  window.addEventListener('offline', function () { showNet('已离线 · 页面与学习记录仍可正常使用'); });
-  window.addEventListener('online', function () { showNet('网络已恢复', 2200); });
-  if (navigator.onLine === false) showNet('当前处于离线模式 · 仍可正常使用');
+  window.addEventListener('offline', function () { showNet(T('已离线 · 页面与学习记录仍可正常使用', 'Offline · pages and study records still work')); });
+  window.addEventListener('online', function () { showNet(T('网络已恢复', 'Back online'), 2200); });
+  if (navigator.onLine === false) showNet(T('当前处于离线模式 · 仍可正常使用', 'Offline mode · still fully usable'));
 
   /* ---------- 3. Install button (Chrome / Edge / Android + iOS guide) ---------- */
   var ua = navigator.userAgent || '';
@@ -5908,16 +6022,16 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     deferredPrompt = e;
-    showInstall('安装到桌面');
+    showInstall(T('安装到桌面', 'Install app'));
   });
   window.addEventListener('appinstalled', function () {
     deferredPrompt = null;
     hideInstall();
-    safeToast('已安装到桌面，可离线使用');
+    safeToast(T('已安装到桌面，可离线使用', 'Installed — works offline now'));
   });
 
   if (isIOS && !isStandalone && window.isSecureContext) {
-    showInstall('添加到主屏幕');
+    showInstall(T('添加到主屏幕', 'Add to Home Screen'));
   }
 
   if (installBtn) installBtn.addEventListener('click', function () {
